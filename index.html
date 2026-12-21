@@ -1,0 +1,3014 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Pizzeria">
+<title>Pizzeria</title>
+<style>
+:root{--bg:#f2f2f5;--card:#fff;--fg:#111;--mut:#777;--in:#eceff3;--ac:#34c759;--or:#ff9f0a;--rd:#ff453a;--bt:#dcdce2;--ln:#d6d6dc;box-sizing:border-box;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#000;--card:#1c1c1e;--fg:#fff;--mut:#98989f;--in:#0b0b0c;--bt:#3a3a3c;--ln:#38383a;color-scheme:dark}}
+*{box-sizing:border-box}html,body{height:100%;height:100dvh;margin:0}
+body{background:var(--bg);color:var(--fg);font:17px -apple-system,Helvetica,Arial,sans-serif;display:flex;gap:12px;padding:calc(12px + env(safe-area-inset-top,0px)) calc(12px + env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) calc(12px + env(safe-area-inset-left,0px));overflow:hidden}
+button,input,textarea,select{font:inherit;color:inherit}
+button{border:0;border-radius:26px;background:var(--bt);padding:12px 16px;cursor:pointer;font-weight:600;transition:transform .08s,opacity .08s}
+button:active,.d:active{transform:scale(0.97);opacity:0.85}
+button.g{background:var(--ac);color:#fff}button.o{background:var(--or);color:#fff}button.s{padding:6px 12px;font-size:15px}
+input,textarea{width:100%;background:var(--in);border:0;border-radius:10px;padding:12px;margin:0}
+.p{background:var(--card);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:8px;min-height:0}
+#Lc{flex:1;display:flex;flex-direction:column;gap:12px;min-height:0;min-width:0}#Rc{width:clamp(320px,38vw,450px);display:flex;flex-direction:column;gap:12px;min-height:0}#L{flex:1}#R{flex:1}
+#sbar{background:var(--card);border:1px solid var(--ln);box-shadow:0 2px 8px rgba(0,0,0,.05);border-radius:14px;padding:14px 16px;color:var(--mut);font-size:20px;width:100%;cursor:pointer}
+.hdr{font-size:20px;font-weight:700;margin:14px 4px 2px}.d.sel{background:rgba(52,199,89,.14)}.d .c{color:var(--ac);font-weight:700;margin-left:auto;margin-right:10px}
+.d b{display:inline-block;width:56px;color:var(--fg)}.d{font-size:19px;align-items:center;transition:transform .08s,opacity .08s}.ic{display:flex;gap:6px;align-items:center}.gr{color:var(--ac);font-size:15px}
+#mA,#mL{height:54px;font-size:20px}.fb{padding:15px 16px;text-align:left;font-weight:400;border-radius:10px;background:var(--in);color:var(--mut)}
+.chips{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chips button{white-space:nowrap;flex-shrink:0}
+.chips button.on{background:var(--ac);color:#fff}
+#list{overflow:auto;flex:1}
+.d{display:flex;justify-content:space-between;gap:8px;padding:14px 4px;border-bottom:1px solid var(--ln);cursor:pointer}
+.d b{color:var(--mut);margin-right:8px}.l{padding:8px 0;border-bottom:1px solid var(--ln)}
+.r{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.m{color:var(--mut);font-size:14px}.sum{font-size:32px;font-weight:800}
+.empty-cart{color:var(--mut);font-size:15px;padding:40px 12px;text-align:center}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:stretch;justify-content:center;padding:env(safe-area-inset-top,0) 0 0;z-index:5}
+.sh{background:var(--card);width:min(960px,100%);margin:12px;border-radius:18px;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.sh>.hd{display:flex;justify-content:space-between;align-items:center;padding:12px;gap:8px}
+.sh>.bd{flex:1;overflow:auto;padding:12px}.sh>.ft{padding:12px 12px calc(12px + env(safe-area-inset-bottom,0px))}
+.sh>.ft button{width:100%;height:64px;font-size:22px}
+.sh>.ft .ft-row{display:flex;gap:8px}
+.sh>.ft .ft-row button{width:auto;height:64px;font-size:22px}
+.sh>.ft .ft-row button.main{flex:1}
+.sh>.ft .ft-row button.sec{padding:0 18px;font-size:17px;flex:0 0 auto}
+.pm-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.pm-grid button{height:64px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;padding:6px 10px}
+.pm-grid button small{font-weight:400;font-size:13px;opacity:.8}
+.pm-grid button.on{background:var(--ac);color:#fff}
+.pm-box{background:var(--in);border-radius:14px;padding:12px;margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.grid button{height:76px;border-radius:38px;line-height:1.2}.grid button.on{background:var(--ac);color:#fff}
+.grid button.rm.on{background:var(--rd);color:#fff}
+.grid small{display:block;font-weight:400;opacity:.8}
+.ext-sec{font-size:14px;font-weight:700;color:var(--mut);text-transform:uppercase;margin:16px 0 6px}
+.vs{display:flex;flex-direction:column;gap:12px;max-width:560px;margin:0 auto}.vs button{height:80px;border-radius:40px;display:flex;justify-content:space-between;align-items:center;padding:0 32px;font-size:24px}.vs span+span{font-weight:400;opacity:.85}
+.drk-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(max-width:520px){.drk-grid{grid-template-columns:1fr}}
+.drk-grid button{min-height:76px;border-radius:38px;line-height:1.25;font-size:20px;padding:12px 18px}
+.drk-grid button.on{background:var(--ac);color:#fff}
+.drk-grid small{display:block;font-weight:400;font-size:14px;opacity:.8}
+.drk-list{display:flex;flex-direction:column;gap:10px}
+.drk-row{display:flex;align-items:center;gap:8px;background:var(--in);border-radius:18px;padding:10px 12px}
+.drk-row.on{background:rgba(52,199,89,.16)}
+.drk-row .dn{flex:1;min-width:0;font-size:19px;font-weight:600}
+.drk-row .dn small{display:block;font-weight:400;font-size:13px;color:var(--mut)}
+.drk-row .dq{min-width:34px;text-align:center;font-size:20px;font-weight:800}
+.drk-row button.s{min-height:48px;min-width:48px;border-radius:24px;font-size:20px}
+.drk-row button.all{font-size:14px;padding:0 12px;min-width:auto}
+pre{font:16px ui-monospace,Menlo,monospace;white-space:pre-wrap;margin:0}
+.kb{display:flex;flex-direction:column;gap:6px;margin-top:auto}.kr{display:flex;gap:6px}.kr button{flex:1;height:52px;border-radius:8px;font-size:24px;font-weight:600;padding:0}.kr .w{flex:4;font-size:19px;font-weight:400}.kr .rt{background:var(--ac);color:#fff;flex:2}.kn{max-width:440px;width:100%;margin:0 auto}.kn .kr button{height:64px;font-size:30px}.dsp{font-size:28px;font-weight:700;min-height:56px;padding:10px 12px;background:var(--in);border-radius:10px;margin:10px 0;overflow-wrap:anywhere}.sg{padding:12px;background:var(--in);border-radius:10px;margin-bottom:6px;cursor:pointer}.sg b{display:block;font-size:19px}
+#toast{position:fixed;bottom:34px;left:50%;transform:translateX(-50%) translateY(20px);background:#1c1c1e;color:#fff;padding:12px 22px;border-radius:24px;font-size:16px;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:20}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+body.locked #Lc,body.locked #Rc,body.locked #stbar{display:none!important}
+body.locked #lg{display:flex!important;background:var(--bg)}
+.fb.fixed{color:var(--fg);font-weight:600;opacity:1;cursor:default}
+.set-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.set-btn{min-height:84px;border-radius:16px;background:var(--in);border:1px solid var(--ln);padding:14px 16px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;text-align:left;cursor:pointer;width:100%}
+.set-btn b{font-size:19px;font-weight:700;color:var(--fg)}
+.set-btn span{font-size:13px;font-weight:500;color:var(--mut)}
+.ta-box{background:var(--in);border-radius:14px;padding:12px;margin-bottom:10px}
+.ta-sec{font-size:14px;font-weight:700;color:var(--mut);text-transform:uppercase;margin:0 0 8px}
+.ta-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:5px 0}
+.ta-row label{font-size:17px;flex:1}
+.ta-row input{width:140px;max-width:45%;background:var(--card);border:1px solid var(--ln);text-align:right;font-size:18px;font-weight:600;padding:9px 10px}
+.ta-sub{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--ln);margin-top:6px;padding-top:8px;font-size:18px;font-weight:700}
+.ta-total{background:rgba(52,199,89,.15);border:2px solid var(--ac);border-radius:14px;padding:14px;margin:12px 0;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ta-total span{font-size:20px;font-weight:800}
+.ta-total b{font-size:26px;font-weight:900;color:var(--ac)}
+.ta-edit-bar{background:rgba(255,159,10,.15);border:1.5px solid var(--or);border-radius:12px;padding:10px 12px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.ta-edit-bar b{color:var(--or);font-size:15px}
+.ta-exists-bar{background:rgba(52,199,89,.12);border:1px solid var(--ac);border-radius:12px;padding:9px 12px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px}
+.ta-sel{background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:9px 12px;font-size:16px;font-weight:600;color:var(--fg);max-width:100%}
+.ta-sum-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.ta-sum-cell{background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:2px}
+.ta-sum-cell span{font-size:12px;color:var(--mut);font-weight:600}
+.ta-sum-cell b{font-size:16px;font-weight:700}
+.ta-arch-item{background:var(--in);border:1px solid var(--ln);border-radius:14px;padding:12px;margin-bottom:10px;display:flex;flex-direction:column;gap:6px}
+.ta-arch-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;cursor:pointer}
+.ta-arch-head .dt{font-size:18px;font-weight:800}
+.ta-arch-head .tot{font-size:20px;font-weight:900;color:var(--ac);white-space:nowrap}
+.ta-arch-meta{font-size:13px;color:var(--mut);line-height:1.4;cursor:pointer}
+.ta-arch-actions{display:flex;gap:6px;flex-wrap:wrap;padding-top:4px;border-top:1px solid var(--ln)}
+.ta-arch-actions button{flex:1 1 auto;padding:8px 10px;font-size:14px}
+.ta-arch-actions button.del{color:var(--rd)}
+.ta-drow{display:flex;justify-content:space-between;gap:8px;padding:3px 0;font-size:16px}
+.ta-drow.b{font-weight:700;border-top:1px solid var(--ln);margin-top:4px;padding-top:6px}
+.sh>.ft .ft-row.ta-ft button.sec{padding:0 14px;font-size:16px}
+@media(max-width:600px){.sh>.ft .ft-row.ta-ft{flex-wrap:wrap}.sh>.ft .ft-row.ta-ft button.sec{flex:1 1 calc(50% - 4px);height:44px;font-size:14px}.sh>.ft .ft-row.ta-ft button.main{flex:1 1 100%;height:50px;font-size:16px;order:-1}.ta-arch-actions button{flex:1 1 calc(50% - 3px)}}
+.ed-grp{font-size:15px;font-weight:700;color:var(--fg);margin:14px 0 6px}
+.ed-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-bottom:10px}
+.ed-tbl{width:100%;border-collapse:collapse;min-width:600px}
+.ed-tbl.narrow{min-width:360px}
+.ed-tbl th{font-size:12px;font-weight:700;color:var(--mut);text-align:left;padding:4px 4px 6px;white-space:nowrap}
+.ed-tbl th.num,.ed-tbl td.num{text-align:right}
+.ed-tbl td{padding:3px 3px;vertical-align:middle}
+.ed-tbl input:not([type=checkbox]){padding:8px 7px;font-size:15px;border-radius:8px}
+.ed-tbl input.p-in{min-width:74px;text-align:right}
+.ed-tbl input.nr-in{width:64px;min-width:58px}
+.ed-tbl input.nm-in{min-width:170px}
+.ed-tbl input.ct-in{min-width:120px}
+.ed-tbl td.ex-c{text-align:center;white-space:nowrap}
+.ed-tbl select{background:var(--in);border:0;border-radius:8px;padding:8px 6px;font-size:14px;max-width:150px}
+.ed-add{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+@media(max-width:600px){.ed-add{grid-template-columns:1fr}}
+.ing-box{background:var(--in);border-radius:14px;padding:10px 12px;margin-top:14px}
+.ing-box summary{cursor:pointer;font-weight:700;font-size:15px;padding:4px 0}
+.ing-tbl{width:100%;border-collapse:collapse;margin-top:8px}
+.ing-tbl td{padding:4px 4px;vertical-align:middle;font-size:14px}
+.ing-tbl td.nr{width:54px;font-weight:700;color:var(--mut);white-space:nowrap}
+.ing-tbl td.nm{width:34%;min-width:120px}
+.ing-tbl input{background:var(--card);border:1px solid var(--ln);padding:7px 8px;font-size:14px;border-radius:8px}
+@page{size:80mm auto;margin:2mm}#pr{display:none}
+@media print{html,body{height:auto;overflow:visible;display:block;padding:0;background:#fff}body>*{display:none!important}body>#pr{display:block!important}.bp{width:100%;padding:0}}
+/* Feste Tastatur- & Vorschlags-Container (kein Springen bei Vorschlägen) */
+.sh>.bd>.kb,.sh>.bd>.chips,.sh>.bd>.dsp{flex-shrink:0}
+.sug-box{flex:1 1 0%;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;margin-bottom:8px}
+
+/* Standardwerte für Such-Modal (Desktop / iPad) */
+.s-top{gap:14px;flex-shrink:0}
+.s-sug{height:230px;margin:12px 0;overflow-y:auto;-webkit-overflow-scrolling:touch;flex-shrink:0}
+.s-kbs{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-end;margin-top:auto;flex-shrink:0}
+.s-num{flex:1;min-width:300px}
+.s-alpha{flex:2;min-width:440px}
+
+/* Tablets hochkant & Smartphones: untereinander statt gequetscht */
+@media(max-width:850px){
+  html,body{height:auto;min-height:100dvh;overflow-x:hidden;overflow-y:auto}
+  body{
+    flex-direction:column;
+    gap:10px;
+    padding:calc(10px + env(safe-area-inset-top,0px)) calc(10px + env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) calc(10px + env(safe-area-inset-left,0px));
+  }
+  #Lc,#Rc,#L,#R{flex:none;width:100%;min-height:0}
+  #list{max-height:55dvh}
+  #lines{flex:none!important;max-height:45dvh;overflow:auto}
+  .grid{grid-template-columns:1fr 1fr}
+  .s-sug{height:auto;flex:1 1 0%;min-height:80px;max-height:230px;margin:10px 0}
+  .s-num{min-width:240px}
+  .s-alpha{min-width:380px}
+}
+
+/* Smartphones */
+@media(max-width:600px){
+  body{font-size:16px}
+  #sbar{font-size:17px;padding:12px 14px}
+  #menuInfo{font-size:12.5px}
+  .chips button.s{padding:6px 10px;font-size:14px}
+
+  /* Speisekarte-Zeilen sauber ausrichten */
+  #list .d{font-size:16px;padding:11px 4px;gap:6px}
+  #list .d b{width:auto;min-width:40px;margin-right:2px}
+  #list .d > b + span{flex:1;min-width:0;overflow-wrap:break-word}
+  #list .d > .c,#list .d > .m{white-space:nowrap;flex-shrink:0;margin-left:0;margin-right:2px}
+  #list .d > .c:empty{display:none}
+
+  /* Bestellkopf & Warenkorb-Buttons umbrechen */
+  #R > .r:first-child{flex-wrap:wrap;row-gap:6px}
+  #bReady{font-size:14px!important;padding:7px 12px!important}
+  #lines .l > .r{flex-wrap:wrap;align-items:flex-start}
+  #lines .l > .r > div{flex:1 1 100%;min-width:0}
+  #lines .l > .r > .ic{width:100%;justify-content:flex-end;margin-top:4px}
+
+  /* Summe & Hauptbuttons */
+  .sum{font-size:26px}
+  #mA,#mL{height:48px;font-size:17px}
+  #bDone,#bBon{font-size:15px;padding:12px 10px;min-height:50px;line-height:1.2}
+  .set-grid{grid-template-columns:1fr}
+  .ta-total span{font-size:17px}
+  .ta-total b{font-size:22px}
+
+  /* Vollbild-Sheets auf dem Handy (Login-Karte #lg bleibt zentriert) */
+  .ov:not(#lg){padding:0}
+  .ov:not(#lg) > .sh{width:100%;height:100dvh;max-height:100dvh;margin:0;border-radius:0}
+  .ov:not(#lg) > .sh > .hd{padding:calc(10px + env(safe-area-inset-top,0px)) 10px 8px}
+  .ov:not(#lg) > .sh > .hd > b{min-width:0;text-align:center;overflow-wrap:anywhere}
+  .ov:not(#lg) > .sh > .bd{padding:10px}
+  .ov:not(#lg) > .sh > .ft{padding:10px 10px calc(10px + env(safe-area-inset-bottom,0px))}
+  .ov:not(#lg) > .sh > .ft button,.ov:not(#lg) > .sh > .ft .ft-row button{height:50px;font-size:16px;line-height:1.15;padding:0 10px}
+  .ov:not(#lg) > .sh > .ft .ft-row button.sec{padding:0 12px;font-size:15px}
+
+  /* Auswahl- & Extra-Buttons ohne Abschneiden */
+  .grid button{height:auto;min-height:58px;border-radius:18px;padding:10px 8px;font-size:14px;overflow-wrap:anywhere}
+  .vs button{height:64px;font-size:18px;padding:0 18px}
+
+  /* Bildschirmtastatur passend für 360px+ */
+  .dsp{font-size:20px;min-height:44px;padding:8px 10px;margin:8px 0}
+  .kb{gap:4px}
+  .kr{gap:3px}
+  .kr button{height:42px;font-size:16px;min-width:0;border-radius:7px}
+  .kr .w,.kr .rt{font-size:14px}
+  .kn{max-width:100%}
+  .kn .kr button{height:42px;font-size:20px}
+
+  /* Suche: Trefferliste flexibel, Nummernblock + QWERTZ gestapelt */
+  .s-sug{min-height:70px;max-height:160px;margin:8px 0}
+  .s-kbs{flex-direction:column;gap:8px}
+  .s-num,.s-alpha{flex:none;min-width:0;width:100%}
+  .s-num .kr button,.s-alpha .kr button{height:38px}
+  .s-alpha .kr button{font-size:16px}
+  .s-num .kr button{font-size:20px}
+}
+</style><style>*{touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}input,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}</style></head><body class="locked">
+<div id="Lc"><div id="sbar">🔍&nbsp; Nummer oder Name suchen</div>
+ <div class="p" id="L"><div class="r"><b class="m" id="spk">Speisekarte</b></div><div class="chips" id="cats"></div><div class="m" id="menuInfo" style="padding:2px 4px;line-height:1.3">Mindestbestellwert 10,00 € (ohne Getränke, ohne Eis) · Lieferung ab 12,00 € frei Haus · Di.–So. 11:30–21:30 Uhr, Mo. Ruhetag · Firmen-Angebot: 10 % ab 30,00 €</div><div id="list"></div></div></div>
+<div id="Rc"><div class="r" style="justify-content:flex-end"><button id="bSet" style="width:100%;height:48px;font-size:18px">⚙ Einstellungen</button></div>
+ <div class="p" id="R">
+ <div class="r"><b class="m" id="no"></b><button class="s" id="bReady" style="font-size:17px;padding:9px 14px"></button></div>
+ <div id="lines" style="flex:1;overflow:auto"></div>
+ <div id="mbwHint" class="m" style="display:none;line-height:1.3"></div>
+ <button class="fb" id="bFirmen" type="button" style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:11px 14px;font-size:15px"></button>
+ <div class="r"><span class="sum">Summe</span><span class="sum" id="tot"></span></div>
+ <div class="two"><button id="mA">Abholung</button><button id="mL">Lieferung</button></div>
+ <div class="two"><button class="fb" id="f_name" data-f="name"></button><button class="fb" id="f_tel" data-f="tel"></button></div>
+ <div id="addr" style="display:flex;flex-direction:column;gap:8px"><button class="fb" id="f_street" data-f="street"></button><button class="fb" id="f_city" data-f="city"></button></div>
+ <button class="fb fixed" id="f_pay" type="button" disabled>Zahlart: Bar</button>
+ <button class="fb" id="f_hint" data-f="hint"></button>
+ <div class="two"><button id="bDone">Bestellung abschließen</button><button class="g" id="bBon">Bon anzeigen</button></div>
+ </div></div>
+<div id="pr"></div>
+<div id="toast"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="./StarWebPrintBuilder.js"></script>
+<script src="./StarWebPrintTrader.js"></script>
+<script>
+const $=s=>document.querySelector(s),h=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const parseDec=s=>{let x=String(s||"").trim().replace(/\s/g,"");if(!x)return 0;if(x.includes(".")&&x.includes(","))x=x.replace(/\./g,"").replace(",",".");else x=x.replace(",",".");const v=parseFloat(x);return isFinite(v)?v:0};
+const eur=n=>n.toFixed(2).replace('.',',')+' €',num=n=>n.toFixed(2).replace('.',','),pn=parseDec;
+const ld=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let toastT;
+function toast(msg){const t=$("#toast");if(!t)return;t.textContent=msg;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),2200)}
+const SAMPLE=`#Pizzen
+300;Pizza Margherita;Klein=4,00|Mittel=6,00|Jumbo=13,00
+301;Pizza Napoli;Klein=6,50|Mittel=9,50|Jumbo=18,00
+302;Pizza Funghi;Klein=5,50|Mittel=7,50|Jumbo=15,00
+303;Pizza Cipolla;Klein=5,00|Mittel=7,50|Jumbo=15,00
+304;Pizza Salami;Klein=6,00|Mittel=8,50|Jumbo=16,00
+305;Pizza Carciofi;Klein=5,50|Mittel=8,00|Jumbo=16,00
+306;Pizza Spinaci;Klein=5,50|Mittel=7,50|Jumbo=15,00
+307;Pizza Prosciutto;Klein=5,50|Mittel=8,00|Jumbo=16,00
+308;Pizza Bolognese;Klein=6,00|Mittel=8,50|Jumbo=17,00
+309;Pizza Tonno;Klein=6,00|Mittel=8,50|Jumbo=17,00
+310;Pizza Regina;Klein=6,50|Mittel=9,00|Jumbo=18,00
+311;Pizza Hawaii;Klein=6,50|Mittel=9,00|Jumbo=18,00
+312;Pizza Romana;Klein=6,50|Mittel=9,00|Jumbo=18,00
+313;Pizza Ischia;Klein=6,50|Mittel=9,50|Jumbo=18,00
+314;Pizza Italia;Klein=6,50|Mittel=9,00|Jumbo=18,00
+315;Pizza Quattro Stagioni;Klein=6,50|Mittel=9,00|Jumbo=18,00
+316;Pizza Capricciosa;Klein=7,00|Mittel=9,50|Jumbo=20,00
+317;Pizza Vegetale;Klein=6,50|Mittel=9,00|Jumbo=20,00
+318;Pizza Diavolo;Klein=7,00|Mittel=10,50|Jumbo=20,00
+319;Pizza Shoarma Special;Klein=7,50|Mittel=11,00|Jumbo=23,00
+320;Pizza Shoarma;Klein=7,00|Mittel=10,00|Jumbo=20,00
+321;Pizza Frutti di Mare;Klein=6,50|Mittel=9,00|Jumbo=18,00
+322;Pizza Rucola;Klein=7,00|Mittel=10,00|Jumbo=22,00
+323;Pizza Pollo BBQ;Klein=7,00|Mittel=10,00|Jumbo=22,00
+324;Pizza Hollandaise;Klein=6,50|Mittel=9,50|Jumbo=20,00
+325;Calzone I (scharf);Mittel=10,50
+326;Calzone II;Mittel=10,50
+327;Calzone III;Mittel=11,50
+328;Pizza Quattro Formaggi;Klein=6,50|Mittel=9,00|Jumbo=19,00
+329;Pizza Sucuk;Klein=6,50|Mittel=9,00|Jumbo=19,00
+330;Pizza Da Angelo;Klein=7,50|Mittel=9,50|Jumbo=20,00
+331;Pizza Inferno;Klein=6,50|Mittel=9,50|Jumbo=19,00
+332;Pizza Africa;Klein=6,50|Mittel=9,50|Jumbo=19,00
+333;Pizza Broccoli;Klein=7,50|Mittel=10,50|Jumbo=20,00
+334;Pizza Lachs;Klein=7,50|Mittel=10,50|Jumbo=20,00
+335;Pizza Shrimps;Klein=6,50|Mittel=9,00|Jumbo=20,00
+336;Pizza Scampi;Klein=7,00|Mittel=9,50|Jumbo=20,00
+340;Gyros Pizza;Klein=7,00|Mittel=9,50|Jumbo=20,00
+341;Pizza Spezial;Klein=7,50|Mittel=10,00|Jumbo=20,00
+342;Pizza San Gennaro;Klein=7,50|Mittel=10,50|Jumbo=21,00
+343;Pizza Bosciaola;Klein=7,50|Mittel=10,50|Jumbo=21,00
+344;Pizza Mista;Klein=7,50|Mittel=10,00|Jumbo=21,00
+345;Pizza Algreco;Klein=7,50|Mittel=10,00|Jumbo=20,00
+346;Pizza Roswitha;Klein=7,50|Mittel=10,00|Jumbo=20,00
+347;Pizza türkisch Spezial;Klein=7,50|Mittel=10,50|Jumbo=20,00
+348;Pizza Panner (scharf);Klein=7,50|Mittel=10,50|Jumbo=20,00
+349;Pizza Bombay Spezial (scharf);Klein=7,00|Mittel=9,00|Jumbo=20,00
+350;Pizza Bregenzer;Klein=7,50|Mittel=10,50|Jumbo=20,00
+351;Bauern Pizza;Klein=7,50|Mittel=10,50|Jumbo=20,00
+352;Pizza Calamari;Klein=6,50|Mittel=9,00|Jumbo=20,00
+353;Pizza Salmone;Klein=7,00|Mittel=10,00|Jumbo=20,00
+354;Pizza Italiana;Klein=7,50|Mittel=10,00|Jumbo=20,00
+355;Pizza Millenium;Klein=7,50|Mittel=10,50|Jumbo=21,00
+356;Pizza Patatine;Klein=6,00|Mittel=8,00|Jumbo=18,00
+357;Pizza Gadar (scharf);Klein=7,50|Mittel=10,50|Jumbo=20,00
+358;Pizza Karnail;Klein=7,00|Mittel=10,00|Jumbo=20,00
+359;Pizza Spargel (scharf);Klein=7,50|Mittel=10,50|Jumbo=20,00
+360;Pizza Deutsch Spezial;Klein=6,00|Mittel=8,00|Jumbo=18,00
+361;Pizza Zola;Klein=6,50|Mittel=9,50|Jumbo=19,00
+#Nudelgerichte
+377;Spaghetti Napoli;7,50
+378;Spaghetti Bolognese;8,50
+379;Spaghetti Aglio-Olio Picante;8,50
+380;Spaghetti Calabrese;9,50
+381;Spaghetti Arrabiata;8,50
+382;Spaghetti Frutti di Mare;10,00
+383;Spaghetti Tonno;9,50
+384;Spaghetti Carbonara;9,50
+385;Spaghetti Polo;10,50
+386;Spaghetti Putaneska;10,00
+387;Spaghetti Hähnchenfleisch;10,50
+388;Spaghetti Garnel;10,00
+389;Spaghetti Vegetaria;10,00
+390;Spaghetti Gyros;10,00
+391;Penne Napoli;7,50
+392;Penne Bolognese;8,50
+393;Penne Matriciana;9,50
+394;Penne Salmone;10,50
+395;Penne Florenz;10,50
+396;Penne Pfifferling;10,50
+397;Penne Braccio Differro;9,50
+398;Penne Quattro Formaggi;9,50
+399;Penne Spezial;10,50
+400;Penne Shrimps;10,50
+401;Penne Curry;10,50
+402;Penne Vongele;9,50
+403;Penne Gyros;10,00
+404;Penne Mafioso;10,50
+410;Tagliatelle Pesto;8,00
+411;Tagliatelle Bregenzer;9,50
+412;Tagliatelle Salmone;10,50
+413;Tagliatelle Steinpilzen;9,00
+414;Tagliatelle Spezial;10,50
+415;Tagliatelle Pfifferling;10,50
+416;Tagliatelle Quattro Stagioni;10,50
+417;Tagliatelle Bolognese;8,50
+420;Tortellini Alla Panna;9,00
+421;Tortellini Bolognese;9,00
+422;Tortellini Shrimps;10,00
+423;Tortellini Broccoli;10,00
+424;Tortellini Spinaci;9,50
+425;Tortellini Gyros;10,00
+426;Tortellini Hawaii;10,00
+428;Gnocchi Pesto;9,00
+429;Gnocchi Zola;9,00
+430;Gnocchi 4 Formaggi;10,00
+431;Gnocchi Angelo;11,00
+432;Gnocchi Bolognese;11,00
+433;Gnocchi Polo;11,00
+435;Lasagne;10,00
+436;Cannelloni;10,00
+437;Rigatoni Squisiti;10,00
+440;Piatto Triccolore;12,00
+441;Pasta Mista Panna;9,50
+442;Pasta Mista Bolognese;9,00
+#Schnitzel
+460;Schnitzel Wiener Art;10,00
+461;Zigeuner Schnitzel;11,50
+462;Zwiebel Schnitzel;11,50
+463;Pfeffer Schnitzel;11,50
+464;Hawaii Schnitzel;12,00
+465;Bolognese Schnitzel;12,00
+466;Rahm Schnitzel;11,50
+467;Hähnchen Schnitzel;12,00
+468;Zwiebel Hähnchen;12,00
+469;Salti Amboca;12,00
+470;Scalopina Orangensaft-Sauce;12,00
+471;Scalopina Weißwein-Zitronen-Sauce;12,00
+#Fleisch & Grill
+480;Schweinefilet vom Grill;14,00
+481;Schweinefilet Metaxasauce;15,00
+482;Schweinefilet Astagon;15,00
+483;Schweinefilet Zola;15,00
+489;Lamm Korma;13,00
+490;Lamm-Kotelett Butter-Knoblauch;14,00
+491;Lamm-Kotelett Weißwein-Zitrone;14,00
+492;Lamm-Kotelett Butter-Knoblauch-Zitrone;14,00
+493;Lamm Curry (scharf);13,00
+494;Lamm Palak;13,00
+495;Lamm Gemüse;13,00
+496;Grill Teller;15,00
+497;Bregenzer Grill Teller;28,00
+498;Bregenzer XL Grill Teller (4 Pers.);54,00
+500;Souvlaki (2 Spieße);11,50
+501;Cevapcici (3 Stück);11,50
+502;Bifteki;11,50
+505;Gyros Metaxa-Sauce;13,00
+506;Gyros Pfeffersauce;13,00
+508;Gyros Box;5,50
+509;Gyros Tzatziki;11,00
+510;Gyros Spezial;13,00
+511;Gyros Navpreet;13,00
+515;Hähnchenfilet Kräuter;11,00
+516;Hähnchenfilet Gorgonzola;13,00
+517;Hähnchenfilet Pfeffersauce;13,00
+#Burger
+520;American Burger;9,50
+521;XXL Burger;10,50
+522;Arte Della Casa;7,50
+523;Burger;5,00
+524;Fisch Burger;7,00
+525;Hamburger;7,00
+526;Cheeseburger;7,50
+527;Chilli Burger;7,50
+528;Chicken Burger;6,50
+529;Chicken Barbecuesauce;7,00
+530;Chicken Cheeseburger;7,00
+531;Vegetarischer Burger;7,00
+#Snacks
+606;Nan-Brot;2,00
+607;Farm Potatoes;3,50
+608;Kroketten (8 Stück);3,50
+609;Curry-Frikadelle mit Pommes;5,00
+610;Krispy Chicken (5 Stück);5,50
+611;Krispy Chicken (5 St.) mit Pommes;7,00
+612;Kartoffel Tasche (2 Stück);3,50
+613;Gemischte Snacks;15,00
+614;Bratwurst mit Pommes;4,50
+615;Currywurst mit Pommes;5,00
+616;Pommes;2,50
+617;Frikadelle;3,00
+618;Hot Peppers (3 Stück);3,50
+619;Chicken Wings (6 Stück);4,50
+620;Chicken Wings (6 St.) mit Pommes;6,50
+621;Chicken Wings (9 St.) mit Pommes;8,00
+622;Chicken Nuggets (6 Stück);4,00
+623;Chicken Nuggets (6 St.) mit Pommes;6,00
+624;Chicken Nuggets (9 St.) mit Pommes;7,50
+#Indisch
+625;Paneer Sabji;12,00
+626;Paneer Palak;12,00
+627;Shahi Paneer;12,00
+628;Rajmah;10,00
+629;Chana Alu;10,00
+630;Chilli Paneer;12,00
+631;Sabji Korma;10,50
+632;Dal Makhani;10,00
+640;Chicken Curry;11,00
+641;Chicken Chilli;12,50
+642;Chicken Jalfrezi (sehr scharf);12,50
+643;Chicken Palak;12,50
+644;Chicken Gemüse;12,50
+645;Chicken Bombay;11,50
+646;Chicken Korma;12,00
+647;Butterchicken;12,50
+650;Chicken Biryani;11,00
+651;Lamm Biryani;13,50
+652;Veg. Biryani;10,00
+653;Risotto Krabben;12,00
+654;Scampi Biryani (9 Stück);12,00
+655;Risotto Frutti di Mare;12,00
+#Vorspeisen & Salate
+660;Antipasto de Mare;10,00
+661;Carpaccio di Manzo;10,00
+662;Schafskäse;8,00
+663;Caprese;8,00
+670;Salat Lachs;Klein=7,00|Groß=9,50
+671;Salat Athen;Klein=7,00|Groß=9,50
+672;Tanduri Salat;Groß=10,00
+673;Calamari Salat;Klein=6,50|Groß=11,50
+674;Gemischter Salat;Klein=4,00|Groß=6,50
+675;Proscuitto Salat;Klein=6,50|Groß=8,50
+676;Tonno Salat;Klein=6,50|Groß=8,50
+677;Salat Monte Carlo;Klein=7,00|Groß=9,50
+678;Salat Imotex;Klein=6,50|Groß=9,00
+679;Salat Kreta;Klein=6,50|Groß=8,50
+680;Di Cetrioli (Gurkensalat);Groß=6,00
+681;Di Pomodori (Tomatensalat);Groß=6,00
+682;Salat Bregenzer;Klein=7,00|Groß=9,50
+#Pizzabrötchen & Baguettes
+685;Pizzabrötchen mit Kräutercreme;2,50
+686;Pizzabrötchen Käse;6,50
+687;Pizzabrötchen Gyros Zwiebeln;7,50
+688;Pizzabrötchen Broccoli Mais Hähnchen;8,00
+689;Pizzabrötchen Sucuk Spinat;8,00
+690;Pizzabrötchen Prosciutto;7,50
+691;Pizzabrötchen Thunfisch;7,50
+692;Pizzabrötchen Spinat Weichkäse;7,50
+693;Pizzabrötchen Lammfleisch Zwiebeln;8,00
+694;Pizzabrötchen Salami;7,50
+695;Pizzabrötchen Salami Prosciutto;8,00
+696;Pizzabrötchen Sucuk;7,50
+697;Pizzabrötchen Sardellen Zwiebeln;8,00
+698;Pizzabrötchen Hähnchen BBQ Paprika Mais;8,50
+700;Baguette Käse;5,50
+701;Baguette Prosciutto;6,50
+702;Baguette Thunfisch;6,50
+703;Baguette Krabben;7,00
+704;Baguette Hähnchen;7,00
+705;Baguette Sucuk;6,50
+706;Baguette Gyros;7,50
+#Aufläufe & Fisch
+710;Kartoffel Auflauf;11,00
+711;Broccoli Champignon Auflauf (veg.);10,00
+712;Frische Gemüse Auflauf (veg., ohne Käse überbacken);10,00
+713;Broccoli Kartoffel Auflauf (veg.);10,00
+714;Spinat Kartoffel Auflauf (veg.);10,50
+715;Lachs Spinat Auflauf;12,00
+720;Rotbarschfilet Senf-Dillsauce;12,50
+721;Rotbarschfilet Kapern-Pfeffer-Sauce;12,50
+722;Rotbarschfilet gegrillt;11,00
+723;Baby Calamari Tomaten-Kapernsauce;12,50
+724;Baby Calamari gegrillt Spinat;12,50
+725;Baby Calamari Weißwein-Butter-Sauce;12,50
+726;Calamari Romana mit Pommes;11,50
+727;Scampi alla Griglia (7 Stück);15,50
+728;Fisch Curry Lachsfilet;14,00
+729;Lachsfilet Mixgemüse Weißweinsauce;14,50
+730;Garnelen Curry (9 Stück);13,00
+#Saucen & Beilagen
+E1;Ketchup;0,50;-
+E2;Mayonnaise;0,50;-
+E3;Currysauce;0,50;-
+E4;BBQ-Sauce;0,50;-
+E5;Süß-sauer-Sauce;0,50;-
+E6;Kräutercreme;0,50;-
+E7;Tzatziki-Sauce;2,00;-
+E8;Basmatireis;3,00;-
+E9;Beilagensalat gemischt;2,50
+#Dessert
+750;Tiramisu (hausgemacht);4,00
+751;Tartuffo;4,00
+752;Spaghetti Eis;2,50
+#Getränke
+760;Red Bull 0,25 l;3,00
+761;Cola / Fanta / Sprite / Mezzo Mix 0,33 l;2,00
+762;Cola / Fanta / Sprite / Mezzo Mix / Apfelschorle 1,0 l;3,00
+763;Wasser 0,5 l;1,50
+764;Wasser 1,0 l;2,00
+765;Bier König Pilsener / Diebels Alt / Krombacher 0,5 l;2,50
+766;Durstlöscher Multi oder Orange;1,50
+767;Monster Energy 0,5 l;3,50
+768;Energydrink 0,2 l;1,50
+740;Lambrusco 0,7 l;10,00
+741;Chardonnay 0,7 l;10,00
+742;Pinot Grigio 0,7 l;10,00
+743;Frascati 0,7 l;10,00
+744;ital. Rot- oder Weißwein 0,7 l;5,50
+745;Merlot Rotwein 0,7 l;10,00
+#Angebote
+S1;Single Angebot (gr. Pizza od. Pasta, kl. Salat, 6 Pizzabrötchen mit Kräutercreme);12,50
+S2;Partner Angebot (2 gr. Pizzen od. 2 Pasta, kl. Salat, Tiramisu, 6 Pizzabrötchen mit Kräutercreme);24,00
+S3;Kinder Menü Kiddy Box mit Überraschung (4 Nuggets mit Pommes);6,50
+S4;Party Pizza Blech Margherita 60x40 (4-6 Pers., 3 Std. Vorbestellung);23,00
+S5;Party Pizza Blech 1 Belag 60x40 (4-6 Pers., 3 Std. Vorbestellung);26,00
+S6;Party Pizza Blech 2 Beläge 60x40 (4-6 Pers., 3 Std. Vorbestellung);30,00
+S7;Party Pizza Blech 3 Beläge 60x40 (4-6 Pers., 3 Std. Vorbestellung);33,00`;
+
+const EXT=[
+{"n":"Extra Ananas","p":1,"t":[1,2,4]},{"n":"Extra Broccoli","p":1,"t":[1,2,4]},{"n":"Extra Champignons","p":1,"t":[1,2,4]},{"n":"Extra Ei","p":1,"t":[1,2,4]},{"n":"Extra Mais","p":1,"t":[1,2,4]},{"n":"Extra Mozzarella","p":1,"t":[1,2,4]},{"n":"Extra Oliven","p":1,"t":[1,2,4]},{"n":"Extra Paprika","p":1,"t":[1,2,4]},{"n":"Extra Rucola","p":1,"t":[1,2,4]},{"n":"Extra Sardellen","p":1,"t":[1,2,4]},{"n":"Extra Zwiebeln","p":1,"t":[1,2,4]},{"n":"Extra Spinat","p":1,"t":[1,2,4]},{"n":"Extra Tomaten","p":1,"t":[1,2,4]},{"n":"Extra Salami","p":1,"t":[1,2,4]},{"n":"Extra Proscuitto","p":1,"t":[1,2,4]},{"n":"Extra Käse","p":1,"t":[1,2,4]},{"n":"Extra Artischocken","p":1,"t":[1,2,4]},{"n":"Extra Thunfisch","p":1,"t":[1,2,4]},{"n":"Extra Gorgonzola","p":1,"t":[1,2,4]},{"n":"Extra Spargel","p":1,"t":[1,2,4]},{"n":"Extra Sucuk","p":1,"t":[1,2,4]},{"n":"Extra Salsiccia","p":1,"t":[1,2,4]},{"n":"Extra Schafskäse","p":1,"t":[1,2,4]},{"n":"Extra Bolognese","p":1,"t":[1,2,4]},
+{"n":"Extra Hähnchenfleisch","p":1.5,"t":[1.5,2.5,4.5]},{"n":"Extra Krabben","p":1.5,"t":[1.5,2.5,4.5]},{"n":"Extra Lachs","p":1.5,"t":[1.5,2.5,4.5]},{"n":"Extra Lammfleisch","p":1.5,"t":[1.5,2.5,4.5]},{"n":"Extra Meeresfrüchte","p":1.5,"t":[1.5,2.5,4.5]},{"n":"Extra Garnelen","p":1.5,"t":[1.5,2.5,4.5]},{"n":"Extra Gyrosfleisch","p":1.5,"t":[1.5,2.5,4.5]},{"n":"Extra Parmaschinken","p":1.5,"t":[1.5,2.5,4.5]},
+{"n":"Ketchup","p":0.5},{"n":"Mayonnaise","p":0.5},{"n":"Currysauce","p":0.5},{"n":"BBQ-Sauce","p":0.5},{"n":"Süß-sauer-Sauce","p":0.5},{"n":"Kräutercreme","p":0.5},{"n":"Tzatziki","p":0.5},{"n":"Basmatireis","p":3},{"n":"Beilagensalat","p":2.5},
+{"n":"Mit Käse überbacken","p":1},{"n":"Hähnchen statt Schwein","p":1},{"n":"Knoblauch","p":0,"g":"rm"},{"n":"Scharf","p":0,"g":"rm"}
+];
+
+/* Exakte Zutaten je Gericht aus der Speisekarte */
+const PBASE=["Tomatensauce","Käse","Oregano"];
+const ING={
+"300":[...PBASE],
+"301":[...PBASE,"Sardellen","Kapern","Oliven","Zwiebeln"],
+"302":[...PBASE,"Champignons"],
+"303":[...PBASE,"Zwiebeln"],
+"304":[...PBASE,"Salami"],
+"305":[...PBASE,"Artischocken"],
+"306":[...PBASE,"Blattspinat","Knoblauch"],
+"307":[...PBASE,"Prosciutto"],
+"308":[...PBASE,"Hackfleischsauce","Spaghetti"],
+"309":[...PBASE,"Thunfisch"],
+"310":[...PBASE,"Prosciutto","Champignons"],
+"311":[...PBASE,"Prosciutto","Ananas"],
+"312":[...PBASE,"Prosciutto","Salami"],
+"313":[...PBASE,"Thunfisch","Zwiebeln","Knoblauch"],
+"314":[...PBASE,"Mozzarella","frische Tomaten","Basilikum"],
+"315":[...PBASE,"Prosciutto","Paprika","Champignons","Artischocken"],
+"316":[...PBASE,"Prosciutto","Champignons","Artischocken","Oliven"],
+"317":[...PBASE,"Champignons","Paprika","Spinat","Zwiebeln","Artischocken"],
+"318":[...PBASE,"Thunfisch","Paprika","Zwiebeln","Knoblauch","Peperoni"],
+"319":[...PBASE,"Lammfleisch","Zwiebeln","Paprika","Champignons"],
+"320":[...PBASE,"Lammfleisch","Zwiebeln","Knoblauch"],
+"321":[...PBASE,"Meeresfrüchte","Knoblauch"],
+"322":[...PBASE,"Rucola","Parmesankäse","Parmaschinken"],
+"323":[...PBASE,"Hähnchenfleisch","Barbecuesauce","Jalapenos","Mais"],
+"324":[...PBASE,"Broccoli","Spargel","Mais"],
+"325":["Tomatensauce","Käse","Oregano","Thunfisch","Champignons","Zwiebeln","Paprika"],
+"326":["Tomatensauce","Käse","Oregano","Prosciutto","Salami","Champignons","Zwiebeln"],
+"327":["Tomatensauce","Käse","Oregano","Gyros","Zwiebeln","Schafskäse","Spinat","Knoblauch"],
+"328":[...PBASE,"4 Käsesorten"],
+"329":[...PBASE,"Sucuk","gekochtes Ei","Oliven"],
+"330":[...PBASE,"Salsiccia","Gorgonzola"],
+"331":[...PBASE,"Salami","Peperoni"],
+"332":[...PBASE,"Thunfisch","Ananas"],
+"333":[...PBASE,"Broccoli","Thunfisch","Zwiebeln","Knoblauch"],
+"334":[...PBASE,"Lachs","Broccoli","Hollandaisesauce"],
+"335":[...PBASE,"Krabben","Knoblauch"],
+"336":[...PBASE,"Garnelen","Knoblauch"],
+"340":[...PBASE,"Gyros","Zwiebeln","Knoblauch","Mais"],
+"341":[...PBASE,"frische Tomaten","Hähnchen","Schafskäse"],
+"342":[...PBASE,"Lachs","Krabben","Spinat","Knoblauch"],
+"343":[...PBASE,"Parmaschinken","Champignons","frische Tomaten"],
+"344":[...PBASE,"Prosciutto","Salami","Champignons","Zwiebeln"],
+"345":[...PBASE,"frische Tomaten","Spinat","Zwiebeln","Schafskäse","milde Peperoni"],
+"346":[...PBASE,"Zucchini","Krabben","Ingwer","Knoblauch","Peperoni"],
+"347":[...PBASE,"Sucuk","Zwiebeln","milde Peperoni","Schafskäse","Mais"],
+"348":[...PBASE,"Auberginen","Zucchini","Ingwer","indischer Käse"],
+"349":[...PBASE,"Hähnchencurry","Kartoffeln"],
+"350":[...PBASE,"Gyros","Spinat","Schafskäse"],
+"351":[...PBASE,"Salsiccia","Zwiebeln","milde Peperoni","Oliven","Schafskäse"],
+"352":[...PBASE,"Calamari Fritti"],
+"353":[...PBASE,"Lachs","Zwiebeln","Knoblauch"],
+"354":[...PBASE,"Hähnchen","Speck","Erbsen","Knoblauch","Oliven"],
+"355":[...PBASE,"Hollandaisesauce","Prosciutto","Oliven","milde Peperoni","Broccoli"],
+"356":[...PBASE,"Pommes"],
+"357":[...PBASE,"Thunfisch","Salami","Ingwer","scharfe Chili"],
+"358":[...PBASE,"Salsiccia","Champignons","Zwiebeln","Knoblauch","Peperoni"],
+"359":[...PBASE,"Sauce Hollandaise","Spinat","Mozzarella","Knoblauch"],
+"360":[...PBASE,"Currysauce","Wurst"],
+"361":[...PBASE,"Spinat","Gorgonzola","Knoblauch"],
+"377":["Tomatensauce"],"378":["Hackfleischsauce"],"379":["Knoblauch","Olivenöl","Peperoni"],
+"380":["Zucchini","Speck","Knoblauch","Zwiebeln","Oliven"],
+"381":["Peperoni","Oliven","Tomatensauce","Knoblauch"],
+"382":["Meeresfrüchte","Garnelen","Knoblauch","Tomatensauce"],
+"383":["Tomatensauce","Knoblauch","Zwiebeln"],
+"384":["Ei","Speck","Sahnesauce"],
+"385":["Hähnchenfleisch","Zwiebeln","Champignons","Tomaten-Sahne-Sauce"],
+"386":["Kapern","Oliven","Sardellen","Knoblauch","Tomatensauce"],
+"387":["Spinat","Knoblauch","Tomaten-Sahne-Sauce"],
+"388":["Garnelen","Knoblauch","Tomatensauce"],
+"389":["Erbsen","Broccoli","Zucchini","Zwiebeln","Champignons","Knoblauch","Sahnesauce"],
+"390":["Zwiebeln","Erbsen","Sahnesauce"],
+"391":["Tomatensauce"],"392":["Hackfleischsauce"],
+"393":["Speck","Zwiebeln","Knoblauch","Tomatensauce","Basilikum"],
+"394":["Lachs","Zwiebeln","Tomaten-Sahnesauce"],
+"395":["Hähnchen","Zwiebeln","Steinpilze","Sahnesauce"],
+"396":["Hähnchenfleisch","Pfifferlinge","Zwiebeln","Sahnesauce"],
+"397":["Spinat","Mozzarella","Tomatensauce"],
+"398":["4 Käsesorten","Sahnesauce"],
+"399":["Hähnchen","Artischocken","Paprika","Kapern","frische Tomaten","Olivenöl"],
+"400":["Krabben","Broccoli","Champignons","Tomaten-Sahnesauce"],
+"401":["Hähnchenfleisch","Zucchini","Zwiebeln","Curry-Creme-Sauce"],
+"402":["Babymuscheln","Tomaten","Knoblauch-Sauce"],
+"403":["Zwiebeln","Knoblauch","Tomaten-Sahnesauce"],
+"404":["Zwiebeln","Knoblauch","Paprika","Champignons","Bolognese-Sahnesauce"],
+"410":["Basilikum","Tomatensauce"],
+"411":["Broccoli","Prosciutto","Champignons","Sahnesauce"],
+"412":["Lachs","Knoblauch","Zwiebeln","Tomaten-Sahnesauce"],
+"413":["Sahnesauce","Zwiebeln","Broccoli"],
+"414":["Hähnchen","Krabben","Broccoli","Knoblauch","Sahnesauce"],
+"415":["Garnelen","Knoblauch","Sahnesauce"],
+"416":["Artischocken","Champignons","Erbsen","Prosciutto","Tomatensauce"],
+"417":["Bolognesesauce"],
+"420":["Prosciutto","Sahnesauce"],"421":["Hackfleischsauce"],
+"422":["Krabben","Knoblauch","Sahnesauce"],
+"423":["Broccoli","Prosciutto","Erbsen","Tomaten-Sahnesauce"],
+"424":["Spinat","Mozzarella","Tomatensauce"],
+"425":["Gyros","Curry-Sahnesauce"],
+"426":["Ananas","Prosciutto","Sahnesauce"],
+"428":["Basilikum","Sahnesauce"],"429":["Gorgonzola","Sahnesauce"],
+"430":["4 Käsesorten","Sahnesauce"],
+"431":["Prosciutto","Krabben","Champignons","Tomaten-Sahnesauce"],
+"432":["Hackfleischsauce","Prosciutto","Champignons","Erbsen"],
+"433":["Hähnchen","Curry-Sahnesauce"],
+"436":["Ricotta","Spinat","Bolognese"],
+"437":["Sahne","Erbsen","Champignons","Vorderschinken"],
+"441":["Sahne","Vorderschinken","Pilze"],
+"442":["Hackfleischsauce"],
+"460":["Salat","Pommes"],"461":["Salat","Pommes"],"462":["Zwiebeln","Salat","Pommes"],
+"463":["grüner Pfeffer","Sahnesauce","Salat","Pommes"],
+"464":["Prosciutto","Ananas","Käse","Salat","Pommes"],
+"465":["Hackfleischsauce","Prosciutto","Käse","Salat","Pommes"],
+"466":["Champignons","Rahmsauce","Salat","Pommes"],
+"467":["Rahmsauce","Champignons","Salat","Pommes"],
+"468":["Zwiebeln","Salat","Pommes"],
+"469":["Weißweinsauce","Salat","Pommes"],
+"470":["Orangensaft-Sauce","Salat","Pommes"],
+"471":["Weißwein-Zitronen-Sauce","Salat","Pommes"],
+"480":["Salat","Kroketten"],"481":["Metaxasauce","Salat","Salzkartoffeln"],
+"482":["Astagon Sauce","Pommes","Salat"],"483":["Gorgonzola-Sauce","Salat","Pommes"],
+"489":["Kokosnusssauce","Mandel","Curry-Sahnesauce","Rosinen","Cashewnüsse"],
+"490":["Butter-Knoblauch-Sauce","Salat","Pommes"],
+"491":["Weißwein","Knoblauch","Zitronensauce","Salat","Kroketten"],
+"492":["Butter-Knoblauch-Sauce","Zitronensauce","Salat","Kroketten"],
+"493":["Tomaten","Zwiebeln","Currysauce","Basmatireis"],
+"494":["Spinat","Currycreme Sauce","Basmatireis"],
+"495":["Gemüse","Basmatireis","Currysauce"],
+"496":["Salat","Pommes","Tzatziki-Sauce","Zwiebeln"],
+"497":["Zwiebeln","Salat","Pommes","Tzatziki"],
+"498":["Salat","Pommes","Tzatziki","Zwiebeln"],
+"500":["Salat","Pommes","Zwiebeln","Tzatziki-Sauce"],
+"501":["Salat","Pommes","Zwiebeln","Tzatziki-Sauce"],
+"502":["Schafskäse","Paprika","Salat","Pommes","Zwiebeln","Tzatziki-Sauce"],
+"505":["Metaxa-Sauce","Salat","Pommes"],"506":["grüne Pfeffersauce","Salat","Pommes"],
+"508":["Pommes"],"509":["Salat","Pommes","Zwiebeln","Tzatziki-Sauce"],
+"510":["Zwiebeln","frische Tomaten","Salat","Pommes","Tzatziki-Sauce"],
+"511":["Sahnesauce","Zwiebeln","frische Tomaten","Salat","Pommes"],
+"515":["frische Kräuter","Pommes","Salat"],"516":["Gorgonzolasauce","Pommes","Salat"],"517":["grüne Pfeffersauce","Pommes","Salat"],
+"520":["Salat","Tomaten","Gurken","Zwiebeln","Sauce","Farm Potatoes"],
+"521":["Speck","Salat","Tomaten","Gurken","Zwiebeln","Sauce","Farm Potatoes"],
+"522":["Salat","Gurken","Tomaten","Zwiebeln","Chilisauce","Sauce","Pommes"],
+"523":["Salat","Gurken","Tomaten","Zwiebeln","Sauce"],
+"524":["Salat","Gurken","Tomaten","Zwiebeln","Sauce","Pommes"],
+"525":["Gurken","Tomaten","Zwiebeln","Salat","Sauce","Pommes"],
+"526":["Gurken","Tomaten","Zwiebeln","Salat","Käse","Sauce","Pommes"],
+"527":["Gurken","Tomaten","Zwiebeln","Salat","Chilisauce","Sauce","Pommes"],
+"528":["Gurken","Tomaten","Zwiebeln","Salat","Sauce","Pommes"],
+"529":["Gurken","Tomaten","Zwiebeln","Salat","Jalapenos","Sauce","Pommes"],
+"530":["Gurken","Tomaten","Zwiebeln","Salat","Käse","Sauce","Pommes"],
+"531":["Gurken","Tomaten","Zwiebeln","Salat","Käse","Sauce","Pommes"],
+"625":["Weichkäse","Gemüse","Currysauce","Basmatireis"],
+"626":["Weichkäse","Spinat","Currysauce","Basmatireis"],
+"627":["Weichkäse","Tomaten","Zwiebeln","Sahnesauce","Basmatireis"],
+"628":["Tomaten","Zwiebeln","Ingwer","Basmatireis"],
+"629":["Kichererbsen","Kartoffeln","Tomaten","Koriander","Currysauce","Basmatireis"],
+"630":["Paprika","Zwiebeln","Mandeln","Basmatireis"],
+"631":["Gemüse","Basmatireis"],"632":["Reis"],
+"640":["Currysauce","Basmatireis"],"642":["Zwiebeln","Paprika","Currysauce","Basmatireis"],
+"643":["Spinat","Currysauce","Knoblauch","Basmatireis"],"644":["Gemüse","Basmatireis"],
+"645":["Kartoffeln","Basmatireis"],"646":["Kokosnusssauce","Mandel","Curry-Sahnesauce","Rosinen","Cashew","Basmatireis"],
+"650":["Cashewnüsse","Mandeln","Rosinen","Tomaten","Zwiebeln"],
+"651":["Cashewnüsse","Mandeln","Rosinen","Tomaten","Zwiebeln"],
+"652":["Cashewnüsse","Mandeln","Rosinen","Tomaten","Zwiebeln"],
+"653":["Krabben","Putenfleisch","Currysauce"],"655":["Meeresfrüchte","Tomatensauce"],
+"662":["Tomaten","Zwiebeln","Oliven"],"663":["Tomaten","Mozzarella","Basilikum"],
+"670":["Lachs","Krabben"],"671":["Gyros","Tzatziki"],
+"672":["Tanduri Hähnchen","Olivenöl","Zitronensauce"],
+"673":["Baby Calamari","Zitronen-Olivenöl-Sauce"],
+"675":["Ei","Prosciutto","Käse"],
+"676":["Thunfisch","Ei","Oliven","Käse"],
+"677":["Hähnchenbruststreifen","Ei","Oliven"],
+"678":["Ei","Ananas","Artischocken","Oliven"],
+"679":["Schafskäse","Peperoni","Oliven"],
+"680":["Zwiebeln"],"681":["Zwiebeln"],
+"682":["Champignons","Zwiebeln"],
+"685":["Kräutercreme"],"686":["Käse"],
+"687":["Gyros","Zwiebeln"],"688":["Broccoli","Mais","Hähnchen"],
+"689":["Sucuk","Spinat"],"690":["Prosciutto"],"691":["Thunfisch"],
+"692":["Spinat","Weichkäse"],"693":["Lammfleisch","Zwiebeln"],
+"694":["Salami"],"695":["Salami","Prosciutto"],"696":["Sucuk"],
+"697":["Sardellen","Zwiebeln"],"698":["Hähnchen","BBQ-Sauce","Paprika","Mais"],
+"440":["Spaghetti al Pesto","Tortellini alla Panna","Napoli"],
+"700":["Tomaten","Salat","Gurken","Zwiebeln","Remoulade","Sauce"],
+"701":["Tomaten","Salat","Gurken","Zwiebeln","Remoulade","Sauce"],
+"702":["Tomaten","Salat","Gurken","Zwiebeln","Remoulade","Sauce"],
+"703":["Tomaten","Salat","Gurken","Zwiebeln","Remoulade","Sauce","Ei"],
+"704":["Tomaten","Salat","Gurken","Zwiebeln","Remoulade","Sauce"],
+"705":["Tomaten","Salat","Gurken","Zwiebeln","Remoulade","Sauce","Ei"],
+"706":["Tomaten","Salat","Gurken","Zwiebeln","Remoulade","Sauce"],
+"726":["Pommes"],
+"727":["Rosmarinkartoffeln"],
+"728":["Lachsfilet","Currysauce","Basmatireis"],
+"729":["Mixgemüse","Weißweinsauce"],
+"730":["Currysauce","Reis"]
+};
+
+const FREE_SAUCES=["Ketchup","Mayonnaise","Currysauce","BBQ-Sauce","Süß-sauer-Sauce","Kräutercreme"];
+const DRESSINGS=["Dressing: Cocktail","Dressing: Joghurt","Dressing: Essig/Öl"];
+const isSnackSauce=nr=>["619","620","621","622","623","624"].includes(nr);
+const isAngebot=nr=>nr==="S1"||nr==="S2";
+const isBlech=nr=>["S4","S5","S6","S7"].includes(nr);
+const isSaladChoice=d=>!!(d&&!isAngebot(d.nr)&&!isBlech(d.nr)&&/salat/i.test(d.name||""));
+const cmpDe=(a,b)=>String(a).localeCompare(String(b),"de",{sensitivity:"base"});
+const stripExtraPrefix=s=>String(s||"").trim().replace(/^extra\s+/i,"");
+const stripOhnePrefix=s=>String(s||"").trim().replace(/^ohne\s+/i,"");
+const sortByName=(arr,getName,stripFn)=>[...arr].sort((a,b)=>{
+ const na=String(getName(a)||"").trim(),nb=String(getName(b)||"").trim();
+ if(!na&&!nb)return 0;if(!na)return 1;if(!nb)return -1;
+ const ka=stripFn?stripFn(na):na,kb=stripFn?stripFn(nb):nb;
+ return cmpDe(ka,kb)||cmpDe(na,nb);
+});
+const isGarlicWishName=n=>/\bknoblauch\b/i.test(String(n||""))&&!/sauce|soße|dip|creme|mayo|öl|brot|butter|dressing/i.test(String(n||""));
+const extraGrp=e=>{
+ if(!e)return"sau";
+ if(Array.isArray(e.t))return"top";
+ if(e.g==="rm"||e.g==="sau")return e.g;
+ const n=String(e.n||"").trim();
+ if(/^Ohne\b/i.test(n)||/^scharf$/i.test(n)||isGarlicWishName(n))return"rm";
+ return"sau";
+};
+const defaultIngs=()=>JSON.parse(JSON.stringify(ING));
+const dishIngList=nr=>Array.isArray(ings[nr])?ings[nr]:[];
+const hasFixedCocktail=d=>!!(d&&!isAngebot(d.nr)&&!isBlech(d.nr)&&!/salat/i.test(d.name||"")&&d.cat!=="Burger"&&d.cat!=="Pizzabrötchen & Baguettes"&&dishIngList(d.nr).includes("Salat"));
+const hasDressing=d=>isSaladChoice(d);
+const defaultEx=d=>hasFixedCocktail(d)?[{n:"Dressing: Cocktail",p:0}]:[];
+
+function parse(t){let c="";return t.split("\n").map(l=>l.trim()).filter(Boolean).flatMap(l=>{if(l[0]=="#"){c=l.slice(1).trim();return[]}
+ const p=l.split(";");if(p.length<3)return[];return[{cat:c,nr:p[0],name:p[1],opts:p[2].split("|").map(o=>{const i=o.lastIndexOf("=");return i<0?{l:"",p:pn(o)}:{l:o.slice(0,i),p:pn(o.slice(i+1))}}),ex:p[3]!="-"}]})}
+const optStr=d=>d.opts.map(o=>(o.l?o.l+"=":"")+num(o.p)).join("|");
+let menu=ld("menu",null)||parse(SAMPLE),extras=ld("extras",EXT),ings=ld("ings",null)||defaultIngs(),hist=ld("hist",[]),S=ld("order",null)||{lines:[],del:false,f:{pay:"Bar"}},cat="",ov=[],cust=ld("cust",[]);
+const fix=o=>{o.f=o.f||{};o.lines=(o.lines||[]).map(l=>({...l,ex:l.ex||[],note:l.note||"",price:l.price||0,qty:l.qty||1}));return o};
+hist=hist.filter(x=>x&&x.o).map(x=>({...x,o:fix(x.o)}));fix(S);S.f.pay="Bar";delete S.f.floor;
+const sameDay=(a,b)=>new Date(a).toDateString()==new Date(b).toDateString();
+const today=()=>Math.max(0,...hist.filter(x=>sameDay(x.t,Date.now())).map(x=>+x.o.no||0));
+const subTotal=o=>Math.round((o.lines||[]).reduce((s,l)=>s+(l.price+(l.ex||[]).reduce((a,e)=>a+e.p,0))*l.qty,0)*100)/100;
+const discOf=o=>{const sc=Math.round(subTotal(o)*100);return o&&o.firmen&&sc>=3000?Math.round(sc*0.1)/100:0};
+const total=o=>Math.max(0,Math.round((subTotal(o)-discOf(o))*100)/100);
+const mbwVal=o=>Math.round((o.lines||[]).filter(l=>{const d=menu.find(m=>m.nr==l.nr);return (!d||d.cat!=="Getränke")&&!["751","752"].includes(String(l.nr))}).reduce((s,l)=>s+(l.price+(l.ex||[]).reduce((a,e)=>a+e.p,0))*l.qty,0)*100)/100;
+const save=()=>{sv("order",S);sv("hist",hist);window.syncPush&&window.syncPush()};
+function applyRemote(c,o){if(c){menu=c.menu;extras=c.extras;if(c.ings&&typeof c.ings==="object")ings=c.ings;sv("menu",menu);sv("extras",extras);sv("ings",ings)}
+ if(o){hist=o.filter(x=>x&&x.o).map(x=>({...x,o:fix(x.o)}));sv("hist",hist);if(!S.lines.length)S.no=today()+1}
+ render()}
+if(!S.lines.length)S.no=today()+1;S.no=S.no||today()+1;
+
+function render(){
+ const cs=[...new Set(menu.map(d=>d.cat))];
+ $("#cats").innerHTML=["Alle",...cs].map(c=>`<button class="s ${(cat||"Alle")==c?"on":""}" data-c="${h(c)}">${h(c||"Sonstiges")}</button>`).join("");
+ let lc="";$("#list").innerHTML=menu.map((d,i)=>[d,i]).filter(([d])=>!cat||d.cat==cat).map(([d,i])=>{
+  const n=S.lines.filter(l=>l.nr==d.nr).reduce((a,l)=>a+l.qty,0),hd=d.cat!=lc&&d.cat?`<div class="hdr">${h(d.cat)}</div>`:"";lc=d.cat;
+  return hd+`<div class="d ${n?"sel":""}" data-i="${i}"><b>${h(d.nr)}</b><span>${h(d.name)}</span><span class="c">${n?"✓ "+n+"×":""}</span><span class="m">${d.opts.length>1?"ab ":""}${eur(Math.min(...d.opts.map(o=>o.p)))}</span></div>`}).join("");
+ $("#no").textContent="Bestellung Nr. "+S.no;rdUpdate();
+ $("#lines").innerHTML=S.lines.map((l,i)=>{const d=menu.find(m=>m.nr==l.nr)||null,dch=drinkChoices(d),dt=[...l.ex.map(e=>(/^Ohne\b/i.test(e.n)?"- ":"+ ")+e.n),l.note].filter(Boolean).join(", ");return `<div class="l"><div class="r"><div><div style="font-size:19px">${l.qty}× ${h(l.nr+" "+l.name)}${l.size?" ("+h(l.size)+")":""}</div>${dt?`<div class="gr">${h(dt)}</div>`:""}<div class="m">${eur((l.price+l.ex.reduce((a,e)=>a+e.p,0))*l.qty)}</div></div>
+  <span class="ic">${dch?`<button class="s g" data-dk="${i}">Sorte</button>`:(!isDrink(d)&&extras.length?`<button class="s g" data-e="${i}">Extras</button>`:"")}<button class="s" data-q="${i}" data-d="-1">−</button><button class="s" data-q="${i}" data-d="1">+</button><button class="s" data-q="${i}" data-d="-999">🗑</button></span></div></div>`}).join("")||'<div class="empty-cart">Noch nichts bestellt.</div>';
+ $("#tot").textContent=eur(total(S));
+ const st=subTotal(S),dc=discOf(S),fb=$("#bFirmen");
+ if(fb){
+  fb.style.background=dc>0?"rgba(52,199,89,.15)":"";
+  fb.style.color=dc>0?"var(--ac)":S.firmen?"var(--or)":"var(--mut)";
+  fb.style.fontWeight=S.firmen?"700":"400";
+  fb.innerHTML=`<span>Firmen-Angebot (−10 % ab 30,00 €)</span><span style="white-space:nowrap">${dc>0?"−"+eur(dc):S.firmen?"noch "+eur(Math.max(0,Math.round((30-st)*100)/100)):"aus"}</span>`;
+ }
+ const mh=$("#mbwHint");
+ if(mh){
+  const mv=mbwVal(S);
+  if(S.del&&S.lines.length&&mv<10){mh.style.display="block";mh.style.color="var(--or)";mh.textContent=`Hinweis: Mindestbestellwert 10,00 € (ohne Getränke, ohne Eis) – aktuell ${eur(mv)} (noch ${eur(Math.round((10-mv)*100)/100)})`}
+  else if(S.del&&S.lines.length&&st>=12){mh.style.display="block";mh.style.color="var(--ac)";mh.textContent="✓ Lieferung frei Haus (ab 12,00 € erreicht)"}
+  else if(S.del&&S.lines.length&&st<12){mh.style.display="block";mh.style.color="var(--mut)";mh.textContent=`Noch ${eur(Math.round((12-st)*100)/100)} bis Lieferung frei Haus (ab 12,00 €)`}
+  else{mh.style.display="none";mh.textContent=""}
+ }
+ S.f.pay="Bar";delete S.f.floor;
+ $("#bBon").disabled=!S.lines.length;$("#bBon").style.opacity=S.lines.length?1:.4;
+ $("#mA").className=S.del?"":"g";$("#mL").className=S.del?"o":"";$("#addr").style.display=S.del?"flex":"none";
+ $("#f_pay").textContent="Zahlart: Bar";
+ for(const k in FD){const b=$("#f_"+k);if(!b)continue;b.textContent=S.f[k]||FD[k][0];b.style.color=S.f[k]?"var(--fg)":"var(--mut)"}
+ save();
+}
+function sheet(title,body,foot,cancel="Schließen"){
+ const o=document.createElement("div");o.className="ov";
+ o.innerHTML=`<div class="sh"><div class="hd"><button class="s" data-x>${cancel}</button><b>${h(title)}</b><span></span></div><div class="bd">${body}</div>${foot?`<div class="ft">${foot}</div>`:""}</div>`;
+ o.querySelector("[data-x]").onclick=()=>{o.remove();ov=ov.filter(x=>x!=o)};document.body.append(o);ov.push(o);return o}
+const close=o=>{o.remove();ov=ov.filter(x=>x!=o)};
+
+const isDrink=d=>!!(d&&d.cat==="Getränke");
+const DRINK_PREFIXES=["Bier","Durstlöscher","Eistee","Wasser","Saft","Wein","Fassbrause"];
+function drinkChoices(d){
+ if(!isDrink(d))return null;
+ const raw=String(d.name||"").trim();
+ if(!raw)return null;
+ // Sonderfall wie "ital. Rot- oder Weißwein 0,7 l"
+ const mHy=raw.match(/^((?:.*\s)?)([A-Za-zÄÖÜäöüß]+)-\s+oder\s+([A-Za-zÄÖÜäöüß]+?)((?:wein|bier|saft|tee|wasser|schorle|limonade|mix|cola))(\s.*)?$/i);
+ if(mHy){
+  const pre=mHy[1]||"",a=mHy[2],b=mHy[3],suf=mHy[4],vol=mHy[5]||"",sub=vol.trim();
+  return[{label:a+suf,lineName:(pre+a+suf+vol).trim(),sub},{label:b+suf,lineName:(pre+b+suf+vol).trim(),sub}];
+ }
+ // Volumen hinten abtrennen (z. B. "0,33 l", "1,0 l", "0,5 l")
+ let body=raw,vol="";
+ const mVol=raw.match(/^(.+?)(\s+\d+(?:[.,]\d+)?\s*(?:l|ml|cl)\b.*)$/i);
+ if(mVol){body=mVol[1].trim();vol=mVol[2]}
+ let pre="",rest=body;
+ for(const p of DRINK_PREFIXES){
+  const re=new RegExp("^"+p+"\\s+(.+)$","i");
+  const mp=body.match(re);
+  if(mp){pre=body.slice(0,p.length)+" ";rest=mp[1].trim();break}
+ }
+ let parts=[];
+ if(rest.includes("/"))parts=rest.split("/").map(x=>x.trim()).filter(Boolean);
+ else if(/\s+oder\s+/i.test(rest))parts=rest.split(/\s+oder\s+/i).map(x=>x.trim()).filter(Boolean);
+ if(parts.length<2)return null;
+ const sub=vol.trim();
+ return parts.map(label=>({label,lineName:(pre+label+vol).trim(),sub}));
+}
+
+function drinkSheet(d,o,q=1,edit=null){
+ const choices=drinkChoices(d);
+ if(!choices){add(d,o,[],"",q);return}
+ const isEdit=!!edit;
+ let note=isEdit?(edit.line.note||""):"";
+ const counts=choices.map(()=>0);
+ let selIdx=choices.findIndex(c=>isEdit&&c.lineName===edit.line.name);
+ if(q>1&&isEdit)counts[selIdx>=0?selIdx:0]=q;
+
+ const foot=q>1||isEdit?`<button class="g" data-ok>${isEdit?"Speichern":"Hinzufügen"}</button>`:"";
+ const sh=sheet(q>1?`Getränk wählen (${q}×)`:"Getränk wählen","",foot,"Abbrechen");
+ const bd=sh.querySelector(".bd");
+
+ const sumPicked=()=>counts.reduce((a,b)=>a+b,0);
+ function applyRows(rows){
+  const cleanNote=note.trim();
+  const key=a=>a.map(e=>e.n).sort().join("|");
+  let ins=isEdit?edit.idx:S.lines.length;
+  if(isEdit)S.lines.splice(edit.idx,1);
+  rows.forEach(({choice,qty})=>{
+   if(qty<1)return;
+   const f=S.lines.find(l=>l.nr==d.nr&&l.name==choice.lineName&&l.size==o.l&&key(l.ex)==""&&l.note==cleanNote);
+   if(f)f.qty+=qty;
+   else S.lines.splice(ins++,0,{nr:d.nr,name:choice.lineName,size:o.l,price:o.p,qty,ex:[],note:cleanNote});
+  });
+  close(sh);render();
+ }
+ function updateOk(){
+  const okBtn=sh.querySelector("[data-ok]");if(!okBtn)return;
+  if(q>1){const tot=sumPicked();okBtn.textContent=`${isEdit?"Speichern":"Hinzufügen"} (${tot}/${q})`;okBtn.disabled=tot!==q;okBtn.style.opacity=tot===q?1:.4}
+  else{const ok=selIdx>=0;okBtn.disabled=!ok;okBtn.style.opacity=ok?1:.4}
+ }
+ function draw(){
+  const sub=`${h(d.nr)} · ${h(d.name)}${o.l?" ("+h(o.l)+")":""} · je ${eur(o.p)}`;
+  if(q===1){
+   bd.innerHTML=`<div class="m" style="margin-bottom:10px">${sub}</div>`+
+    `<div class="drk-grid">${choices.map((c,i)=>`<button data-di="${i}" class="${selIdx===i?"on":""}">${h(c.label)}${c.sub?`<small>${h(c.sub)}</small>`:""}</button>`).join("")}</div>`+
+    `<div class="ext-sec">Notiz (optional)</div><input id="drkNote" value="${h(note)}" placeholder="z. B. kalt, ohne Eis …" style="font-size:18px">`;
+  }else{
+   const tot=sumPicked(),rem=q-tot;
+   bd.innerHTML=`<div class="m" style="margin-bottom:6px">${sub}</div>`+
+    `<div style="margin-bottom:10px;font-weight:700;color:${rem===0?"var(--ac)":"var(--fg)"}">${rem===0?`✓ Alle ${q}× gewählt`:`Noch ${rem} von ${q} wählen`}</div>`+
+    `<div class="drk-list">${choices.map((c,i)=>`<div class="drk-row ${counts[i]?"on":""}">`+
+     `<div class="dn">${h(c.label)}${c.sub?`<small>${h(c.sub)}</small>`:""}</div>`+
+     `<button class="s" data-dm="${i}">−</button><span class="dq">${counts[i]}</span><button class="s g" data-dp="${i}">+</button>`+
+     `<button class="s all" data-da="${i}">Alle ${q}×</button></div>`).join("")}</div>`+
+    `<div class="ext-sec">Notiz (optional)</div><input id="drkNote" value="${h(note)}" placeholder="z. B. kalt, ohne Eis …" style="font-size:18px">`;
+  }
+  const ni=bd.querySelector("#drkNote");
+  if(ni)ni.oninput=e=>{note=e.target.value};
+  updateOk();
+ }
+ sh.onclick=e=>{
+  const di=e.target.closest("[data-di]");
+  if(di){const i=+di.dataset.di;if(isEdit){selIdx=i;draw()}else applyRows([{choice:choices[i],qty:1}]);return}
+  const dp=e.target.closest("[data-dp]");
+  if(dp){if(sumPicked()<q){counts[+dp.dataset.dp]++;draw()}return}
+  const dm=e.target.closest("[data-dm]");
+  if(dm){const i=+dm.dataset.dm;if(counts[i]>0){counts[i]--;draw()}return}
+  const da=e.target.closest("[data-da]");
+  if(da){const i=+da.dataset.da;counts.fill(0);counts[i]=q;draw();return}
+  if(e.target.closest("[data-ok]")){
+   if(q>1){if(sumPicked()!==q)return;applyRows(choices.map((choice,i)=>({choice,qty:counts[i]})))}
+   else if(selIdx>=0)applyRows([{choice:choices[selIdx],qty:1}]);
+  }
+ };
+ draw();
+}
+
+const sizeLbl=(d,l)=>d&&d.cat==="Pizzen"?({Klein:"Klein (24 cm)",Mittel:"Mittel (28 cm)",Jumbo:"Jumbo (40 cm)"})[l]||l:l;
+function pick(d,q=1){
+ if(d.opts.length>1){const o=sheet(d.name+": Größe wählen",`<div class="vs">${d.opts.map((x,i)=>`<button data-o="${i}"><span>${h(sizeLbl(d,x.l))}</span><span>${eur(x.p)}</span></button>`).join("")}</div>`,"","Abbrechen");
+  o.onclick=e=>{const b=e.target.closest("[data-o]");if(b){close(o);step(d,d.opts[b.dataset.o],q)}}}
+ else step(d,d.opts[0],q)}
+function step(d,o,q=1){
+ if(isDrink(d)){if(drinkChoices(d))drinkSheet(d,o,q,null);else add(d,o,[],"",q);return}
+ curSz=pizzaSz(d.nr,o.l);const def=defaultEx(d);
+ if((d.ex||hasDressing(d))&&extras.length)extraSheet(`${q}× ${d.name}${o.l?" ("+o.l+")":""}`,def,"",(ex,n,one)=>{
+  if(one&&q>1){add(d,o,ex,n,1);add(d,o,defaultEx(d),"",q-1)}else add(d,o,ex,n,q)
+ },"Hinzufügen",q,d);else add(d,o,def,"",q)}
+function add(d,o,ex,note,q=1){
+ const k=a=>a.map(e=>e.n).sort().join("|"),f=S.lines.find(l=>l.nr==d.nr&&l.name==d.name&&l.size==o.l&&k(l.ex)==k(ex)&&l.note==note);
+ if(f)f.qty+=q;else S.lines.push({nr:d.nr,name:d.name,size:o.l,price:o.p,qty:q,ex,note});render()}
+let curSz;const pizzaSz=(nr,l)=>{const d=menu.find(x=>x.nr==nr);return d&&d.cat=="Pizzen"?({klein:0,mittel:1,jumbo:2})[(l||"").toLowerCase()]:undefined},ep=e=>e.t&&curSz!=null?e.t[curSz]:e.p;
+
+function angebotPicker(type, cb) {
+  let buf = "";
+  const catFilter = type === "pizza" ? "Pizzen" : "Nudelgerichte";
+  const o = sheet(type === "pizza" ? "Pizza wählen" : "Pasta wählen", "", "", "Abbrechen");
+  const bd = o.querySelector(".bd");
+  bd.style.cssText += "display:flex;flex-direction:column";
+  const match = d => {
+    const q = buf.trim();
+    if (!q) return true;
+    if (/^\d+$/.test(q)) return d.nr.startsWith(q);
+    return nrm(d.name).includes(nrm(q));
+  };
+  const K = (c, cl = "") => `<button class="${cl}" data-k="${h(c)}">${h(c)}</button>`;
+  const R = l => `<div class="kr">${[...l].map(c => K(c)).join("")}</div>`;
+  function draw() {
+    const list = menu.filter(d => d.cat === catFilter && match(d)).slice(0, 6);
+    bd.innerHTML =
+      `<div class="dsp" style="margin:0 0 10px;${buf ? "" : "color:var(--mut)"}">${buf ? h(buf) : "Nummer oder Name tippen …"}</div>` +
+      `<div style="flex:1 1 0%;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;margin-bottom:10px">${list.map(d =>
+        `<div class="d" data-pick="${h(d.nr)}" style="border-radius:10px;margin-bottom:6px;border:0;background:var(--in)"><span><b>${h(d.nr)}</b>${h(d.name)}</span></div>`
+      ).join("") || '<div class="m">Nichts gefunden</div>'}</div>` +
+      `<div class="kb">${R("1234567890")}${R("qwertzuiopü")}${R("asdfghjklöä")}<div class="kr">${[..."yxcvbnmß"].map(c => K(c)).join("")}<button data-bs>⌫</button></div><div class="kr"><button class="w" data-k=" ">Leerzeichen</button></div></div>`;
+  }
+  o.onclick = e => {
+    const g = s => e.target.closest(s);
+    const p = g("[data-pick]");
+    if (p) { const d = menu.find(x => x.nr === p.dataset.pick); close(o); if (d) cb(d); return; }
+    const k = g("[data-k]");
+    if (k) { buf += k.dataset.k; draw(); return; }
+    if (g("[data-bs]")) { buf = buf.slice(0, -1); draw(); return; }
+  };
+  draw();
+}
+
+function extraSheet(title, ch, note, cb, label, qty = 1, dish = null) {
+  let sel = ch.map(e => ({ n: e.n, p: e.p || 0 })), one = false;
+  const nr = dish ? dish.nr : "";
+  const catName = dish ? dish.cat : "";
+  const isPizza = catName === "Pizzen" && !/Calzone/i.test(dish.name);
+  const isPasta = catName === "Nudelgerichte";
+  const isSchnitzel = catName === "Schnitzel";
+  const isSalad = /salat/i.test(dish ? dish.name : "");
+  const hasFreeSauce = isSnackSauce(nr);
+  const hasAngebot = isAngebot(nr);
+  const hasBlech = isBlech(nr);
+  const hasDr = hasDressing(dish);
+  const isSideSaladFixed = hasFixedCocktail(dish);
+
+  const dishIngs = dish ? dishIngList(nr).map(i => "Ohne " + i) : [];
+  const tabs = [];
+  if (hasBlech) {
+    tabs.push({ id: "bl", lbl: "Beläge wählen" });
+  } else {
+    if (hasAngebot) tabs.push({ id: "ang", lbl: "Angebot" });
+    if (hasFreeSauce) tabs.push({ id: "fs", lbl: "Sauce (gratis)" });
+    if (hasDr) tabs.push({ id: "dr", lbl: "Dressing" });
+    if (isPizza) tabs.push({ id: "top", lbl: "Beläge" });
+    if (nr !== "E9") tabs.push({ id: "sau", lbl: isPizza ? "Saucen & Beilagen" : "Extras & Saucen" });
+    tabs.push({ id: "rm", lbl: "Ohne / Wünsche" });
+  }
+  let tab = tabs[0].id;
+
+  const o = sheet(hasBlech ? "Beläge wählen" : hasDr ? "Dressing & Extras" : "Extras", "", `<button class="g" data-ok>${label}</button>`, "Abbrechen");
+  const bd = o.querySelector(".bd");
+
+  const hasSel = name => sel.some(x => x.n === name);
+  const toggleSel = (name, price) => {
+    if (hasSel(name)) sel = sel.filter(x => x.n !== name);
+    else sel.push({ n: name, p: price });
+  };
+
+  function updateOkBtn() {
+    const countSelected = sel.length + (note.trim() ? 1 : 0);
+    o.querySelector("[data-ok]").textContent = countSelected ? `${label} (${countSelected})` : label;
+  }
+
+  function draw() {
+    updateOkBtn();
+    let content = "";
+
+    if (tab === "bl") {
+      const incl = nr === "S5" ? 1 : nr === "S6" ? 2 : nr === "S7" ? 3 : 0;
+      const toppings = sortByName(
+        extras.filter(e => extraGrp(e) === "top" && String(e.n || "").trim())
+              .map(e => ({ n: stripExtraPrefix(e.n), p: 0 })),
+        it => it.n
+      );
+      content = `<div class="m" style="margin-bottom:8px">${incl ? `Wähle ${incl} ${incl > 1 ? "Beläge" : "Belag"} (inklusive):` : "Zusätzliche Beläge für das Blech wählen:"}</div>` +
+        `<div class="grid">${toppings.map(it => `<button data-n="${h(it.n)}" data-p="${it.p}" class="${hasSel(it.n)?"on":""}">${h(it.n)}<small>inkl.</small></button>`).join("")}</div>`;
+    } else if (tab === "dr") {
+      content = `<div class="m" style="margin-bottom:8px">${isSalad ? "Dressing für den Salat wählen (inklusive):" : "Dressing für den Beilagensalat wählen (inklusive):"}</div>` +
+        `<div class="grid">${DRESSINGS.map(n => `<button data-dr="${h(n)}" class="${hasSel(n)?"on":""}">${h(n.replace("Dressing: ",""))}<small>inkl.</small></button>`).join("")}</div>`;
+    } else if (tab === "ang") {
+      const slots = nr === "S1" ? [1] : [1, 2];
+      content = slots.map(i => {
+        const prefix = `Gericht ${i}: `;
+        const chosen = sel.find(x => x.n.startsWith(prefix));
+        const lbl = chosen ? chosen.n.slice(prefix.length) : "";
+        return `<div class="ext-sec" style="margin-top:${i===1?4:14}px">Gericht ${i}</div>` +
+          (chosen
+            ? `<div class="r" style="background:rgba(52,199,89,.15);padding:10px 14px;border-radius:14px;margin-bottom:6px;gap:8px"><b style="flex:1">${h(lbl)}</b><button class="s g" data-aex="${i}">Extras / Ohne</button><button class="s" data-acl="${i}">✕</button></div>`
+            : `<div class="two" style="margin-bottom:6px"><button class="g" data-ap="${i}" data-at="pizza">🍕 Pizza wählen</button><button class="g" data-ap="${i}" data-at="pasta">🍝 Pasta wählen</button></div>`);
+      }).join("") +
+      `<div class="ext-sec">Dressing für den Salat</div>` +
+      `<div class="grid">${DRESSINGS.map(n => `<button data-dr="${h(n)}" class="${hasSel(n)?"on":""}">${h(n.replace("Dressing: ",""))}<small>inkl.</small></button>`).join("")}</div>` +
+      `<div class="ext-sec">Sonstiges (optional)</div><input id="extNote" value="${h(note)}" placeholder="z. B. ohne Zwiebeln, Pizzabrötchen extra …" style="font-size:18px">`;
+    } else if (tab === "fs") {
+      content = `<div class="m" style="margin-bottom:8px">1 Sauce nach Wahl inklusive (gratis):</div>` +
+        `<div class="grid">${FREE_SAUCES.map(s => {
+          const n = "Sauce: " + s;
+          return `<button data-fs="${h(n)}" class="${hasSel(n)?"on":""}">${h(s)}<small>gratis</small></button>`;
+        }).join("")}</div>`;
+    } else if (tab === "top") {
+      const items = sortByName(
+        extras.filter(e => extraGrp(e) === "top" && String(e.n || "").trim() && curSz != null)
+              .map(e => ({ n: e.n, p: ep(e), rm: false })),
+        it => it.n,
+        stripExtraPrefix
+      );
+      content = `<div class="grid">${items.map(it => `<button data-n="${h(it.n)}" data-p="${it.p}" class="${hasSel(it.n)?"on":""}">${h(it.n)}<small>${it.p > 0 ? "+ "+eur(it.p) : "gratis"}</small></button>`).join("")}</div>`;
+    } else if (tab === "sau") {
+      const items = sortByName(
+        extras.filter(e => extraGrp(e) === "sau" && String(e.n || "").trim())
+              .filter(e => {
+                if (/überbacken/i.test(e.n) && !isPasta) return false;
+                if (/statt Schwein/i.test(e.n) && !isSchnitzel) return false;
+                return true;
+              })
+              .map(e => ({ n: e.n, p: e.p || 0 })),
+        it => it.n
+      );
+      const ckHintSau = isSideSaladFixed
+        ? `<div id="cocktailHint" class="m" style="margin-bottom:8px;font-weight:600;color:${hasSel("Ohne Salat") ? "var(--rd)" : "var(--ac)"}">${hasSel("Ohne Salat") ? "„Ohne Salat“ gewählt – Dressing: Cocktail wurde entfernt" : "✓ Beilagensalat inkl. Dressing: Cocktail (entfällt automatisch bei „Ohne Salat“)"}</div>`
+        : "";
+      content = ckHintSau + `<div class="grid">${items.map(it => `<button data-n="${h(it.n)}" data-p="${it.p}" class="${hasSel(it.n)?"on":""}">${h(it.n)}<small>${it.p > 0 ? "+ "+eur(it.p) : "gratis"}</small></button>`).join("")}</div>`;
+    } else {
+      const rmMap = new Map();
+      dishIngs.forEach(n => rmMap.set(n.trim().toLowerCase(), { n, p: 0, rm: true }));
+      extras.filter(e => extraGrp(e) === "rm" && String(e.n || "").trim()).forEach(e => {
+        const key = e.n.trim().toLowerCase();
+        rmMap.set(key, { n: e.n, p: e.p || 0, rm: /^Ohne\b/i.test(e.n) });
+      });
+      const items = sortByName([...rmMap.values()], it => it.n, stripOhnePrefix);
+      const ckHint = isSideSaladFixed
+        ? `<div id="cocktailHint" class="m" style="margin-bottom:8px;font-weight:600;color:${hasSel("Ohne Salat") ? "var(--rd)" : "var(--ac)"}">${hasSel("Ohne Salat") ? "„Ohne Salat“ gewählt – Dressing: Cocktail wurde entfernt" : "✓ Beilagensalat inkl. Dressing: Cocktail (entfällt automatisch bei „Ohne Salat“)"}</div>`
+        : "";
+      content = ckHint + (items.length
+        ? `<div class="grid">${items.map(it => `<button data-n="${h(it.n)}" data-p="${it.p}" class="${it.rm?"rm ":""}${hasSel(it.n)?"on":""}">${h(it.n)}<small>${it.p > 0 ? "+ "+eur(it.p) : "gratis"}</small></button>`).join("")}</div>`
+        : `<div class="m" style="margin:12px 0">Für dieses Gericht sind keine einzelnen Zutaten zum Weglassen hinterlegt.</div>`) +
+        `<div class="ext-sec">Eigene Notiz (z. B. wenig Käse, gut durch)</div><input id="extNote" value="${h(note)}" placeholder="Sonderwunsch eintippen …" style="font-size:18px">`;
+    }
+
+    bd.innerHTML =
+      `<h3 style="margin:0 0 10px">${h(title)}</h3>` +
+      (qty > 1 ? `<div class="chips" style="margin-bottom:10px"><button class="s ${!one ? "on" : ""}" data-one="0">Alle ${qty}×</button><button class="s ${one ? "on" : ""}" data-one="1">Nur 1×</button></div>` : "") +
+      (tabs.length > 1 ? `<div class="chips" style="margin-bottom:12px">${tabs.map(t => `<button class="s ${tab === t.id ? "on" : ""}" data-etab="${t.id}">${t.lbl}</button>`).join("")}</div>` : "") +
+      content;
+
+    const ni = bd.querySelector("#extNote");
+    if (ni) ni.oninput = e => { note = e.target.value; updateOkBtn(); };
+  }
+
+  o.onclick = e => {
+    const w = e.target.closest("[data-one]");
+    if (w) { one = w.dataset.one == "1"; draw(); return; }
+    const tb = e.target.closest("[data-etab]");
+    if (tb) { tab = tb.dataset.etab; draw(); return; }
+    const acl = e.target.closest("[data-acl]");
+    if (acl) { sel = sel.filter(x => !x.n.startsWith(`Gericht ${acl.dataset.acl}: `)); draw(); return; }
+    const aex = e.target.closest("[data-aex]");
+    if (aex) {
+      const slot = aex.dataset.aex;
+      const chosen = sel.find(x => x.n.startsWith(`Gericht ${slot}: `));
+      if (!chosen) return;
+      const mNr = chosen.n.slice(`Gericht ${slot}: `.length).split(" ")[0];
+      const subDish = menu.find(m => m.nr === mNr) || null;
+      const prevSz = curSz;
+      curSz = (subDish && subDish.cat === "Pizzen") ? 1 : undefined;
+      extraSheet(`${subDish ? subDish.name : "Gericht " + slot}`, [], "", (subEx, subNote) => {
+        curSz = prevSz;
+        subEx.forEach(item => {
+          if (!sel.some(x => x.n === item.n)) sel.push(item);
+        });
+        if (subNote) note = note ? note + ", " + subNote : subNote;
+        draw();
+      }, "Übernehmen", 1, subDish);
+      return;
+    }
+    const ap = e.target.closest("[data-ap]");
+    if (ap) {
+      const slot = ap.dataset.ap, type = ap.dataset.at;
+      angebotPicker(type, d => {
+        sel = sel.filter(x => !x.n.startsWith(`Gericht ${slot}: `));
+        sel.push({ n: `Gericht ${slot}: ${d.nr} ${d.name}`, p: 0 });
+        draw();
+      });
+      return;
+    }
+    const fb = e.target.closest("[data-fs]");
+    if (fb) {
+      const name = fb.dataset.fs;
+      const already = hasSel(name);
+      sel = sel.filter(x => !/^Sauce:\s/.test(x.n));
+      if (!already) sel.push({ n: name, p: 0 });
+      draw(); return;
+    }
+    const dr = e.target.closest("[data-dr]");
+    if (dr) {
+      const name = dr.dataset.dr;
+      const already = hasSel(name);
+      sel = sel.filter(x => !/^Dressing:\s/.test(x.n));
+      if (!already) sel.push({ n: name, p: 0 });
+      draw(); return;
+    }
+    const b = e.target.closest(".grid button[data-n]");
+    if (b) {
+      const nm = b.dataset.n;
+      toggleSel(nm, parseFloat(b.dataset.p) || 0);
+      b.classList.toggle("on");
+      if (isSideSaladFixed && nm === "Ohne Salat") {
+        if (hasSel("Ohne Salat")) {
+          sel = sel.filter(x => !/^Dressing:\s/i.test(x.n));
+        } else if (!sel.some(x => /^Dressing:\s/i.test(x.n))) {
+          sel.push({ n: "Dressing: Cocktail", p: 0 });
+        }
+        const hintEl = bd.querySelector("#cocktailHint");
+        if (hintEl) {
+          hintEl.style.color = hasSel("Ohne Salat") ? "var(--rd)" : "var(--ac)";
+          hintEl.textContent = hasSel("Ohne Salat")
+            ? "„Ohne Salat“ gewählt – Dressing: Cocktail wurde entfernt"
+            : "✓ Beilagensalat inkl. Dressing: Cocktail (entfällt automatisch bei „Ohne Salat“)";
+        }
+      }
+      updateOkBtn();
+      return;
+    }
+    if (e.target.closest("[data-ok]")) {
+      close(o);
+      cb(sel, note.trim(), one);
+    }
+  };
+  draw();
+}
+
+const stamp=t=>new Date(t).toLocaleString("de-DE",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"});
+const nrm=x=>x.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+/* ===== STAMMKUNDEN ===== */
+const cn=x=>nrm(String(x||"")).replace(/ß/g,"ss").replace(/ae/g,"a").replace(/oe/g,"o").replace(/ue/g,"u").trim();
+const ck=x=>cn(x).replace(/strasse|str\./g,"str").replace(/[^a-z0-9]/g,"");
+const dg=x=>String(x||"").replace(/\D/g,"");
+const hs=(s,m)=>{let a=5381,b=52711;for(const c of s){a=((a<<5)+a+c.charCodeAt(0))|0;b=((b<<5)^b^c.charCodeAt(0))|0}return "c"+(a>>>0).toString(36)+(b>>>0).toString(36)};
+const custId=(nm,st)=>{let id=hs(ck(nm)+"|"+ck(st));while(cust.some(c=>c.id==id))id+="x";return id};
+const saveCust=()=>{sv("cust",cust);window.syncCust&&window.syncCust()};
+const applyCust=l=>{const m=new Map();l.forEach(c=>c&&c.id&&m.set(c.id,c));cust=[...m.values()];sv("cust",cust)};
+const custSub=c=>[c.street,c.city,c.tel].filter(Boolean).join(" · ");
+function custFind(nm,st,tel){
+ const n=cn(nm);if(!n)return null;const cs=cust.filter(c=>cn(c.name)==n);if(!cs.length)return null;
+ if(st){const k=ck(st);return cs.find(c=>ck(c.street)==k)||cs.find(c=>!c.street)||null}
+ const d=dg(tel);
+ return (d&&cs.find(c=>dg(c.tel)==d))||cs.slice().sort((a,b)=>(b.t||0)-(a.t||0))[0]}
+function custUpsert(f,del,t){
+ f=f||{};const nm=(f.name||"").trim();if(!nm)return false;
+ const st=del?(f.street||"").trim():"",tel=(f.tel||"").trim();
+ let c=custFind(nm,st,tel);
+ if(!c){c={id:custId(nm,st),name:nm,tel:"",street:"",city:"",floor:"",note:"",n:0,t:0};cust.push(c)}
+ if(tel)c.tel=tel;
+ if(st){c.street=st;if((f.city||"").trim())c.city=f.city.trim();if((f.floor||"").trim())c.floor=f.floor.trim()}
+ c.n=(c.n||0)+1;c.t=Math.max(c.t||0,t||0);return true}
+function custMatch(k,v){
+ v=(v||"").trim();let r;
+ if(k=="tel"){const d=dg(v);if(d.length<3)return[];r=cust.filter(c=>dg(c.tel).includes(d))}
+ else{const q=cn(v).split(/\s+/).filter(Boolean);if(cn(v).length<2)return[];r=cust.filter(c=>{const w=cn(c.name).split(/\s+/);return q.every(t=>w.some(x=>x.startsWith(t)))})}
+ return r.sort((a,b)=>(b.n||0)-(a.n||0)||(b.t||0)-(a.t||0)).slice(0,4)}
+function custApply(x){
+ S.f.name=x.name;S.f.tel=x.tel||"";S.f.street=x.street||"";S.f.city=x.city||"";
+ if(x.note)S.f.hint=x.note}
+/* ===== ENDE STAMMKUNDEN ===== */
+
+const bonTxt=s=>String(s).replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/Ä/g,"Ae").replace(/Ö/g,"Oe").replace(/Ü/g,"Ue").replace(/ß/g,"ss");
+function bon(o,t=Date.now()){
+ const w=48,f=o.f||{},out=[];
+ const ctr=s=>{s=String(s);const p=Math.max(0,Math.floor((w-s.length)/2));return " ".repeat(p)+s};
+ const row=(a,b)=>{a=String(a);b=String(b);const m=Math.max(1,w-b.length-1),tl=a.slice(0,m);return tl+" ".repeat(Math.max(1,w-tl.length-b.length))+b};
+ out.push(ctr("Bestellung Nr. "+o.no),ctr(o.del?"LIEFERUNG":"ABHOLUNG"),ctr(stamp(t)));
+ o.rd&&out.push(ctr("Fertig bis: "+hm(o.rd)+" Uhr"));
+ out.push("-".repeat(w));
+ f.name&&out.push("Kunde: "+f.name);
+ f.tel&&out.push("Tel:   "+f.tel);
+ if(o.del){f.street&&out.push(f.street);f.city&&out.push(f.city)}
+ f.pay&&out.push("Zahlart: "+f.pay);
+ f.hint&&out.push("Hinweis: "+f.hint);
+ out.push("-".repeat(w));
+ (o.lines||[]).forEach(l=>{
+  const title=`${l.qty}x ${l.nr} ${l.name}${l.size?" ("+l.size+")":""}`;
+  out.push(row(title,num((l.price+(l.ex||[]).reduce((a,e)=>a+e.p,0))*l.qty)));
+  (l.ex||[]).forEach(e=>out.push("   "+(/^Ohne\b/i.test(e.n)?"- ":"+ ")+e.n+(e.p>0?" (+"+num(e.p)+")":"")));
+  l.note&&out.push("   > "+l.note);
+ });
+ const dc=discOf(o);
+ if(dc>0){out.push("-".repeat(w),row("Zwischensumme",num(subTotal(o))+" EUR"),row("Firmen-Rabatt 10%","-"+num(dc)+" EUR"))}
+ out.push("=".repeat(w),row("GESAMT",num(total(o))+" EUR"),"=".repeat(w));
+ return bonTxt(out.join("\n"))}
+function qrSvg(o){const f=o.f;if(!o.del||!(f.street||"").trim()||typeof qrcode=="undefined")return"";
+ try{const q=qrcode(0,"M");q.addData("https://www.google.com/maps/search/?api=1&query="+encodeURIComponent([f.street,f.city].filter(Boolean).join(", ")));q.make();
+ return `<div class="q">${q.createSvgTag({cellSize:4,margin:0})}<small>Adresse scannen</small></div>`}catch(e){return""}}
+const BCSS=".bp{background:#fff;color:#000;width:302px;max-width:100%;margin:0 auto;padding:10px 8px;font-family:ui-monospace,Menlo,monospace}.bp .bh{font-size:16px;font-weight:800;text-align:center;line-height:1.25;margin-bottom:2px}.bp .bsub{font-size:13.5px;text-align:center;line-height:1.28;margin-bottom:4px}.bp .bsep{border-top:1px dashed #000;margin:4px 0}.bp .bc{font-size:13.5px;line-height:1.28;color:#000;white-space:pre-wrap}.bp .bi{display:flex;justify-content:space-between;align-items:flex-start;gap:6px;font-size:13.5px;line-height:1.28;padding:1px 0}.bp .bi span:first-child{min-width:0;overflow-wrap:anywhere}.bp .bi span:last-child{white-space:nowrap}.bp .bex{font-size:12.5px;line-height:1.24;padding-left:10px;overflow-wrap:anywhere}.bp .bt{display:flex;justify-content:space-between;align-items:baseline;font-size:22px;font-weight:900;border-top:2px solid #000;border-bottom:2px solid #000;padding:5px 0;margin:5px 0;color:#000}.bp pre{font-size:13.5px;line-height:1.28;color:#000}.bp .q{text-align:center;margin-top:10px;line-height:0}.bp .q small{display:block;line-height:1.3;font-size:12px;margin-top:4px}" +
+".bp.fs-small .bh{font-size:13px}.bp.fs-small .bsub,.bp.fs-small .bc,.bp.fs-small .bi,.bp.fs-small pre{font-size:11px;line-height:1.25}.bp.fs-small .bex{font-size:10.5px;line-height:1.2}.bp.fs-small .bt{font-size:21px}.bp.fs-small .q small{font-size:11px}" +
+".bp.fs-tall .bh{font-size:19px}.bp.fs-tall .bsub,.bp.fs-tall .bc,.bp.fs-tall .bi,.bp.fs-tall pre{font-size:15.5px;line-height:1.38}.bp.fs-tall .bex{font-size:14px;line-height:1.32}.bp.fs-tall .bt{font-size:24px}" +
+".bp.fs-large .bh{font-size:22px}.bp.fs-large .bsub,.bp.fs-large .bc,.bp.fs-large .bi,.bp.fs-large pre{font-size:18px;line-height:1.4}.bp.fs-large .bex{font-size:16px;line-height:1.34}.bp.fs-large .bt{font-size:26px}";
+document.head.insertAdjacentHTML("beforeend","<style>"+BCSS+"</style>");
+const hm=t=>new Date(t).toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"});
+const bonHtml=(o,t=Date.now())=>{
+ const f=o.f||{};
+ const info=[];
+ if(f.name)info.push(`Kunde: ${f.name}`);
+ if(f.tel)info.push(`Tel:   ${f.tel}`);
+ if(o.del){if(f.street)info.push(f.street);if(f.city)info.push(f.city);}
+ if(f.pay)info.push(`Zahlart: ${f.pay}`);
+ if(f.hint)info.push(`Hinweis: ${f.hint}`);
+ const items=(o.lines||[]).map(l=>{
+  const itemTotal=(l.price+(l.ex||[]).reduce((a,e)=>a+e.p,0))*l.qty;
+  const title=`${l.qty}× ${l.nr} ${l.name}${l.size?" ("+l.size+")":""}`;
+  const ex=(l.ex||[]).map(e=>`<div class="bex">${h((/^Ohne\b/i.test(e.n)?"- ":"+ ")+e.n+(e.p>0?" (+"+num(e.p)+")":""))}</div>`).join("");
+  const nt=l.note?`<div class="bex">&gt; ${h(l.note)}</div>`:"";
+  return `<div class="bi"><span>${h(title)}</span><span>${num(itemTotal)}</span></div>${ex}${nt}`;
+ }).join("");
+ const disc=discOf(o);
+ const discHtml=disc>0?`<div class="bsep"></div><div class="bi"><span>Zwischensumme</span><span>${num(subTotal(o))}</span></div><div class="bi"><span>Firmen-Rabatt 10%</span><span>-${num(disc)}</span></div>`:"";
+ return `<div class="bp ${bonSizeClass()}"><div class="bh">Bestellung Nr. ${h(o.no)}</div><div class="bsub"><b>${o.del?"LIEFERUNG":"ABHOLUNG"}</b><br>${h(stamp(t))}${o.rd?`<br><b>Fertig bis: ${h(hm(o.rd))} Uhr</b>`:""}</div>${info.length?`<div class="bsep"></div><div class="bc">${info.map(x=>h(x)).join("\n")}</div>`:""}<div class="bsep"></div>${items}${discHtml}<div class="bt"><span>GESAMT</span><span>${num(total(o))} €</span></div>${qrSvg(o)}</div>`;
+};
+
+/* ============================================================================
+   FLEXIBLE DRUCKER-KONFIGURATION (Auto / Star mC-Print3 / BLE / Browser)
+   ============================================================================ */
+const PRINTER_DEF = {
+  mode: "auto", // "auto" | "star" | "ble" | "browser"
+  starUrl: "https://localhost:8001/StarWebPRNT/SendMessage",
+  starWidth: 48, // 80mm Star mC-Print3 = 48 Zeichen, 58mm = 32 Zeichen
+  starCut: "partial", // "partial" | "full" | "none"
+  bonSize: "normal", // "small" | "normal" | "tall" | "large"
+  lastBleName: ""
+};
+const BON_SIZES = [
+  ["small", "Klein", "Kompakt (Font B)"],
+  ["normal", "Normal", "Standard (Font A)"],
+  ["tall", "Groß", "Doppelt hoch"],
+  ["large", "Sehr groß", "Doppelt breit & hoch"]
+];
+const getBonSize = () => ["small", "normal", "tall", "large"].includes(PCFG.bonSize) ? PCFG.bonSize : "normal";
+const bonSizeLabel = s => ({ small: "Klein", normal: "Normal", tall: "Groß", large: "Sehr groß" })[s || getBonSize()];
+const bonSizeClass = () => "fs-" + getBonSize();
+let PCFG = { ...PRINTER_DEF, ...ld("printerCfg", {}) };
+const isStarBrowser = () => /webprnt/i.test(navigator.userAgent || "");
+const hasStarSDK = () => typeof StarWebPrintBuilder !== "undefined" && typeof StarWebPrintTrader !== "undefined";
+const effectivePrinter = () => {
+  if (PCFG.mode !== "auto") return PCFG.mode;
+  if (isStarBrowser()) return "star";
+  if (navigator.bluetooth) return "ble";
+  return "browser";
+};
+const printerModeLabel = m => m === "star" ? "Star mC-Print3" : m === "ble" ? "Bluetooth BLE" : m === "browser" ? "Browser-Druck" : "Auto";
+const formatRow = (left, right, width = 32) => {
+  const l = String(left), r = String(right);
+  const maxLeft = Math.max(1, width - r.length - 1);
+  const trimmedLeft = l.length > maxLeft ? l.slice(0, maxLeft) : l;
+  return trimmedLeft + " ".repeat(Math.max(1, width - trimmedLeft.length - r.length)) + r + "\n";
+};
+const formatItemRows = (left, right, width = 32, wrapLong = false) => {
+  const l = String(left), r = String(right);
+  if (!wrapLong || l.length + 1 + r.length <= width) return [formatRow(l, r, width)];
+  return [l + "\n", r.padStart(width) + "\n"];
+};
+const savePCfg = () => { sv("printerCfg", PCFG); updatePrinterStatus(); };
+
+/* ============================================================================
+   STAR MICRONICS mC-Print3 (Star webPRNT: SDK + Direkt-XML-Fallback)
+   ============================================================================ */
+const StarPrinter = (() => {
+  const xmlEsc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const safe = s => bonTxt(String(s))
+    .replace(/\s*€/g, " EUR")
+    .replace(/[–—·]/g, "-")
+    .replace(/[„“”]/g, '"')
+    .replace(/[’‘]/g, "'")
+    .replace(/°/g, " Grad")
+    .replace(/²/g, "2")
+    .replace(/³/g, "3")
+    .replace(/§/g, "Par.")
+    .replace(/[^\x0A\x20-\x7E]/g, " ");
+
+  function getStarFont(allowDoubleWidth = true) {
+    const baseW = Number(PCFG.starWidth) || 48;
+    const mode = getBonSize();
+    if (mode === "small") {
+      const W = baseW === 32 ? 42 : 64;
+      return { baseW, W, opt: { font: "font_b", ls: 24 }, sepW: W, sepOpt: { font: "font_b", ls: 24 }, wrapLong: false };
+    }
+    if (mode === "tall") {
+      return { baseW, W: baseW, opt: { font: "font_a", w: 1, h: 2, ls: 32 }, sepW: baseW, sepOpt: { font: "font_a", ls: 24 }, wrapLong: false };
+    }
+    if (mode === "large" && allowDoubleWidth) {
+      return { baseW, W: Math.floor(baseW / 2), opt: { font: "font_a", w: 2, h: 2, ls: 32 }, sepW: baseW, sepOpt: { font: "font_a", ls: 24 }, wrapLong: true };
+    }
+    if (mode === "large") {
+      return { baseW, W: baseW, opt: { font: "font_a", w: 1, h: 2, ls: 32 }, sepW: baseW, sepOpt: { font: "font_a", ls: 24 }, wrapLong: false };
+    }
+    return { baseW, W: baseW, opt: { font: "font_a", ls: 32 }, sepW: baseW, sepOpt: { font: "font_a", ls: 24 }, wrapLong: false };
+  }
+
+  function buildReceiptOps(o, t = Date.now()) {
+    const { baseW: W, W: WB, opt: sm, sepW, sepOpt, wrapLong } = getStarFont(true);
+    const f = o.f || {};
+    const ops = [];
+    const align = p => ops.push({ t: "align", p });
+    const text = (data, opt = {}) => ops.push({ t: "text", data: safe(data), ...opt });
+
+    ops.push({ t: "init" });
+    align("center");
+    text(`Bestellung Nr. ${o.no}\n`, { ...sm, em: true });
+    text((o.del ? "LIEFERUNG" : "ABHOLUNG") + "\n", { ...sm, em: true });
+    text(stamp(t) + "\n", sm);
+    if (o.rd) text(`Fertig bis: ${hm(o.rd)} Uhr\n`, { ...sm, em: true });
+
+    align("left");
+    text("-".repeat(sepW) + "\n", sepOpt);
+    if (f.name) text(`Kunde: ${f.name}\n`, sm);
+    if (f.tel)  text(`Tel:   ${f.tel}\n`, sm);
+    if (o.del) {
+      if (f.street) text(`${f.street}\n`, sm);
+      if (f.city)   text(`${f.city}\n`, sm);
+    }
+    if (f.pay)  text(`Zahlart: ${f.pay}\n`, sm);
+    if (f.hint) text(`Hinweis: ${f.hint}\n`, { ...sm, em: true });
+
+    text("-".repeat(sepW) + "\n", sepOpt);
+    (o.lines || []).forEach(l => {
+      const itemTotal = (l.price + (l.ex || []).reduce((a, e) => a + e.p, 0)) * l.qty;
+      const title = `${l.qty}x ${l.nr} ${l.name}${l.size ? " (" + l.size + ")" : ""}`;
+      formatItemRows(safe(title), num(itemTotal), WB, wrapLong).forEach(r => text(r, sm));
+      (l.ex || []).forEach(e => {
+        const prefix = /^Ohne\b/i.test(e.n) ? "- " : "+ ";
+        const exPrice = e.p > 0 ? ` (+${num(e.p)})` : "";
+        text(`   ${prefix}${e.n}${exPrice}\n`, sm);
+      });
+      if (l.note) text(`   > ${l.note}\n`, sm);
+    });
+
+    const dc = discOf(o);
+    if (dc > 0) {
+      text("-".repeat(sepW) + "\n", sepOpt);
+      formatItemRows(safe("Zwischensumme"), num(subTotal(o)) + " EUR", WB, wrapLong).forEach(r => text(r, sm));
+      formatItemRows(safe("Firmen-Rabatt 10%"), "-" + num(dc) + " EUR", WB, wrapLong).forEach(r => text(r, sm));
+    }
+
+    const gVal = num(total(o)) + " EUR";
+    const bigDouble = W >= 48 && (6 + 1 + gVal.length) <= Math.floor(W / 2);
+    text("=".repeat(W) + "\n", { font: "font_a", ls: 24 });
+    text(
+      formatRow("GESAMT", gVal, bigDouble ? Math.floor(W / 2) : W),
+      bigDouble ? { font: "font_a", em: true, w: 2, h: 2, ls: 32 } : { font: "font_a", em: true, w: 1, h: 2, ls: 32 }
+    );
+    text("=".repeat(W) + "\n", { font: "font_a", ls: 24 });
+
+    const addrQuery = [f.street, f.city].filter(Boolean).join(", ").trim();
+    if (o.del && addrQuery) {
+      const qrUrl = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(addrQuery);
+      align("center");
+      ops.push({ t: "feed", line: 1 });
+      ops.push({ t: "qr", data: qrUrl, cell: 6 });
+      text("Adresse scannen\n", sm);
+    }
+
+    ops.push({ t: "feed", line: 3 });
+    if (PCFG.starCut !== "none") ops.push({ t: "cut", full: PCFG.starCut === "full" });
+    return ops;
+  }
+
+  function buildReportOps(title, rows) {
+    const { W: WB, opt: sm, sepW, sepOpt } = getStarFont(false);
+    const ops = [];
+    const align = p => ops.push({ t: "align", p });
+    const text = (data, opt = {}) => ops.push({ t: "text", data: safe(data), ...opt });
+
+    ops.push({ t: "init" });
+    align("center");
+    text("TAGESBERICHT\n", { font: "font_a", em: true, w: 1, h: 2, ls: 32 });
+    text(title + "\n", { ...sm, em: true });
+    text(stamp(Date.now()) + "\n", sm);
+    align("left");
+    text("=".repeat(sepW) + "\n", sepOpt);
+    rows.forEach(([k, v, bold]) => text(formatRow(safe(k), safe(v), WB), bold ? { ...sm, em: true } : sm));
+    text("=".repeat(sepW) + "\n", sepOpt);
+    ops.push({ t: "feed", line: 3 });
+    if (PCFG.starCut !== "none") ops.push({ t: "cut", full: PCFG.starCut === "full" });
+    return ops;
+  }
+
+  function buildTagesabschlussOps(ta) {
+    const { baseW: W, W: WB, opt: sm, sepW, sepOpt } = getStarFont(false);
+    const ops = [];
+    const align = p => ops.push({ t: "align", p });
+    const text = (data, opt = {}) => ops.push({ t: "text", data: safe(data), ...opt });
+    const row = (l, r, opt = sm) => text(formatRow(safe(l), safe(r), WB), opt);
+    const money = n => num(n) + " EUR";
+    const minus = n => (n > 0 ? "- " : "") + num(n) + " EUR";
+
+    ops.push({ t: "init" });
+    align("center");
+    text("TAGESABSCHLUSS\n", { ...sm, em: true });
+    text(`Datum: ${ta.date}\n`, { ...sm, em: true });
+    text(`Erstellt: ${stamp(Date.now())}\n`, sm);
+
+    align("left");
+    text("-".repeat(sepW) + "\n", sepOpt);
+    text("ONLINE\n", { ...sm, em: true });
+    row("Lieferando Online", money(ta.liefOn));
+    row("Dish Online", money(ta.dishOn));
+    row("Pizza Taxi Online", money(ta.taxiOn));
+    row("Getränke Online (-)", minus(ta.getrOn));
+    row("Online Gesamt", money(ta.onlineGesamt), { ...sm, em: true });
+
+    text("-".repeat(sepW) + "\n", sepOpt);
+    text("BAR\n", { ...sm, em: true });
+    row("Lieferando Bar", money(ta.liefBar));
+    row("Dish Bar", money(ta.dishBar));
+    row("Pizza Taxi Bar", money(ta.taxiBar));
+    row("Getränke Bar (-)", minus(ta.getrBar));
+    row("Bar Gesamt", money(ta.barGesamt), { ...sm, em: true });
+
+    text("-".repeat(sepW) + "\n", sepOpt);
+    row("Telefon", money(ta.telefon));
+    row("Kasse Bar", money(ta.kasseBar));
+
+    const tVal = safe(money(ta.totalGesamt));
+    const bigDouble = W >= 48 && (12 + 1 + tVal.length) <= Math.floor(W / 2);
+    text("=".repeat(W) + "\n", { font: "font_a", ls: 24 });
+    text(
+      formatRow("TOTAL GESAMT", tVal, bigDouble ? Math.floor(W / 2) : W),
+      bigDouble ? { font: "font_a", em: true, w: 2, h: 2, ls: 32 } : { font: "font_a", em: true, w: 1, h: 2, ls: 32 }
+    );
+    text("=".repeat(W) + "\n", { font: "font_a", ls: 24 });
+
+    text("SEPARAT (nicht im Total Gesamt)\n", { ...sm, em: true });
+    row("Kasse Bon", money(ta.kasseBon));
+    text("-".repeat(sepW) + "\n", sepOpt);
+    text("FAHRER\n", { ...sm, em: true });
+    row("Fahrer 1", money(ta.fahrer1));
+    row("Fahrer 2", money(ta.fahrer2));
+    text("-".repeat(sepW) + "\n", sepOpt);
+    text("BAR-ADDITION\n", { ...sm, em: true });
+    row("Bar Gesamt", money(ta.barGesamt));
+    row("+ Telefon", money(ta.telefon));
+    row("+ Kasse Bar", money(ta.kasseBar));
+    row("Bar Gesamt (Summe)", money(ta.barAddition), { ...sm, em: true });
+    text("-".repeat(sepW) + "\n", sepOpt);
+
+    ops.push({ t: "feed", line: 3 });
+    if (PCFG.starCut !== "none") ops.push({ t: "cut", full: PCFG.starCut === "full" });
+    return ops;
+  }
+
+  function opsToSdkRequest(ops) {
+    const b = new StarWebPrintBuilder();
+    let req = "";
+    ops.forEach(op => {
+      if (op.t === "init") req += b.createInitializationElement();
+      else if (op.t === "align") req += b.createAlignmentElement({ position: op.p });
+      else if (op.t === "text") {
+        const cfg = { data: op.data, codepage: "cp1252", international: "usa" };
+        if (op.font) cfg.font = op.font;
+        if (op.ls != null) { const rawLs = Number(op.ls); cfg.linespace = (rawLs === 24 || rawLs === 32) ? rawLs : 32; }
+        if (op.em) cfg.emphasis = true;
+        if (op.w) cfg.width = op.w;
+        if (op.h) cfg.height = op.h;
+        req += b.createTextElement(cfg);
+      } else if (op.t === "qr") {
+        req += b.createQrCodeElement({ model: "model2", level: "level_m", cell: op.cell || 6, data: op.data });
+      } else if (op.t === "feed") req += b.createFeedElement({ line: op.line || 1 });
+      else if (op.t === "cut") req += b.createCutPaperElement({ feed: true, type: op.full ? "full" : "partial" });
+    });
+    return req;
+  }
+
+  function opsToRawRequest(ops) {
+    return ops.map(op => {
+      if (op.t === "init") return "<initialization/>";
+      if (op.t === "align") return `<alignment position="${op.p}"/>`;
+      if (op.t === "text") {
+        const attrs = ['codepage="cp1252"', 'international="usa"'];
+        if (op.font) attrs.push(`font="${op.font}"`);
+        if (op.ls != null) { const rawLs = Number(op.ls); attrs.push(`linespace="${(rawLs === 24 || rawLs === 32) ? rawLs : 32}"`); }
+        if (op.em) attrs.push('emphasis="true"');
+        if (op.w) attrs.push(`width="${op.w}"`);
+        if (op.h) attrs.push(`height="${op.h}"`);
+        return `<text ${attrs.join(" ")}>${xmlEsc(op.data).replace(/\n/g, "&#x0a;")}</text>`;
+      }
+      if (op.t === "qr") return `<qrcode model="model2" level="level_m" cell="${op.cell || 6}">${xmlEsc(op.data)}</qrcode>`;
+      if (op.t === "feed") return `<feed line="${op.line || 1}"/>`;
+      if (op.t === "cut") return `<cutpaper feed="true" type="${op.full ? "full" : "partial"}"/>`;
+      return "";
+    }).join("");
+  }
+
+  function sendOps(ops) {
+    const url = (PCFG.starUrl || "").trim();
+    if (!url) return Promise.reject(new Error("Keine Star webPRNT-URL eingetragen."));
+
+    if (hasStarSDK()) {
+      return new Promise((resolve, reject) => {
+        const req = opsToSdkRequest(ops);
+        const trader = new StarWebPrintTrader({ url });
+        trader.onReceive = res => {
+          if (res.traderSuccess === "true" || res.traderSuccess === true) {
+            resolve(res);
+          } else {
+            const reasons = [];
+            try {
+              if (trader.isCoverOpen({ traderStatus: res.traderStatus })) reasons.push("Deckel offen");
+              if (trader.isPaperEnd({ traderStatus: res.traderStatus })) reasons.push("Papier leer");
+              if (trader.isOffLine({ traderStatus: res.traderStatus })) reasons.push("Drucker offline");
+              if (trader.isHighTemperatureStop({ traderStatus: res.traderStatus })) reasons.push("Überhitzt");
+              if (trader.isAutoCutterError({ traderStatus: res.traderStatus })) reasons.push("Cutter-Fehler");
+              if (trader.isNonRecoverableError({ traderStatus: res.traderStatus })) reasons.push("Gerätefehler");
+            } catch (e) {}
+            reject(new Error(reasons.length ? reasons.join(", ") : `Star-Fehler (${res.traderCode || res.traderStatus || "unbekannt"})`));
+          }
+        };
+        trader.onError = res => {
+          reject(new Error(`Star nicht erreichbar (${res && res.status ? "HTTP " + res.status : "Verbindung fehlgeschlagen"}). URL: ${url}`));
+        };
+        try { trader.sendMessage({ request: req }); } catch (e) { reject(e); }
+      });
+    }
+
+    return new Promise((resolve, reject) => {
+      const body = `<StarWebPrint xmlns="http://www.star-m.jp" xmlns:i="http://www.w3.org/2001/XMLSchema-instance"><Request>${opsToRawRequest(ops)}</Request></StarWebPrint>`;
+      const xhr = new XMLHttpRequest();
+      xhr.open("POST", url, true);
+      xhr.timeout = 12000;
+      xhr.setRequestHeader("Content-Type", "text/xml; charset=UTF-8");
+      xhr.onload = () => {
+        if (xhr.status >= 200 && xhr.status < 300) {
+          if (/success="false"/i.test(xhr.responseText || "")) {
+            reject(new Error("Drucker hat den Auftrag abgelehnt. Prüfe Druckerstatus oder lege StarWebPrintBuilder.js / StarWebPrintTrader.js ins Repo."));
+          } else resolve(xhr.responseText);
+        } else reject(new Error(`HTTP ${xhr.status} von ${url}`));
+      };
+      xhr.onerror = () => reject(new Error(`Star webPRNT nicht erreichbar (${url}). Prüfe App, URL und Netzwerk.`));
+      xhr.ontimeout = () => reject(new Error(`Zeitüberschreitung bei ${url}`));
+      xhr.send(body);
+    });
+  }
+
+  return {
+    printOrder: (o, t) => sendOps(buildReceiptOps(o, t)),
+    printReport: (title, rows) => sendOps(buildReportOps(title, rows)),
+    printTagesabschluss: ta => sendOps(buildTagesabschlussOps(ta))
+  };
+})();
+
+/* ============================================================================
+   WEB BLUETOOTH (BLE) ESC/POS THERMODRUCKER-STEUERUNG (Bluefy / iPadOS)
+   ============================================================================ */
+const BLEPrinter = (() => {
+  let device = null;
+  let writeChar = null;
+  let supportsWriteWithoutResponse = false;
+
+  const PRINTER_SERVICES = [
+    '000018f0-0000-1000-8000-00805f9b34fb',
+    '49535343-fe7d-4ae5-8fa9-9fafd205e455',
+    '0000ffe0-0000-1000-8000-00805f9b34fb',
+    '6e400001-b5a3-f393-e0a9-e50e24dcca9e',
+    'e7810a71-73ae-499d-8c15-faa9aef0c3f2'
+  ];
+
+  const SAFE_ASCII_MAP = {
+    'Ä': '[', 'Ö': '\\', 'Ü': ']',
+    'ä': '{', 'ö': '|', 'ü': '}',
+    'ß': '~', '€': ' EUR', '§': 'Par.',
+    '°': ' Grad', '²': '2', '³': '3',
+    '–': '-', '—': '-', '„': '"', '“': '"', '”': '"', '’': "'"
+  };
+
+  const LITERAL_MAP = { '[': '(', ']': ')', '\\': '/', '{': '(', '}': ')', '|': '/', '~': '-', '@': ' at ' };
+
+  function setStatus(text, connected = false, color = '') {
+    if (effectivePrinter() !== 'ble') { updatePrinterStatus(); return; }
+    const el = document.getElementById('prStatus');
+    if (!el) return;
+    el.textContent = text;
+    el.style.color = color || (connected ? 'var(--ac)' : 'var(--mut)');
+    el.style.fontWeight = connected ? '600' : '400';
+  }
+
+  function toSafeAsciiString(str) {
+    let out = '';
+    for (let i = 0; i < str.length; i++) {
+      const ch = str[i];
+      if (SAFE_ASCII_MAP[ch] !== undefined) out += SAFE_ASCII_MAP[ch];
+      else if (LITERAL_MAP[ch] !== undefined) out += LITERAL_MAP[ch];
+      else { const code = ch.charCodeAt(0); out += code < 128 ? ch : '?'; }
+    }
+    return out;
+  }
+
+  function encodeASCII(str) {
+    const safe = toSafeAsciiString(bonTxt(str));
+    const bytes = [];
+    for (let i = 0; i < safe.length; i++) bytes.push(safe.charCodeAt(i));
+    return bytes;
+  }
+
+  function buildQrBytes(url) {
+    if (typeof qrcode === "undefined") return encodeASCII(url + "\n");
+    const qr = qrcode(0, "M");
+    qr.addData(url);
+    qr.make();
+    const count = qr.getModuleCount();
+    const scale = 6;
+    const quiet = 2;
+    const totalMods = count + quiet * 2;
+    const widthPx = totalMods * scale;
+    const heightPx = totalMods * scale;
+    const bytesPerRow = Math.ceil(widthPx / 8);
+
+    const raster = new Uint8Array(bytesPerRow * heightPx);
+    for (let my = 0; my < totalMods; my++) {
+      const qy = my - quiet;
+      for (let mx = 0; mx < totalMods; mx++) {
+        const qx = mx - quiet;
+        const dark = (qx >= 0 && qy >= 0 && qx < count && qy < count) ? qr.isDark(qy, qx) : false;
+        if (!dark) continue;
+        for (let sy = 0; sy < scale; sy++) {
+          const py = my * scale + sy;
+          for (let sx = 0; sx < scale; sx++) {
+            const px = mx * scale + sx;
+            const byteIdx = py * bytesPerRow + (px >> 3);
+            raster[byteIdx] |= (0x80 >> (px & 7));
+          }
+        }
+      }
+    }
+
+    const printerWidthBytes = 48;
+    const offsetBytes = Math.max(0, Math.floor((printerWidthBytes - bytesPerRow) / 2));
+    const centeredRaster = new Uint8Array(printerWidthBytes * heightPx);
+
+    for (let y = 0; y < heightPx; y++) {
+      const srcStart = y * bytesPerRow;
+      const dstStart = y * printerWidthBytes + offsetBytes;
+      centeredRaster.set(raster.subarray(srcStart, srcStart + bytesPerRow), dstStart);
+    }
+
+    const xL = printerWidthBytes & 0xff;
+    const xH = (printerWidthBytes >> 8) & 0xff;
+    const yL = heightPx & 0xff;
+    const yH = (heightPx >> 8) & 0xff;
+
+    return [
+      0x1B, 0x61, 0x00,
+      0x1D, 0x76, 0x30, 0x00, xL, xH, yL, yH,
+      ...centeredRaster
+    ];
+  }
+
+  function getBleFont(allowDoubleWidth = true) {
+    const mode = getBonSize();
+    if (mode === 'small') return { font: 0x01, size: 0x00, W: 42, wrapLong: false };
+    if (mode === 'tall')  return { font: 0x00, size: 0x01, W: 32, wrapLong: false };
+    if (mode === 'large' && allowDoubleWidth) return { font: 0x00, size: 0x11, W: 16, wrapLong: true };
+    if (mode === 'large') return { font: 0x00, size: 0x01, W: 32, wrapLong: false };
+    return { font: 0x00, size: 0x00, W: 32, wrapLong: false };
+  }
+
+  function buildReceiptBytes(o, t = Date.now()) {
+    const bf = getBleFont(true);
+    const W = bf.W;
+    const f = o.f || {};
+    const buf = [];
+    const pushCmd = (...bytes) => buf.push(...bytes);
+    const pushText = (txt) => buf.push(...encodeASCII(txt));
+
+    pushCmd(0x1B, 0x40);
+    pushCmd(0x1C, 0x2E);
+    pushCmd(0x1C, 0x43, 0x00);
+    pushCmd(0x1B, 0x52, 0x02);
+    pushCmd(0x1B, 0x4D, bf.font);
+    pushCmd(0x1D, 0x21, bf.size);
+
+    pushCmd(0x1B, 0x61, 0x01);
+    pushCmd(0x1B, 0x45, 0x01);
+    pushText(`Bestellung Nr. ${o.no}\n`);
+
+    pushText(o.del ? 'LIEFERUNG\n' : 'ABHOLUNG\n');
+    pushCmd(0x1B, 0x45, 0x00);
+    pushText(`${stamp(t)}\n`);
+    if (o.rd) {
+      pushCmd(0x1B, 0x45, 0x01);
+      pushText(`Fertig bis: ${hm(o.rd)} Uhr\n`);
+      pushCmd(0x1B, 0x45, 0x00);
+    }
+
+    pushCmd(0x1B, 0x61, 0x00);
+    pushText('-'.repeat(W) + '\n');
+    if (f.name) pushText(`Kunde: ${f.name}\n`);
+    if (f.tel)  pushText(`Tel:   ${f.tel}\n`);
+    if (o.del) {
+      if (f.street) pushText(`${f.street}\n`);
+      if (f.city)   pushText(`${f.city}\n`);
+    }
+    if (f.pay)  pushText(`Zahlart: ${f.pay}\n`);
+    if (f.hint) {
+      pushCmd(0x1B, 0x45, 0x01);
+      pushText(`Hinweis: ${f.hint}\n`);
+      pushCmd(0x1B, 0x45, 0x00);
+    }
+
+    pushText('-'.repeat(W) + '\n');
+    o.lines.forEach(l => {
+      const itemTotal = (l.price + l.ex.reduce((a, e) => a + e.p, 0)) * l.qty;
+      const title = `${l.qty}x ${l.nr} ${l.name}${l.size ? ' (' + l.size + ')' : ''}`;
+      formatItemRows(title, num(itemTotal), W, bf.wrapLong).forEach(r => pushText(r));
+
+      l.ex.forEach(e => {
+        const prefix = /^Ohne\b/i.test(e.n) ? '- ' : '+ ';
+        const exPrice = e.p > 0 ? ` (+${num(e.p)})` : '';
+        pushText(`   ${prefix}${e.n}${exPrice}\n`);
+      });
+      if (l.note) pushText(`   > ${l.note}\n`);
+    });
+
+    pushCmd(0x1B, 0x4D, 0x00);
+    pushCmd(0x1D, 0x21, 0x00);
+    const dc = discOf(o);
+    if (dc > 0) {
+      pushText('-'.repeat(32) + '\n');
+      pushText(formatRow('Zwischensumme', num(subTotal(o)) + ' EUR', 32));
+      pushText(formatRow('Firmen-Rabatt 10%', '-' + num(dc) + ' EUR', 32));
+    }
+    pushText('='.repeat(32) + '\n');
+    pushCmd(0x1B, 0x45, 0x01);
+    pushCmd(0x1D, 0x21, 0x01);
+    pushText(formatRow('GESAMT', num(total(o)) + ' EUR', 32));
+    pushCmd(0x1D, 0x21, 0x00);
+    pushCmd(0x1B, 0x45, 0x00);
+    pushText('='.repeat(32) + '\n');
+
+    const addrQuery = [f.street, f.city].filter(Boolean).join(', ').trim();
+    if (o.del && addrQuery) {
+      const qrUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(addrQuery);
+      pushCmd(...buildQrBytes(qrUrl));
+      pushCmd(0x1B, 0x61, 0x01);
+      pushText('Adresse scannen\n\n');
+      pushCmd(0x1B, 0x61, 0x00);
+    }
+
+    pushCmd(0x1B, 0x64, 0x04);
+    pushCmd(0x1D, 0x56, 0x42, 0x00);
+
+    return new Uint8Array(buf);
+  }
+
+  function buildReportBytes(title, rows) {
+    const bf = getBleFont(false);
+    const W = bf.W;
+    const buf = [];
+    const pushCmd = (...bytes) => buf.push(...bytes);
+    const pushText = (txt) => buf.push(...encodeASCII(txt));
+
+    pushCmd(0x1B, 0x40);
+    pushCmd(0x1C, 0x2E);
+    pushCmd(0x1C, 0x43, 0x00);
+    pushCmd(0x1B, 0x52, 0x02);
+
+    pushCmd(0x1B, 0x61, 0x01);
+    pushCmd(0x1B, 0x45, 0x01);
+    pushCmd(0x1B, 0x4D, 0x00);
+    pushCmd(0x1D, 0x21, 0x01);
+    pushText('TAGESBERICHT\n');
+    pushCmd(0x1B, 0x4D, bf.font);
+    pushCmd(0x1D, 0x21, bf.size);
+    pushText(title + '\n');
+    pushCmd(0x1B, 0x45, 0x00);
+    pushText(stamp(Date.now()) + '\n');
+
+    pushCmd(0x1B, 0x61, 0x00);
+    pushText('='.repeat(W) + '\n');
+    rows.forEach(([k, v, bold]) => {
+      if (bold) pushCmd(0x1B, 0x45, 0x01);
+      pushText(formatRow(bonTxt(k), bonTxt(v), W));
+      if (bold) pushCmd(0x1B, 0x45, 0x00);
+    });
+    pushText('='.repeat(W) + '\n');
+    pushCmd(0x1B, 0x4D, 0x00);
+    pushCmd(0x1D, 0x21, 0x00);
+    pushCmd(0x1B, 0x64, 0x04);
+    pushCmd(0x1D, 0x56, 0x42, 0x00);
+    return new Uint8Array(buf);
+  }
+
+  async function findWritableCharacteristic(server) {
+    const services = await server.getPrimaryServices();
+    for (const service of services) {
+      const chars = await service.getCharacteristics();
+      const noResp = chars.find(c => c.properties.writeWithoutResponse);
+      if (noResp) { supportsWriteWithoutResponse = true; return noResp; }
+      const withResp = chars.find(c => c.properties.write);
+      if (withResp) { supportsWriteWithoutResponse = false; return withResp; }
+    }
+    throw new Error('Keine beschreibbare BLE-Characteristic am Drucker gefunden.');
+  }
+
+  async function connect(forceNew = false) {
+    if (!navigator.bluetooth) {
+      throw new Error('Web Bluetooth wird von diesem Browser nicht unterstützt (bitte Bluefy nutzen).');
+    }
+
+    if (!forceNew && device && device.gatt && device.gatt.connected && writeChar) {
+      return writeChar;
+    }
+
+    if (!forceNew && device && device.gatt) {
+      try {
+        setStatus('🖨 Reconnect …', false, '#ff9f0a');
+        const server = await device.gatt.connect();
+        writeChar = await findWritableCharacteristic(server);
+        updatePrinterStatus();
+        return writeChar;
+      } catch (e) {
+        console.warn('Auto-Reconnect fehlgeschlagen, öffne Auswahl:', e);
+      }
+    }
+
+    setStatus('🖨 Suche Drucker …', false, '#ff9f0a');
+    device = await navigator.bluetooth.requestDevice({
+      acceptAllDevices: true,
+      optionalServices: PRINTER_SERVICES
+    });
+
+    const dev = device;
+    device.addEventListener('gattserverdisconnected', () => {
+      if (device !== dev) return;
+      writeChar = null;
+      updatePrinterStatus();
+    });
+
+    const server = await device.gatt.connect();
+    writeChar = await findWritableCharacteristic(server);
+    if (device.name) { PCFG.lastBleName = device.name; sv("printerCfg", PCFG); }
+    updatePrinterStatus();
+    return writeChar;
+  }
+
+  async function sendChunked(char, data, chunkSize = 80, delayMs = 35) {
+    for (let offset = 0; offset < data.length; offset += chunkSize) {
+      const chunk = data.slice(offset, offset + chunkSize);
+      if (supportsWriteWithoutResponse && char.writeValueWithoutResponse) {
+        await char.writeValueWithoutResponse(chunk);
+      } else {
+        await char.writeValue(chunk);
+      }
+      if (offset + chunkSize < data.length) {
+        await new Promise(r => setTimeout(r, delayMs));
+      }
+    }
+  }
+
+  async function printOrder(o, t = Date.now()) {
+    const char = await connect(false);
+    const bytes = buildReceiptBytes(o, t);
+    await sendChunked(char, bytes, 96, 25);
+  }
+
+  async function printReport(title, rows) {
+    const char = await connect(false);
+    const bytes = buildReportBytes(title, rows);
+    await sendChunked(char, bytes, 96, 25);
+  }
+
+  function disconnect() {
+    if (device && device.gatt && device.gatt.connected) device.gatt.disconnect();
+    device = null;
+    writeChar = null;
+    updatePrinterStatus();
+  }
+
+  return {
+    connect,
+    disconnect,
+    printOrder,
+    printReport,
+    isConnected: () => !!(device && device.gatt && device.gatt.connected && writeChar),
+    hasDevice: () => !!(device && device.gatt),
+    getName: () => (device && device.name) || PCFG.lastBleName || ""
+  };
+})();
+
+function getPrinterStatusInfo() {
+  const eff = effectivePrinter();
+  const autoTag = PCFG.mode === "auto" ? " (Auto)" : "";
+  const szTag = ` · Schrift: ${bonSizeLabel()}`;
+  if (eff === "star") return { text: `mC-Print3${autoTag}${szTag}`, color: "var(--ac)", weight: "600" };
+  if (eff === "ble") {
+    if (BLEPrinter.isConnected()) return { text: `${BLEPrinter.getName() || "BLE-Drucker"} verbunden${autoTag}${szTag}`, color: "var(--ac)", weight: "600" };
+    if (BLEPrinter.hasDevice()) return { text: `BLE getrennt (Reconnect)${autoTag}${szTag}`, color: "#ff9f0a", weight: "600" };
+    return { text: `BLE nicht verbunden${autoTag}${szTag}`, color: "var(--mut)", weight: "400" };
+  }
+  return { text: `Browser-Druck${autoTag}${szTag}`, color: "var(--mut)", weight: "400" };
+}
+function updatePrinterStatus() {
+  const info = getPrinterStatusInfo();
+  const el = document.getElementById("prStatus");
+  if (el) { el.textContent = "🖨 " + info.text; el.style.color = info.color; el.style.fontWeight = info.weight; }
+  const sub = document.getElementById("setPrSub");
+  if (sub) { sub.textContent = info.text; sub.style.color = info.color; sub.style.fontWeight = info.weight; }
+}
+
+async function doPrint(o, t = Date.now()) {
+  const eff = effectivePrinter();
+  if (eff === "star") {
+    try {
+      await StarPrinter.printOrder(o, t);
+      return;
+    } catch (err) {
+      alert("Star-Druckfehler: " + (err.message || err));
+      throw err;
+    }
+  }
+  if (eff === "ble") {
+    if (!navigator.bluetooth) {
+      const msg = "Web Bluetooth wird von diesem Browser nicht unterstützt (bitte Bluefy nutzen oder Drucker-Modus wechseln).";
+      alert(msg);
+      throw new Error(msg);
+    }
+    try {
+      await BLEPrinter.printOrder(o, t);
+      return;
+    } catch (err) {
+      if (!(err && err.name === "NotFoundError")) alert("Bluetooth-Druckfehler: " + (err.message || err));
+      throw err;
+    }
+  }
+  $("#pr").innerHTML = bonHtml(o, t);
+  try { print(); } catch (e) {}
+}
+
+async function doPrintReport(title, rows) {
+  const eff = effectivePrinter();
+  if (eff === "star") {
+    try {
+      await StarPrinter.printReport(title, rows);
+      return;
+    } catch (err) {
+      alert("Star-Druckfehler: " + (err.message || err));
+      throw err;
+    }
+  }
+  if (eff === "ble" && navigator.bluetooth) {
+    try {
+      await BLEPrinter.printReport(title, rows);
+      return;
+    } catch (err) {
+      if (!(err && err.name === "NotFoundError")) alert("Bluetooth-Druckfehler: " + (err.message || err));
+      throw err;
+    }
+  }
+  const w = 32;
+  const txt = "TAGESBERICHT\n" + title + "\n" + "-".repeat(w) + "\n" + rows.map(([k, v]) => formatRow(k, v, w).trimEnd()).join("\n");
+  $("#pr").innerHTML = `<div class="bp ${bonSizeClass()}"><pre>${h(bonTxt(txt))}</pre></div>`;
+  try { print(); } catch (x) {}
+}
+
+async function doPrintTagesabschluss(ta) {
+  const eff = effectivePrinter();
+  if (eff === "star") {
+    try {
+      await StarPrinter.printTagesabschluss(ta);
+      return;
+    } catch (err) {
+      alert("Star-Druckfehler: " + (err.message || err));
+      throw err;
+    }
+  }
+  const m = n => num(n) + " EUR";
+  const neg = n => (n > 0 ? "- " : "") + num(n) + " EUR";
+  const rows = [
+    ["ONLINE", "", true],
+    ["Lieferando Online", m(ta.liefOn), false],
+    ["Dish Online", m(ta.dishOn), false],
+    ["Pizza Taxi Online", m(ta.taxiOn), false],
+    ["Getränke Online (-)", neg(ta.getrOn), false],
+    ["Online Gesamt", m(ta.onlineGesamt), true],
+    ["----------------", "", false],
+    ["BAR", "", true],
+    ["Lieferando Bar", m(ta.liefBar), false],
+    ["Dish Bar", m(ta.dishBar), false],
+    ["Pizza Taxi Bar", m(ta.taxiBar), false],
+    ["Getränke Bar (-)", neg(ta.getrBar), false],
+    ["Bar Gesamt", m(ta.barGesamt), true],
+    ["----------------", "", false],
+    ["Telefon", m(ta.telefon), false],
+    ["Kasse Bar", m(ta.kasseBar), false],
+    ["TOTAL GESAMT", m(ta.totalGesamt), true],
+    ["----------------", "", false],
+    ["SEPARAT (nicht im Total Gesamt)", "", true],
+    ["Kasse Bon", m(ta.kasseBon), false],
+    ["----------------", "", false],
+    ["FAHRER", "", true],
+    ["Fahrer 1", m(ta.fahrer1), false],
+    ["Fahrer 2", m(ta.fahrer2), false],
+    ["----------------", "", false],
+    ["BAR-ADDITION", "", true],
+    ["Bar Gesamt", m(ta.barGesamt), false],
+    ["+ Telefon", m(ta.telefon), false],
+    ["+ Kasse Bar", m(ta.kasseBar), false],
+    ["Bar Gesamt (Summe)", m(ta.barAddition), true]
+  ];
+  if (eff === "ble" && navigator.bluetooth) {
+    try {
+      await BLEPrinter.printReport("TAGESABSCHLUSS " + ta.date, rows);
+      return;
+    } catch (err) {
+      if (!(err && err.name === "NotFoundError")) alert("Bluetooth-Druckfehler: " + (err.message || err));
+      throw err;
+    }
+  }
+  const rowHtml = (k, v, bold) => `<div class="bi"${bold ? ' style="font-weight:700"' : ""}><span>${h(k)}</span><span>${h(v)}</span></div>`;
+  $("#pr").innerHTML = `<div class="bp ${bonSizeClass()}"><div class="bh">TAGESABSCHLUSS</div><div class="bsub"><b>Datum: ${h(ta.date)}</b><br>Erstellt: ${h(stamp(Date.now()))}</div><div class="bsep"></div>` +
+    `<div class="bc"><b>ONLINE</b></div>` + rowHtml("Lieferando Online", m(ta.liefOn)) + rowHtml("Dish Online", m(ta.dishOn)) + rowHtml("Pizza Taxi Online", m(ta.taxiOn)) + rowHtml("Getränke Online (−)", neg(ta.getrOn)) + rowHtml("Online Gesamt", m(ta.onlineGesamt), true) +
+    `<div class="bsep"></div><div class="bc"><b>BAR</b></div>` + rowHtml("Lieferando Bar", m(ta.liefBar)) + rowHtml("Dish Bar", m(ta.dishBar)) + rowHtml("Pizza Taxi Bar", m(ta.taxiBar)) + rowHtml("Getränke Bar (−)", neg(ta.getrBar)) + rowHtml("Bar Gesamt", m(ta.barGesamt), true) +
+    `<div class="bsep"></div>` + rowHtml("Telefon", m(ta.telefon)) + rowHtml("Kasse Bar", m(ta.kasseBar)) +
+    `<div class="bt"><span>TOTAL GESAMT</span><span>${num(ta.totalGesamt)} €</span></div>` +
+    `<div class="bc"><b>SEPARAT (nicht im Total Gesamt)</b></div>` + rowHtml("Kasse Bon", m(ta.kasseBon)) + `<div class="bsep"></div><div class="bc"><b>FAHRER</b></div>` + rowHtml("Fahrer 1", m(ta.fahrer1)) + rowHtml("Fahrer 2", m(ta.fahrer2)) +
+    `<div class="bsep"></div><div class="bc"><b>BAR-ADDITION</b></div>` + rowHtml("Bar Gesamt", m(ta.barGesamt)) + rowHtml("+ Telefon", m(ta.telefon)) + rowHtml("+ Kasse Bar", m(ta.kasseBar)) + rowHtml("Bar Gesamt (Summe)", m(ta.barAddition), true) + `</div>`;
+  try { print(); } catch (x) {}
+}
+
+function testOrder() {
+  return {
+    no: "TEST",
+    del: false,
+    f: { name: "Testdruck", pay: "Bar", hint: "Modus: " + printerModeLabel(effectivePrinter()) },
+    lines: [{ nr: "300", name: "Pizza Margherita", size: "Mittel", price: 6, qty: 1, ex: [{ n: "Extra Käse", p: 1 }], note: "Größe OK · ä ö ü ß!" }]
+  };
+}
+
+function printerSettings(onChange) {
+  const o = sheet("Drucker-Einstellungen", "", `<button class="g" data-ptest>Testbon drucken</button>`, "Fertig");
+  const bd = o.querySelector(".bd");
+
+  const draw = () => {
+    const eff = effectivePrinter();
+    const sdkOk = hasStarSDK();
+    const modes = [
+      ["auto", "Auto", "Erkennt App / Bluefy"],
+      ["star", "Star mC-Print3", "webPRNT / LAN"],
+      ["ble", "Bluetooth BLE", "Bluefy"],
+      ["browser", "Browser-Druck", "Standard / AirPrint"]
+    ];
+    bd.innerHTML =
+      `<div class="m" style="margin-bottom:8px">Gerade aktiv: <b style="color:var(--ac)">${h(printerModeLabel(eff))}</b>${PCFG.mode === "auto" ? " (automatisch erkannt)" : " (manuell gewählt)"}</div>` +
+      `<div class="ext-sec" style="margin-top:6px">Druckmodus</div>` +
+      `<div class="pm-grid">${modes.map(([id, lbl, sub]) => `<button data-pm="${id}" class="${PCFG.mode === id ? "on" : ""}">${lbl}<small>${sub}</small></button>`).join("")}</div>` +
+      `<div class="pm-box">` +
+        `<div class="r" style="margin-bottom:8px"><b>Schriftgröße auf dem Bon</b><span class="m" style="color:var(--ac);font-weight:600">${h(bonSizeLabel())}</span></div>` +
+        `<div class="pm-grid" style="margin-bottom:8px">${BON_SIZES.map(([id, lbl, sub]) => `<button data-bf="${id}" class="${getBonSize() === id ? "on" : ""}">${lbl}<small>${sub}</small></button>`).join("")}</div>` +
+        `<div class="bp ${bonSizeClass()}" style="width:100%;padding:8px;border:1px solid var(--ln);border-radius:10px"><div class="bi" style="padding:0"><span>1× 300 Pizza Margherita</span><span>6,00</span></div><div class="bex">+ Extra Käse (+1,00)</div></div>` +
+      `</div>` +
+      `<div class="pm-box">` +
+        `<div class="r" style="margin-bottom:6px"><b>Star mC-Print3 (webPRNT)</b><span class="m" style="color:${sdkOk ? "var(--ac)" : "var(--or)"}">${sdkOk ? "SDK geladen ✓" : "Direkt-Modus (ohne SDK)"}</span></div>` +
+        `<div class="m">Ziel-URL (für Star webPRNT Browser oder Drucker-IP im LAN):</div>` +
+        `<input id="stUrl" value="${h(PCFG.starUrl)}" placeholder="https://localhost:8001/StarWebPRNT/SendMessage" style="background:var(--card);margin:6px 0 8px;border:1px solid var(--ln);font-size:15px">` +
+        `<div class="chips" style="margin-bottom:10px">` +
+          `<button class="s ${PCFG.starUrl === "https://localhost:8001/StarWebPRNT/SendMessage" ? "on" : ""}" data-sp="https">App HTTPS</button>` +
+          `<button class="s ${PCFG.starUrl === "http://localhost:8001/StarWebPRNT/SendMessage" ? "on" : ""}" data-sp="http">App HTTP</button>` +
+          `<button class="s ${!/localhost/i.test(PCFG.starUrl) ? "on" : ""}" data-sp="lan">LAN-IP</button>` +
+        `</div>` +
+        `<div class="m" style="margin-bottom:6px">Papierbreite:</div>` +
+        `<div class="chips" style="margin-bottom:10px">` +
+          `<button class="s ${Number(PCFG.starWidth) === 48 ? "on" : ""}" data-sw="48">80 mm (48 Zeichen)</button>` +
+          `<button class="s ${Number(PCFG.starWidth) === 32 ? "on" : ""}" data-sw="32">58 mm (32 Zeichen)</button>` +
+        `</div>` +
+        `<div class="m" style="margin-bottom:6px">Papierschnitt:</div>` +
+        `<div class="chips">` +
+          `<button class="s ${PCFG.starCut === "partial" ? "on" : ""}" data-sc="partial">Teilschnitt</button>` +
+          `<button class="s ${PCFG.starCut === "full" ? "on" : ""}" data-sc="full">Vollschnitt</button>` +
+          `<button class="s ${PCFG.starCut === "none" ? "on" : ""}" data-sc="none">Kein Schnitt</button>` +
+        `</div>` +
+        `<div class="m" style="margin-top:8px">Umlaute auf Star mC-Print3: automatisch als <b>ae, oe, ue, ss</b> (reines ASCII).</div>` +
+        (!sdkOk ? `<div class="m" style="margin-top:6px">Tipp: Für höchste Zuverlässigkeit <b>StarWebPrintBuilder.js</b> und <b>StarWebPrintTrader.js</b> aus dem Star WebPRNT SDK in denselben GitHub-Ordner legen.</div>` : "") +
+      `</div>` +
+      `<div class="pm-box">` +
+        `<div class="r" style="margin-bottom:8px"><b>Bluetooth BLE (Bluefy)</b><span class="m" style="color:${BLEPrinter.isConnected() ? "var(--ac)" : "var(--mut)"}">${BLEPrinter.isConnected() ? "Verbunden ✓" : navigator.bluetooth ? "Bereit" : "In diesem Browser nicht verfügbar"}</span></div>` +
+        (PCFG.lastBleName ? `<div class="m" style="margin-bottom:8px">Zuletzt verbunden: <b>${h(PCFG.lastBleName)}</b></div>` : "") +
+        `<div class="two">` +
+          `<button class="s g" data-ble-c ${navigator.bluetooth ? "" : "disabled style='opacity:.4'"}>Verbinden / Neu wählen</button>` +
+          `<button class="s" data-ble-d ${BLEPrinter.isConnected() || BLEPrinter.hasDevice() ? "" : "disabled style='opacity:.4'"}>Trennen</button>` +
+        `</div>` +
+      `</div>`;
+    const inp = bd.querySelector("#stUrl");
+    if (inp) inp.oninput = e => { PCFG.starUrl = e.target.value.trim(); sv("printerCfg", PCFG); };
+  };
+
+  o.onclick = async e => {
+    const g = s => e.target.closest(s);
+    const pm = g("[data-pm]");
+    if (pm) { PCFG.mode = pm.dataset.pm; savePCfg(); draw(); onChange && onChange(); return; }
+    const bf = g("[data-bf]");
+    if (bf) { PCFG.bonSize = bf.dataset.bf; savePCfg(); draw(); onChange && onChange(); return; }
+    const sp = g("[data-sp]");
+    if (sp) {
+      if (sp.dataset.sp === "https") PCFG.starUrl = "https://localhost:8001/StarWebPRNT/SendMessage";
+      else if (sp.dataset.sp === "http") PCFG.starUrl = "http://localhost:8001/StarWebPRNT/SendMessage";
+      else if (/localhost/i.test(PCFG.starUrl) || !PCFG.starUrl) PCFG.starUrl = "http://192.168.178.50/StarWebPRNT/SendMessage";
+      savePCfg(); draw();
+      if (sp.dataset.sp === "lan") { const inp = bd.querySelector("#stUrl"); if (inp) { inp.focus(); inp.select(); } }
+      return;
+    }
+    const sw = g("[data-sw]");
+    if (sw) { PCFG.starWidth = +sw.dataset.sw; savePCfg(); draw(); return; }
+    const sc = g("[data-sc]");
+    if (sc) { PCFG.starCut = sc.dataset.sc; savePCfg(); draw(); return; }
+    if (g("[data-ble-c]")) {
+      try { await BLEPrinter.connect(true); toast("✓ BLE-Drucker verbunden"); }
+      catch (err) { if (err && err.name !== "NotFoundError") alert(err.message || err); }
+      draw(); onChange && onChange(); return;
+    }
+    if (g("[data-ble-d]")) {
+      BLEPrinter.disconnect(); draw(); onChange && onChange(); return;
+    }
+    const pt = g("[data-ptest]");
+    if (pt && !pt.disabled) {
+      pt.disabled = true; pt.textContent = "⏳ Druckt Testbon …";
+      try { await doPrint(testOrder(), Date.now()); toast("✓ Testbon gedruckt"); }
+      catch (err) {}
+      finally { pt.disabled = false; pt.textContent = "Testbon drucken"; }
+    }
+  };
+  o.querySelector("[data-x]").addEventListener("click", () => { updatePrinterStatus(); onChange && onChange(); });
+  draw();
+}
+
+const showBon = (o, t) => {
+  const effLabel = () => printerModeLabel(effectivePrinter());
+  const modal = sheet(
+    "Bon",
+    bonHtml(o, t),
+    `<div class="ft-row"><button class="sec" data-pcfg>🖨 Drucker</button><button class="g main" data-pr>Drucken (${h(effLabel())})</button></div>`
+  );
+  modal.onclick = async e => {
+    if (e.target.closest("[data-pcfg]")) {
+      printerSettings(() => {
+        const bdm = modal.querySelector(".bd");
+        if (bdm) bdm.innerHTML = bonHtml(o, t);
+        const pb = modal.querySelector("[data-pr]");
+        if (pb && !pb.disabled) pb.textContent = `Drucken (${effLabel()})`;
+      });
+      return;
+    }
+    const b = e.target.closest("[data-pr]");
+    if (!b || b.disabled) return;
+
+    b.disabled = true;
+    b.textContent = "⏳ Druckt …";
+    b.style.opacity = ".7";
+
+    try {
+      await doPrint(o, t);
+      b.textContent = "✓ Gedruckt";
+      setTimeout(() => {
+        if (document.body.contains(b)) {
+          b.disabled = false;
+          b.textContent = `Erneut drucken (${effLabel()})`;
+          b.style.opacity = "";
+        }
+      }, 1200);
+    } catch (err) {
+      b.disabled = false;
+      b.textContent = `Drucken (${effLabel()})`;
+      b.style.opacity = "";
+    }
+  };
+};
+
+function rdUpdate(){const b=$("#bReady");if(!b)return;const r=S.rd;
+ if(!r){b.textContent="⏱ Fertig bis";b.style.background="";b.style.color="";return}
+ const m=Math.ceil((r-Date.now())/6e4);
+ b.textContent="⏱ "+hm(r)+" Uhr · "+(m>=0?"noch "+m+" Min":(-m)+" Min überfällig");
+ b.style.background=m<0?"#ff453a":m<=5?"#ff9f0a":"var(--ac)";b.style.color="#fff"}
+function readySheet(){
+ const o=sheet("Fertig bis","",`<button data-clr>Zeit entfernen</button>`,"Schließen"),bd=o.querySelector(".bd");
+ bd.innerHTML=`<div class="m" style="margin-bottom:8px">Bestellung soll fertig sein in …</div><div class="grid">${[10,15,20,30,45,60].map(m=>`<button data-m="${m}">${m} Min<small>${hm(Date.now()+m*6e4)} Uhr</small></button>`).join("")}</div>
+ <div class="m" style="margin:16px 0 8px">… oder Uhrzeit wählen</div><div class="r"><input type="time" id="rt" value="${S.rd?new Date(S.rd).toTimeString().slice(0,5):""}" style="font-size:24px"><button class="g" data-ok style="margin-left:12px;white-space:nowrap">Übernehmen</button></div>`;
+ o.onclick=e=>{const m=e.target.closest("[data-m]");
+  if(m){S.rd=Date.now()+ +m.dataset.m*6e4;close(o);render()}
+  else if(e.target.closest("[data-clr]")){delete S.rd;close(o);render()}
+  else if(e.target.closest("[data-ok]")){const[x,y]=o.querySelector("#rt").value.split(":").map(Number);if(isNaN(x))return;const d=new Date();d.setHours(x,y,0,0);if(d<Date.now())d.setDate(d.getDate()+1);S.rd=+d;close(o);render()}}}
+
+const bonRow=x=>`<div class="d" data-b="${hist.indexOf(x)}"><div><b style="width:auto;display:block">${stamp(x.t)}</b><span class="m">Nr. ${x.o.no}, ${x.o.del?"Lieferung":"Abholung"}${x.o.f.name?", "+h(x.o.f.name):""}${discOf(x.o)>0?" · −10 % Firmen":""}</span></div><span class="ic"><b style="width:auto">${eur(total(x.o))}</b><button class="s" data-del="${hist.indexOf(x)}">✕</button></span></div>`;
+const sum=L=>L.reduce((a,x)=>a+total(x.o),0),ln=(a,b,big)=>`<div class="r" style="padding:${big?6:2}px 0;font-size:${big?28:19}px;${big?"font-weight:800":""}"><span>${a}</span><b>${b}</b></div>`;
+function bonClick(e,redraw){const dl=e.target.closest("[data-del]"),b=e.target.closest("[data-b]");
+ if(dl){if(confirm("Diese Bestellung löschen?")){hist.splice(+dl.dataset.del,1);if(!S.lines.length)S.no=today()+1;save();render();redraw()}return}
+ if(b){const x=hist[b.dataset.b];showBon(x.o,x.t)}}
+function isoWeek(d){const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())),n=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-n);return Math.ceil(((t-Date.UTC(t.getUTCFullYear(),0,1))/864e5+1)/7)}
+function revenue(){
+ let per="Tag",off=0,curLab="",curRows=[],curYm="";
+ const o=sheet("Umsatz","",`<div class="ft-row ta-ft"><button class="sec" data-ta-arch>Tagesabschlüsse</button><button class="g main" data-rep>🖨 Bericht drucken</button></div>`,"Fertig"),bd=o.querySelector(".bd");
+ const range=()=>{const n=new Date();let a,b;
+  if(per=="Tag"){a=new Date(n.getFullYear(),n.getMonth(),n.getDate()-off);b=new Date(a.getFullYear(),a.getMonth(),a.getDate()+1)}
+  if(per=="Woche"){const dw=(n.getDay()+6)%7;a=new Date(n.getFullYear(),n.getMonth(),n.getDate()-dw-7*off);b=new Date(a.getFullYear(),a.getMonth(),a.getDate()+7)}
+  if(per=="Monat"){a=new Date(n.getFullYear(),n.getMonth()-off,1);b=new Date(a.getFullYear(),a.getMonth()+1,1)}
+  if(per=="Jahr"){a=new Date(n.getFullYear()-off,0,1);b=new Date(a.getFullYear()+1,0,1)}return[a,b]};
+ const draw=()=>{const[a,b]=range(),e=new Date(b-1),L=hist.filter(x=>x.t>=a&&x.t<b),f=d=>d.toLocaleDateString("de-DE",{day:"2-digit",month:"2-digit"}),fy=d=>d.toLocaleDateString("de-DE");
+  const lab=per=="Tag"?(off?"":"Heute · ")+a.toLocaleDateString("de-DE",{weekday:"long",day:"2-digit",month:"2-digit",year:"numeric"}):per=="Woche"?`KW ${isoWeek(a)} · ${f(a)}. – ${fy(e)}`:per=="Monat"?a.toLocaleDateString("de-DE",{month:"long",year:"numeric"}):String(a.getFullYear());
+  const P=L.filter(x=>!x.o.del),D=L.filter(x=>x.o.del),pm={};L.forEach(x=>{const k=(x.o.f.pay||"").trim()||"Ohne Angabe";pm[k]=pm[k]||[];pm[k].push(x)});
+  curYm=a.getFullYear()+"-"+String(a.getMonth()+1).padStart(2,"0");
+  let taNote="";
+  if(per=="Tag"){
+   const dk=taDayKey(a),found=taArch.find(x=>x.dayKey===dk);
+   if(found)taNote=`<div class="ta-exists-bar" style="cursor:pointer" data-open-ta="${h(found.dayKey)}"><div><b>Tagesabschluss gespeichert</b><br><span class="m">Total: ${eur(found.totals.totalGesamt)} · Online: ${eur(found.totals.onlineGesamt)} · Bar: ${eur(found.totals.barGesamt)}</span></div><button class="s g" type="button" data-open-ta="${h(found.dayKey)}">Ansehen</button></div>`;
+  }else if(per=="Monat"){
+   const mList=taArch.filter(x=>x.dayKey.startsWith(curYm+"-"));
+   if(mList.length){
+    const mTot=mList.reduce((acc,x)=>acc+(x.totals.totalGesamt||0),0);
+    taNote=`<div class="ta-exists-bar" style="cursor:pointer" data-open-ta-m="${h(curYm)}"><div><b>${mList.length} ${mList.length===1?"Tagesabschluss":"Tagesabschlüsse"} gespeichert</b><br><span class="m">Monatssumme (Abschlüsse): ${eur(mTot)}</span></div><button class="s g" type="button" data-open-ta-m="${h(curYm)}">Archiv</button></div>`;
+   }
+  }
+  const archBtn=o.querySelector("[data-ta-arch]");
+  if(archBtn)archBtn.textContent=taArch.length?`Tagesabschlüsse (${taArch.length})`:"Tagesabschlüsse";
+  curLab=lab;
+  curRows=[
+    ["Umsatz",num(sum(L))+" EUR",true],
+    ["Bestellungen",String(L.length),false],
+    ["Durchschnitt",num(L.length?sum(L)/L.length:0)+" EUR",false],
+    [`Abholung (${P.length})`,num(sum(P))+" EUR",false],
+    [`Lieferung (${D.length})`,num(sum(D))+" EUR",false],
+    ...Object.entries(pm).sort((x,y)=>sum(y[1])-sum(x[1])).map(([k,v])=>[`${k} (${v.length})`,num(sum(v))+" EUR",false])
+  ];
+  bd.innerHTML=`<div class="chips" style="margin-bottom:12px">${["Tag","Woche","Monat","Jahr"].map(p=>`<button class="s ${p==per?"on":""}" style="flex:1" data-p="${p}">${p}</button>`).join("")}</div>
+  <div class="r" style="margin-bottom:14px"><button class="s" data-n="1">‹</button><b style="text-align:center">${lab}</b><button class="s" data-n="-1" ${off?"":"disabled style='opacity:.3'"}>›</button></div>
+  ${taNote}
+  <div class="m" style="margin:8px 0">ZUSAMMENFASSUNG</div>${ln("Umsatz",eur(sum(L)),1)}${ln("Bestellungen",L.length)}${ln("Ø pro Bestellung",eur(L.length?sum(L)/L.length:0))}${ln(`Abholung (${P.length})`,eur(sum(P)))}${ln(`Lieferung (${D.length})`,eur(sum(D)))}
+  ${Object.entries(pm).sort((x,y)=>sum(y[1])-sum(x[1])).map(([k,v])=>ln(`Zahlart ${h(k)} (${v.length})`,eur(sum(v)))).join("")}
+  <div class="m" style="margin:16px 0 4px">BONS (${L.length})</div>${L.map(bonRow).join("")||'<div class="m">Keine Bestellungen in diesem Zeitraum.</div>'}`};
+ o.onclick=async e=>{
+  if(e.target.closest("[data-ta-arch]")){
+   const initM=per=="Monat"&&taArch.some(x=>x.dayKey.startsWith(curYm+"-"))?curYm:"all";
+   tagesabschlussSheet("archiv",initM,null,draw);return;
+  }
+  const om=e.target.closest("[data-open-ta-m]");
+  if(om){tagesabschlussSheet("archiv",om.dataset.openTaM,null,draw);return;}
+  const ot=e.target.closest("[data-open-ta]");
+  if(ot){
+   const found=taArch.find(x=>x.dayKey===ot.dataset.openTa);
+   if(found)showTaDetail(found,en=>tagesabschlussSheet("neu","all",en,draw),()=>{draw()});
+   return;
+  }
+  const rp=e.target.closest("[data-rep]");
+  if(rp&&!rp.disabled){
+    try{rp.disabled=true;rp.textContent="⏳ Druckt Bericht …";await doPrintReport(curLab,curRows);toast("✓ Bericht gedruckt")}
+    catch(err){}
+    finally{rp.disabled=false;rp.textContent="🖨 Bericht drucken"}
+    return;
+  }
+  const p=e.target.closest("[data-p]"),n=e.target.closest("[data-n]");
+  if(p){per=p.dataset.p;off=0;draw()}else if(n){off=Math.max(0,off+ +n.dataset.n);draw()}else bonClick(e,draw)};
+ const prevSync=window._revOnSync;
+ window._revOnSync=()=>{if(document.body.contains(o))draw()};
+ o.querySelector("[data-x]").addEventListener("click",()=>{window._revOnSync=prevSync||null});
+ draw()}
+function editor(){
+ let tab=0,ingOpen=false,ingQ="";const o=sheet("Bearbeiten","","","Fertig");const bd=o.querySelector(".bd");
+ const PZ_LBL=["Klein","Mittel","Jumbo"];
+ const KG_LBL=["Klein","Groß"];
+ const dishMode=d=>{
+  if(d.cat==="Pizzen"&&d.opts.every(x=>PZ_LBL.includes(x.l)))return"pz";
+  if(d.opts.length>0&&d.opts.some(x=>KG_LBL.includes(x.l))&&d.opts.every(x=>KG_LBL.includes(x.l)))return"kg";
+  if(d.opts.length===1&&!d.opts[0].l)return"one";
+  return"raw";
+ };
+ const optVal=(d,lbl)=>{const x=d.opts.find(z=>z.l===lbl);return x?num(x.p):""};
+ const setOptVal=(d,labels,lbl,raw)=>{
+  const mp=new Map(d.opts.map(z=>[z.l,z.p]));
+  const txt=String(raw||"").trim();
+  if(!txt)mp.delete(lbl);else mp.set(lbl,parseDec(txt));
+  const next=labels.filter(l=>mp.has(l)).map(l=>({l,p:mp.get(l)}));
+  d.opts=next.length?next:[{l:labels[0],p:0}];
+ };
+ const renderMenuTab=()=>{
+  const blocks=[];
+  menu.forEach((d,i)=>{
+   const md=dishMode(d);
+   const key=d.cat+"||"+md;
+   if(!blocks.length||blocks[blocks.length-1].key!==key)blocks.push({key,cat:d.cat,md,rows:[]});
+   blocks[blocks.length-1].rows.push({d,i});
+  });
+  let lastCat=null;
+  const html=blocks.map(b=>{
+   const catHead=b.cat!==lastCat?`<div class="ed-grp">${h(b.cat||"Sonstiges")}</div>`:"";
+   lastCat=b.cat;
+   const priceTh=b.md==="pz"?`<th class="num">Klein</th><th class="num">Mittel</th><th class="num">Jumbo</th>`
+    :b.md==="kg"?`<th class="num">Klein</th><th class="num">Groß</th>`
+    :b.md==="one"?`<th class="num">Preis</th>`
+    :`<th>Preise (Format)</th>`;
+   const trs=b.rows.map(({d,i})=>{
+    const priceTd=b.md==="pz"
+     ?PZ_LBL.map(l=>`<td class="num"><input class="p-in" inputmode="decimal" placeholder="—" data-m="${i}" data-k="pz" data-l="${l}" value="${h(optVal(d,l))}"></td>`).join("")
+     :b.md==="kg"
+     ?KG_LBL.map(l=>`<td class="num"><input class="p-in" inputmode="decimal" placeholder="—" data-m="${i}" data-k="kg" data-l="${l}" value="${h(optVal(d,l))}"></td>`).join("")
+     :b.md==="one"
+     ?`<td class="num"><input class="p-in" inputmode="decimal" data-m="${i}" data-k="one" value="${h(num(d.opts[0].p))}"></td>`
+     :`<td><input data-m="${i}" data-k="opts" value="${h(optStr(d))}"></td>`;
+    return `<tr><td><input class="nr-in" data-m="${i}" data-k="nr" value="${h(d.nr)}"></td><td><input class="nm-in" data-m="${i}" data-k="name" value="${h(d.name)}"></td><td><input class="ct-in" data-m="${i}" data-k="cat" value="${h(d.cat)}"></td>${priceTd}<td class="ex-c"><input type="checkbox" style="width:auto" data-m="${i}" data-k="ex" ${d.ex?"checked":""}></td><td><button class="s" data-dm="${i}">✕</button></td></tr>`;
+   }).join("");
+   return catHead+`<div class="ed-wrap"><table class="ed-tbl"><thead><tr><th>Nr</th><th>Name</th><th>Gruppe</th>${priceTh}<th class="ex-c">Ex</th><th></th></tr></thead><tbody>${trs}</tbody></table></div>`;
+  }).join("");
+  return `<div class="m" style="margin-bottom:4px">Getrennte Preis-Spalten je Größe (leer lassen = Größe nicht angeboten).</div>`+html+
+   `<div class="two" style="margin-top:8px"><button class="g" data-am="one">+ Gericht (Einzelpreis)</button><button class="g" data-am="pz">+ Pizza (Klein/Mittel/Jumbo)</button></div>`;
+ };
+ const grpSelect=(i,cur)=>`<select data-x="${i}" data-k="g"><option value="top"${cur==="top"?" selected":""}>Belag</option><option value="sau"${cur==="sau"?" selected":""}>Sauce / Beilage</option><option value="rm"${cur==="rm"?" selected":""}>Ohne / Wunsch</option></select>`;
+ const renderIngRows=()=>{
+  const q=nrm(ingQ.trim());
+  const seen=new Set();
+  const list=menu.filter(d=>{const nr=String(d.nr||"").trim();if(!nr||seen.has(nr))return false;seen.add(nr);return !q||nrm(nr+" "+d.name).includes(q)});
+  return list.map(d=>`<tr><td class="nr">${h(d.nr)}</td><td class="nm">${h(d.name)}</td><td><input data-ing="${h(d.nr)}" placeholder="z. B. Tomatensauce, Käse, Zwiebeln" value="${h(dishIngList(d.nr).join(", "))}"></td></tr>`).join("")||`<tr><td colspan="3" class="m" style="padding:8px 4px">Keine Gerichte gefunden.</td></tr>`;
+ };
+ const renderExtrasTab=()=>{
+  const indexed=extras.map((e,i)=>({e,i}));
+  const tops=sortByName(indexed.filter(({e})=>extraGrp(e)==="top"),r=>r.e.n,stripExtraPrefix);
+  const saus=sortByName(indexed.filter(({e})=>extraGrp(e)==="sau"),r=>r.e.n);
+  const rms=sortByName(indexed.filter(({e})=>extraGrp(e)==="rm"),r=>r.e.n,stripOhnePrefix);
+  const t1=`<div class="ed-grp">Beläge (Preise nach Größe)</div>`+(tops.length?`<div class="ed-wrap"><table class="ed-tbl"><thead><tr><th>Name</th><th class="num">Klein</th><th class="num">Mittel</th><th class="num">Jumbo</th><th>Bereich</th><th></th></tr></thead><tbody>`+
+   tops.map(({e,i})=>`<tr><td><input class="nm-in" data-x="${i}" data-k="n" value="${h(e.n)}"></td>`+
+    [0,1,2].map(ti=>`<td class="num"><input class="p-in" inputmode="decimal" data-x="${i}" data-k="t" data-ti="${ti}" value="${h(num(e.t[ti]!=null?e.t[ti]:e.p||0))}"></td>`).join("")+
+    `<td>${grpSelect(i,"top")}</td><td><button class="s" data-dx="${i}">✕</button></td></tr>`).join("")+`</tbody></table></div>`:`<div class="m" style="margin-bottom:8px">Keine Beläge angelegt.</div>`);
+  const t2=`<div class="ed-grp">Saucen &amp; Beilagen</div>`+(saus.length?`<div class="ed-wrap"><table class="ed-tbl narrow"><thead><tr><th>Name</th><th class="num">Preis</th><th>Bereich</th><th></th></tr></thead><tbody>`+
+   saus.map(({e,i})=>`<tr><td><input class="nm-in" data-x="${i}" data-k="n" value="${h(e.n)}"></td><td class="num"><input class="p-in" inputmode="decimal" data-x="${i}" data-k="p" value="${h(num(e.p||0))}"></td><td>${grpSelect(i,"sau")}</td><td><button class="s" data-dx="${i}">✕</button></td></tr>`).join("")+`</tbody></table></div>`:`<div class="m" style="margin-bottom:8px">Keine Saucen oder Beilagen angelegt.</div>`);
+  const t3=`<div class="ed-grp">Ohne / Wünsche (erscheinen in „Ohne / Wünsche“)</div>`+(rms.length?`<div class="ed-wrap"><table class="ed-tbl narrow"><thead><tr><th>Name</th><th class="num">Preis</th><th>Bereich</th><th></th></tr></thead><tbody>`+
+   rms.map(({e,i})=>`<tr><td><input class="nm-in" data-x="${i}" data-k="n" value="${h(e.n)}"></td><td class="num"><input class="p-in" inputmode="decimal" data-x="${i}" data-k="p" value="${h(num(e.p||0))}"></td><td>${grpSelect(i,"rm")}</td><td><button class="s" data-dx="${i}">✕</button></td></tr>`).join("")+`</tbody></table></div>`:`<div class="m" style="margin-bottom:8px">Keine Wünsche angelegt.</div>`);
+  const ingSec=`<details class="ing-box" id="ingDetails"${ingOpen?" open":""}><summary>Zutaten je Gericht („Ohne …“-Buttons) bearbeiten</summary><div class="m" style="margin:6px 0">Komma-getrennt eingeben – für jede Zutat erscheint automatisch ein „Ohne …“-Button.</div><input id="ingSearch" placeholder="Gericht suchen (Nr. oder Name) …" value="${h(ingQ)}" style="background:var(--card);border:1px solid var(--ln);margin-top:4px"><div class="ed-wrap"><table class="ing-tbl"><tbody id="ingBody">${renderIngRows()}</tbody></table></div></details>`;
+  return `<div class="m" style="margin-bottom:4px">Automatisch nach ABC sortiert (bei „Beläge“ ohne „Extra“, bei „Ohne / Wünsche“ ohne „Ohne“).</div>`+t1+t2+t3+
+   `<div class="ed-add"><button class="g" data-ax="t">+ Belag (Klein/Mittel/Jumbo)</button><button class="g" data-ax="s">+ Sauce / Beilage</button><button class="g" data-ax="r">+ Ohne / Wunsch</button></div>`+ingSec;
+ };
+ const draw=()=>{bd.innerHTML=`<div class="chips" style="margin-bottom:12px"><button class="s ${tab==0?"on":""}" data-t="0">Speisekarte</button><button class="s ${tab==1?"on":""}" data-t="1">Extras</button><button class="s ${tab==2?"on":""}" data-t="2">Sichern / Laden</button></div>`+
+  (tab==0?renderMenuTab():tab==1?renderExtrasTab():`<div class="m">Zum Sichern den Text kopieren und aufbewahren. Zum Laden einfügen und auf „Laden“ tippen.</div><textarea id="bk" rows="10" style="margin:8px 0">${h(JSON.stringify({menu,extras,ings}))}</textarea><button class="g" data-ld>Laden</button> <button data-rs>Beispielkarte laden</button>`);
+  const idet=bd.querySelector("#ingDetails");
+  if(idet)idet.ontoggle=()=>{ingOpen=idet.open};
+ };
+ o.oninput=e=>{if(e.target.id==="ingSearch"){ingQ=e.target.value;const tb=bd.querySelector("#ingBody");if(tb)tb.innerHTML=renderIngRows()}};
+ o.onclick=e=>{const g=s=>e.target.closest(s);
+  if(g("[data-t]")){tab=+g("[data-t]").dataset.t}
+  else if(g("[data-dm]")){menu.splice(g("[data-dm]").dataset.dm,1)}
+  else if(g("[data-am]")){const tp=g("[data-am]").dataset.am;if(tp==="pz")menu.push({cat:"Pizzen",nr:"",name:"",opts:[{l:"Klein",p:0},{l:"Mittel",p:0},{l:"Jumbo",p:0}],ex:true});else menu.push({cat:menu.length?menu[menu.length-1].cat:"",nr:"",name:"",opts:[{l:"",p:0}],ex:true})}
+  else if(g("[data-dx]")){extras.splice(g("[data-dx]").dataset.dx,1)}
+  else if(g("[data-ax]")){const tp=g("[data-ax]").dataset.ax;if(tp==="t")extras.push({n:"",p:0,t:[0,0,0]});else if(tp==="r")extras.push({n:"",p:0,g:"rm"});else extras.push({n:"",p:0,g:"sau"})}
+  else if(g("[data-ld]")){try{const j=JSON.parse($("#bk").value);if(!Array.isArray(j.menu)||!Array.isArray(j.extras))throw 0;menu=j.menu;extras=j.extras;if(j.ings&&typeof j.ings==="object")ings=j.ings}catch(x){alert("Das hat nicht geklappt.");return}}
+  else if(g("[data-rs]")){if(confirm("Aktuelle Karte, Extras und Wünsche durch die Beispielkarte ersetzen?")){menu=parse(SAMPLE);extras=JSON.parse(JSON.stringify(EXT));ings=defaultIngs()}else return}
+  else return;sv("menu",menu);sv("extras",extras);sv("ings",ings);window.syncCfg&&window.syncCfg();draw();render()};
+ o.onchange=e=>{const t=e.target,k=t.dataset.k;
+  if(t.dataset.ing!=null){
+   const nr=t.dataset.ing;
+   const arr=t.value.split(",").map(s=>s.trim()).filter(Boolean);
+   if(arr.length)ings[nr]=arr;else delete ings[nr];
+   sv("ings",ings);window.syncCfg&&window.syncCfg();return;
+  }
+  if(t.dataset.m!=null){const d=menu[t.dataset.m];
+   if(k=="pz")setOptVal(d,PZ_LBL,t.dataset.l,t.value);
+   else if(k=="kg")setOptVal(d,KG_LBL,t.dataset.l,t.value);
+   else if(k=="one"){d.opts=[{l:"",p:parseDec(t.value)}]}
+   else if(k=="opts")d.opts=t.value.split("|").map(s=>{const i=s.lastIndexOf("=");return i<0?{l:"",p:parseDec(s)}:{l:s.slice(0,i).trim(),p:parseDec(s.slice(i+1))}});
+   else if(k=="ex")d.ex=t.checked;
+   else{d[k]=t.value.trim();if(k=="cat")draw()}}
+  else if(t.dataset.x!=null){const x=extras[t.dataset.x];
+   if(k=="t"){if(!Array.isArray(x.t))x.t=[x.p||0,x.p||0,x.p||0];const ti=+t.dataset.ti;x.t[ti]=parseDec(t.value);x.p=x.t[0]}
+   else if(k=="p"){x.p=parseDec(t.value);delete x.t}
+   else if(k=="g"){const ng=t.value;if(ng==="top"){if(!Array.isArray(x.t))x.t=[x.p||0,x.p||0,x.p||0];x.p=x.t[0];delete x.g}else{delete x.t;x.g=ng}sv("menu",menu);sv("extras",extras);sv("ings",ings);window.syncCfg&&window.syncCfg();draw();render();return}
+   else x[k]=t.value.trim()}
+  else return;sv("menu",menu);sv("extras",extras);sv("ings",ings);window.syncCfg&&window.syncCfg();render()};
+ draw()}
+
+$("#cats").onclick=e=>{const b=e.target.closest("[data-c]");if(b){cat=b.dataset.c=="Alle"?"":b.dataset.c;render()}};
+$("#list").onclick=e=>{const d=e.target.closest(".d");if(d)pick(menu[d.dataset.i])};
+$("#lines").onclick=e=>{const q=e.target.closest("[data-q]"),x=e.target.closest("[data-e]"),dk=e.target.closest("[data-dk]");
+ if(q){const l=S.lines[q.dataset.q];l.qty+=+q.dataset.d;if(l.qty<1)S.lines.splice(q.dataset.q,1);render()}
+ if(dk){const i=+dk.dataset.dk,l=S.lines[i],dish=menu.find(m=>m.nr==l.nr)||null;if(dish)drinkSheet(dish,{l:l.size||"",p:l.price},l.qty,{line:l,idx:i})}
+ if(x){const l=S.lines[x.dataset.e];curSz=pizzaSz(l.nr,l.size);const dish=menu.find(m=>m.nr==l.nr)||null;extraSheet(`${l.qty}× ${l.name}${l.size?" ("+l.size+")":""}`,l.ex,l.note,(ex,n,one)=>{
+  if(one&&l.qty>1){l.qty--;S.lines.splice(+x.dataset.e+1,0,{...l,qty:1,ex,note:n})}else{l.ex=ex;l.note=n}render()
+ },"Speichern",l.qty,dish)}};
+$("#mA").onclick=()=>{S.del=false;render()};$("#mL").onclick=()=>{S.del=true;render()};
+const FD={name:["Name","Name"],tel:["Telefon","Telefon"],street:["Straße und Hausnummer","Straße"],city:["PLZ und Ort","Ort"],hint:["Hinweis","Hinweis"]};
+document.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>fieldEditor(b.dataset.f));
+function fieldEditor(k){
+ let caps=false,sug=[],tm,tk=0,st="";
+ const o=sheet("Bestellung","","","Fertig"),bd=o.querySelector(".bd");bd.style.cssText+="display:flex;flex-direction:column";
+ const ks=()=>S.del?["name","tel","street","city","hint"]:["name","tel","hint"];
+ const nxt=()=>ks()[ks().indexOf(k)+1];
+ const up=()=>{const v=S.f[k]||"";return caps||(k!="tel"&&(!v||v.endsWith(" ")))};
+ const kk=(c,cl="")=>{const t=c.length==1&&c!="ß"&&up()?c.toUpperCase():c;return `<button class="${cl}" data-k="${h(t)}">${h(t)}</button>`};
+ const row=l=>`<div class="kr">${[...l].map(c=>kk(c)).join("")}</div>`;
+ const rt=`<button class="rt" data-ret>${nxt()?"Weiter":"Fertig"}</button>`,bs='<button data-bs>⌫</button>';
+ const sgHtml=()=>sug.length?sug.map((x,i)=>`<div class="sg" data-g="${i}"><b>${h(x.road)}</b><span class="m">${h(x.sub)}</span></div>`).join(""):`<div class="m" style="margin-bottom:10px">${h(st||"Anfang der Straße tippen, Vorschlag wählen, dann Hausnummer ergänzen.")}</div>`;
+ function draw(){const v=S.f[k]||"";const numeric=k=="tel";
+  let mid="";
+  if(k=="street")mid=sgHtml();
+  if(k=="name"||k=="tel"){const cl=custMatch(k,v);if(cl.length)mid=cl.map(c=>`<div class="sg" data-cu="${h(c.id)}"><b>${h(c.name)}</b><span class="m">${h(custSub(c)||"keine Adresse")}${c.note?" · ⚠ "+h(c.note):""}</span></div>`).join("")}
+  const kb=numeric?`<div class="kb kn">${row("123")}${row("456")}${row("789")}<div class="kr">${k=="tel"?kk("+"):"<span style='flex:1'></span>"}${kk("0")}${bs}</div><div class="kr">${rt}</div></div>`
+   :`<div class="kb">${row("1234567890")}${row("qwertzuiopü")}${row("asdfghjklöä")}<div class="kr"><button data-sh style="${caps?"background:#0a84ff;color:#fff":""}">⇧</button>${[..."yxcvbnmß"].map(c=>kk(c)).join("")}${bs}</div><div class="kr">${kk("-")}${kk(".")}${kk(",")}${kk("/")}<button class="w" data-k=" ">Leerzeichen</button>${rt}</div></div>`;
+  bd.innerHTML=`<div class="chips" style="flex-wrap:nowrap">${ks().map(f=>`<button class="s ${f==k?"on":""}" style="flex:1" data-t="${f}">${FD[f][1]}</button>`).join("")}</div><div class="dsp" style="${v?"":"color:var(--mut)"}">${v?h(v)+"▏":FD[k][0]}</div><div class="sug-box" id="sgw">${mid}</div>${kb}`}
+ async function geoPhoton(v,cr,cy,near){
+  const r=await fetch("https://photon.komoot.io/api/?lang=de&limit=20&osm_tag=highway&lat=51.43&lon=6.77"+(near?"&bbox=6.55,51.1,7.0,51.55":"")+"&q="+encodeURIComponent(v+(cr&&!near?" "+cr:"")));
+  if(!r.ok)throw new Error("HTTP "+r.status);
+  return((await r.json()).features||[]).map(f=>f.properties||{}).filter(p=>p.name).map(p=>({road:p.name,city:p.city||p.county||p.locality||p.district||"",pc:p.postcode||""}))}
+ async function geoNom(v,cr,near){
+  const cs=near?(cr?[cr]:["Duisburg","Düsseldorf"]):[cr];
+  const rs=await Promise.all(cs.map(async c=>{const r=await fetch("https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=10&countrycodes=de&accept-language=de&q="+encodeURIComponent(v+" "+c));if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}));
+  return rs.flat().filter(x=>x.address&&x.address.road).map(x=>{const a=x.address;return{road:a.road,city:a.city||a.town||a.village||a.municipality||"",pc:a.postcode||""}})}
+ function look(){clearTimeout(tm);const v=S.f.street||"";if(k!="street"||v.trim().length<2||/\d/.test(v)||v.endsWith(" ")){sug=[];st="";return}
+  const cr=(S.f.city||"").replace(/\d/g,"").trim(),cy=nrm(cr),near=!cy||/duisburg|dusseldorf/.test(cy),me=++tk,qn=nrm(v.trim());
+  const show=()=>{const w=bd.querySelector("#sgw");if(w)w.innerHTML=sgHtml()};
+  st="Suche …";show();
+  tm=setTimeout(async()=>{let all=[],er="";
+   try{all=await geoPhoton(v.trim(),cr,cy,near)}catch(e){er=String(e&&e.message||e)}
+   if(me!=tk)return;
+   all=all.filter(p=>nrm(p.road).includes(qn));
+   if(!all.length){try{all=(await geoNom(v.trim(),cr,near)).filter(p=>nrm(p.road).includes(qn))}catch(e){er=er||String(e&&e.message||e)}}
+   if(me!=tk)return;
+   const seen={},fl=all.filter(x=>{const c=nrm(x.city);return near?(cy?c.includes(cy):/duisburg|dusseldorf/.test(c)):true});
+   sug=(fl.length?fl:all).filter(x=>{const q=x.road+x.city;return seen[q]?false:seen[q]=1}).slice(0,8).map(x=>({...x,sub:[x.pc,x.city].filter(Boolean).join(" ")}));
+   st=sug.length?"":er?"Vorschläge nicht erreichbar ("+er+"). Straße einfach selbst eintippen.":"Keine Treffer. Straße einfach selbst eintippen.";show()},500)}
+ o.onclick=e=>{const g=s=>e.target.closest(s);let c;
+  if(c=g("[data-t]")){k=c.dataset.t;sug=[];look()}
+  else if(c=g("[data-k]")){S.f[k]=(S.f[k]||"")+c.dataset.k;caps=false;look()}
+  else if(g("[data-bs]")){S.f[k]=(S.f[k]||"").slice(0,-1);look()}
+  else if(g("[data-sh]"))caps=!caps;
+  else if(c=g("[data-g]")){const x=sug[c.dataset.g];S.f.street=x.road+" ";if(x.city)S.f.city=[x.pc,x.city].filter(Boolean).join(" ");sug=[]}
+  else if(c=g("[data-cu]")){const x=cust.find(y=>y.id==c.dataset.cu);if(x){custApply(x);k=(S.del&&!S.f.street)?"street":"hint";sug=[];look()}}
+  else if(g("[data-ret]")){const n=nxt();if(n){k=n;sug=[]}else{close(o);render();return}}
+  else return;render();draw()};
+ const cl=o.querySelector("[data-x]");cl.addEventListener("click",render);draw()}
+$("#sbar").onclick=()=>{let buf="",qty=1,err=false,caps=false;const o=sheet("Suche","","","Abbrechen"),bd=o.querySelector(".bd");
+ const M=d=>{const q=buf.trim();if(!q)return false;if(/^\d+$/.test(q))return d.nr.startsWith(q);const w=d.name.split(" ");return q.split(/\s+/).every(t=>w.some(x=>nrm(x).startsWith(nrm(t))))};
+ const F=()=>menu.filter(M),cur=()=>{const f=F(),q=buf.trim();return q?(f.find(d=>d.nr==q)||(f.length==1?f[0]:null)):null};
+ const go=d=>{close(o);setTimeout(()=>pick(d,qty),50)};
+ const K=(c,cl="")=>{const t=c.length==1&&c!="ß"&&caps?c.toUpperCase():c;return `<button class="${cl}" data-k="${h(t)}">${h(t)}</button>`},R=l=>`<div class="kr">${[...l].map(c=>K(c)).join("")}</div>`,bs='<button data-bs>⌫</button>',ok='<button class="rt" data-ok>OK</button>';
+ function draw(){const f=F(),c=cur(),q=buf.trim();
+  const sg=err?'<div style="color:#ff453a">Nicht eindeutig oder nicht gefunden</div>':!q?'<div class="m">Nummer tippen oder Namen beginnen</div>':!f.length?'<div class="m">Nichts gefunden</div>':f.slice(0,4).map(d=>`<div class="d" data-s="${h(d.nr)}" style="border-radius:10px;margin-bottom:6px;border:0;background:${c&&c.nr==d.nr?"rgba(52,199,89,.25)":"var(--in)"}"><span><b>${h(d.nr)}</b>${h(d.name)}</span><span class="m">${d.opts.length>1?"ab ":""}${eur(Math.min(...d.opts.map(x=>x.p)))}</span></div>`).join("")+(f.length>4?`<div class="m">… ${f.length-4} weitere, weiter tippen</div>`:"");
+  bd.innerHTML=`<div class="r s-top"><div class="dsp" style="flex:1;margin:0;${buf?"":"color:var(--mut)"}">${buf?h(buf):"Nummer oder Name"}</div><span class="ic"><button class="s" data-qm>−</button><b style="font-size:22px;min-width:52px;text-align:center">${qty}×</b><button class="s" data-qp>+</button></span></div>
+  <div class="s-sug">${sg}</div>
+  <div class="s-kbs"><div class="kb kn s-num">${R("123")}${R("456")}${R("789")}<div class="kr">${ok}${K("0")}${bs}</div></div>
+  <div class="kb s-alpha">${R("qwertzuiopü")}${R("asdfghjklöä")}<div class="kr"><button data-sh style="${caps?"background:#0a84ff;color:#fff":""}">⇧</button>${[..."yxcvbnmß"].map(x=>K(x)).join("")}${bs}</div><div class="kr">${K("-")}${K(".")}${K(",")}${K("/")}<button class="w" data-k=" ">Leerzeichen</button>${ok}</div></div></div>`}
+ bd.style.cssText+="display:flex;flex-direction:column";
+ o.onclick=e=>{const g=x=>e.target.closest(x);let c;err=false;
+  if(c=g("[data-k]")){buf+=c.dataset.k;caps=false}else if(g("[data-bs]"))buf=buf.slice(0,-1);else if(g("[data-sh]"))caps=!caps;
+  else if(g("[data-qm]"))qty=Math.max(1,qty-1);else if(g("[data-qp]"))qty=Math.min(20,qty+1);
+  else if(c=g("[data-s]")){go(menu.find(d=>d.nr==c.dataset.s));return}
+  else if(g("[data-ok]")){if(buf.trim()){const d=cur();if(d){go(d);return}err=true}}else return;draw()};
+ draw()};
+function openHist(){const o=sheet("Bestellungen","","","Fertig"),bd=o.querySelector(".bd"),dr=()=>{const T=hist.filter(x=>sameDay(x.t,Date.now()));bd.innerHTML=`<div class="r" style="font-weight:700;font-size:19px;margin-bottom:8px"><span>Heute: ${T.length} Bestellungen</span><b>${eur(sum(T))}</b></div>`+(hist.slice(0,300).map(bonRow).join("")||'<div class="m">Noch keine abgeschlossenen Bestellungen.</div>')};o.onclick=e=>bonClick(e,dr);dr()}
+let pt;$("#spk").onpointerdown=()=>{pt=setTimeout(editor,1000)};$("#spk").onpointerup=$("#spk").onpointerleave=()=>clearTimeout(pt);
+$("#bBon").onclick=()=>showBon(S);$("#bReady").onclick=readySheet;
+$("#bFirmen").onclick=()=>{S.firmen=!S.firmen;render()};
+$("#bDone").onclick=()=>{const savedNo=S.no;if(S.lines.length){S.f.pay="Bar";delete S.f.floor;const tt=Date.now();hist.unshift({t:tt,o:JSON.parse(JSON.stringify(S))});hist=hist.slice(0,2000);try{if(custUpsert(S.f,S.del,tt))saveCust()}catch(e){}toast("✓ Bestellung Nr. "+savedNo+" gespeichert")}
+ const m=S.del;S={lines:[],del:m,f:{pay:"Bar"},no:today()+1};render()};
+
+const TA_KEYS=["liefOn","dishOn","taxiOn","getrOn","liefBar","dishBar","taxiBar","getrBar","telefon","kasseBon","kasseBar","fahrer1","fahrer2"];
+const taEmptyVals=()=>{const v={};TA_KEYS.forEach(k=>v[k]="");return v};
+function taDayKey(d=new Date()){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function taTodayLabel(){return new Date().toLocaleDateString("de-DE",{day:"2-digit",month:"2-digit",year:"numeric"})}
+function parseTaDateKey(raw){
+ const s=String(raw||"").trim();
+ if(!s)return null;
+ let y,m,d,mt;
+ if((mt=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/))){y=+mt[1];m=+mt[2];d=+mt[3]}
+ else if((mt=s.match(/^(\d{1,2})\.(\d{1,2})\.(\d{2,4})$/))){d=+mt[1];m=+mt[2];y=+mt[3];if(y<100)y+=2000}
+ else return null;
+ if(m<1||m>12||d<1||d>31||y<2000||y>2100)return null;
+ const dt=new Date(y,m-1,d);
+ if(dt.getFullYear()!==y||dt.getMonth()!==m-1||dt.getDate()!==d)return null;
+ return String(y)+"-"+String(m).padStart(2,"0")+"-"+String(d).padStart(2,"0");
+}
+function taKeyToLabel(key){
+ const k=parseTaDateKey(key);if(!k)return String(key||"");
+ const[y,m,d]=k.split("-");return d+"."+m+"."+y;
+}
+function taWeekdayLabel(key){
+ const k=parseTaDateKey(key);if(!k)return String(key||"");
+ const[y,m,d]=k.split("-").map(Number);
+ const dt=new Date(y,m-1,d);
+ return dt.toLocaleDateString("de-DE",{weekday:"short"})+", "+d.toString().padStart(2,"0")+"."+m.toString().padStart(2,"0")+"."+y;
+}
+function taMonthLabel(ym){
+ const mt=String(ym||"").match(/^(\d{4})-(\d{2})$/);if(!mt)return String(ym||"");
+ return new Date(+mt[1],+mt[2]-1,1).toLocaleDateString("de-DE",{month:"long",year:"numeric"});
+}
+const taCleanZero=n=>Math.abs(n)<0.005?0:n;
+function taCalcFromVals(vals,dateStr){
+ const v=k=>parseDec(vals&&vals[k]);
+ const liefOn=v("liefOn"),dishOn=v("dishOn"),taxiOn=v("taxiOn"),getrOn=v("getrOn");
+ const liefBar=v("liefBar"),dishBar=v("dishBar"),taxiBar=v("taxiBar"),getrBar=v("getrBar");
+ const telefon=v("telefon"),kasseBar=v("kasseBar"),kasseBon=v("kasseBon");
+ const onlineGesamt=taCleanZero(liefOn+dishOn+taxiOn-getrOn);
+ const barGesamt=taCleanZero(liefBar+dishBar+taxiBar-getrBar);
+ const barAddition=taCleanZero(barGesamt+telefon+kasseBar);
+ const totalGesamt=taCleanZero(onlineGesamt+barGesamt+getrOn+getrBar+telefon+kasseBar);
+ return{date:String(dateStr||"").trim()||taTodayLabel(),liefOn,dishOn,taxiOn,getrOn,onlineGesamt,liefBar,dishBar,taxiBar,getrBar,barGesamt,telefon,kasseBar,kasseBon,barAddition,totalGesamt,fahrer1:v("fahrer1"),fahrer2:v("fahrer2")};
+}
+function taNormEntry(x){
+ if(!x||typeof x!=="object")return null;
+ const dayKey=parseTaDateKey(x.dayKey)||parseTaDateKey(x.date);
+ if(!dayKey)return null;
+ const vals=taEmptyVals();
+ if(x.vals&&typeof x.vals==="object"){TA_KEYS.forEach(k=>{vals[k]=x.vals[k]!=null?String(x.vals[k]):""})}
+ const date=taKeyToLabel(dayKey);
+ const totals=taCalcFromVals(vals,date);
+ const createdAt=+x.createdAt||+x.updatedAt||Date.now();
+ const updatedAt=+x.updatedAt||createdAt;
+ return{dayKey,date,vals,totals,createdAt,updatedAt};
+}
+let taArch=ld("taArch",[]);
+if(!Array.isArray(taArch))taArch=[];
+taArch=taArch.map(taNormEntry).filter(Boolean).sort((a,b)=>b.dayKey.localeCompare(a.dayKey));
+const taSubText=()=>taArch.length?`Eingeben, drucken & Archiv (${taArch.length})`:"Abrechnung eingeben & drucken";
+function refreshTaBadge(){const s=$("#setTaSub");if(s)s.textContent=taSubText()}
+function saveTaArch(){
+ taArch.sort((a,b)=>b.dayKey.localeCompare(a.dayKey));
+ sv("taArch",taArch);
+ refreshTaBadge();
+ window.syncTa&&window.syncTa();
+}
+function applyTaArch(list){
+ const mp=new Map();
+ (Array.isArray(list)?list:[]).forEach(raw=>{
+  const e=taNormEntry(raw);if(!e)return;
+  const ex=mp.get(e.dayKey);
+  if(!ex||(e.updatedAt||0)>=(ex.updatedAt||0))mp.set(e.dayKey,e);
+ });
+ taArch=[...mp.values()].sort((a,b)=>b.dayKey.localeCompare(a.dayKey));
+ sv("taArch",taArch);
+ refreshTaBadge();
+ window._taOnSync&&window._taOnSync();
+ window._revOnSync&&window._revOnSync();
+}
+function taDeleteEntry(dayKey){
+ taArch=taArch.filter(x=>x.dayKey!==dayKey);
+ saveTaArch();
+}
+function showTaDetail(entry,onEdit,onDelete){
+ const c=taCalcFromVals(entry.vals,entry.date);
+ const drow=(l,val,bold)=>`<div class="ta-drow${bold?" b":""}"><span>${l}</span><b>${val}</b></div>`;
+ const neg=n=>(n>0?"− ":"")+eur(Math.abs(n));
+ const edited=entry.updatedAt&&(entry.updatedAt-entry.createdAt>1500);
+ const meta=`Gespeichert: ${h(stamp(entry.createdAt))}${edited?`<br>Zuletzt geändert: ${h(stamp(entry.updatedAt))}`:""}`;
+ const o=sheet("Tagesabschluss "+entry.date,"",`<div class="ft-row ta-ft"><button class="sec" data-td-del style="color:var(--rd)">Löschen</button><button class="sec" data-td-edit>Bearbeiten</button><button class="g main" data-td-pr>🖨 Nachdrucken</button></div>`,"Schließen");
+ o.querySelector(".bd").innerHTML=
+  `<div class="ta-box"><div class="ta-sec">Datum</div><div style="font-size:19px;font-weight:800">${h(taWeekdayLabel(entry.dayKey))}</div><div class="m" style="margin-top:4px">${meta}</div></div>`+
+  `<div class="ta-box"><div class="ta-sec">Online</div>${drow("Lieferando Online",eur(c.liefOn))}${drow("Dish Online",eur(c.dishOn))}${drow("Pizza Taxi Online",eur(c.taxiOn))}${drow("Getränke Online (−)",neg(c.getrOn))}${drow("Online Gesamt",eur(c.onlineGesamt),true)}</div>`+
+  `<div class="ta-box"><div class="ta-sec">Bar</div>${drow("Lieferando Bar",eur(c.liefBar))}${drow("Dish Bar",eur(c.dishBar))}${drow("Pizza Taxi Bar",eur(c.taxiBar))}${drow("Getränke Bar (−)",neg(c.getrBar))}${drow("Bar Gesamt",eur(c.barGesamt),true)}</div>`+
+  `<div class="ta-box"><div class="ta-sec">Weitere Posten</div>${drow("Telefon",eur(c.telefon))}${drow("Kasse Bar",eur(c.kasseBar))}${drow("Kasse Bon <small class='m'>(nicht im Total)</small>",eur(c.kasseBon))}</div>`+
+  `<div class="ta-total"><span>Total Gesamt <small class="m" style="display:block;font-weight:500">(inkl. Getränke)</small></span><b>${eur(c.totalGesamt)}</b></div>`+
+  `<div class="ta-box"><div class="ta-sec">Fahrer (nicht im Total Gesamt)</div>${drow("Fahrer 1",eur(c.fahrer1))}${drow("Fahrer 2",eur(c.fahrer2))}</div>`+
+  `<div class="ta-box"><div class="ta-sec">Bar-Addition (Bar Gesamt + Tel. + Kasse Bar)</div>${drow("Bar Gesamt (Summe)",eur(c.barAddition),false)}</div>`;
+ o.onclick=async e=>{
+  if(e.target.closest("[data-td-del]")){
+   if(confirm(`Gespeicherten Tagesabschluss vom ${entry.date} wirklich löschen?`)){
+    taDeleteEntry(entry.dayKey);
+    toast("✓ Tagesabschluss gelöscht");
+    close(o);
+    onDelete&&onDelete(entry.dayKey);
+   }
+   return;
+  }
+  if(e.target.closest("[data-td-edit]")){
+   close(o);
+   onEdit&&onEdit(entry);
+   return;
+  }
+  const pb=e.target.closest("[data-td-pr]");
+  if(pb&&!pb.disabled){
+   try{pb.disabled=true;pb.textContent="⏳ Druckt …";await doPrintTagesabschluss(c);toast("✓ Tagesabschluss gedruckt")}
+   catch(err){}
+   finally{pb.disabled=false;pb.textContent="🖨 Nachdrucken"}
+  }
+ };
+}
+
+function tagesabschlussSheet(initTab="neu",initMonth="all",initEditEntry=null,onChange=null){
+ const todayKey=taDayKey();
+ const loadDraft=()=>{
+  const saved=ld("tagesabschluss",null);
+  if(saved&&saved.dayKey===todayKey){
+   const dk=parseTaDateKey(saved.date)||todayKey;
+   return{formKey:dk,st:{...taEmptyVals(),...(saved.vals||{})}};
+  }
+  return{formKey:todayKey,st:taEmptyVals()};
+ };
+ let draft=loadDraft();
+ let tab=initTab==="archiv"?"archiv":"neu";
+ let monthFilter=initMonth||"all";
+ let editingKey=null,origCreatedAt=0,draftBackup=null;
+ let formKey=draft.formKey,st=draft.st;
+
+ const persistDraft=()=>{if(!editingKey)sv("tagesabschluss",{dayKey:todayKey,date:formKey?taKeyToLabel(formKey):taTodayLabel(),vals:st})};
+ const calc=()=>taCalcFromVals(st,formKey?taKeyToLabel(formKey):taTodayLabel());
+ const startEdit=entry=>{
+  if(!editingKey)draftBackup={formKey,st:{...st}};
+  editingKey=entry.dayKey;
+  origCreatedAt=entry.createdAt||Date.now();
+  formKey=entry.dayKey;
+  st={...taEmptyVals(),...(entry.vals||{})};
+  tab="neu";
+  draw();
+ };
+ const exitEdit=(toTab="archiv")=>{
+  if(draftBackup){formKey=draftBackup.formKey;st={...taEmptyVals(),...draftBackup.st};draftBackup=null}
+  else{const dr=loadDraft();formKey=dr.formKey;st=dr.st}
+  editingKey=null;origCreatedAt=0;
+  tab=toTab;
+  draw();
+ };
+ if(initEditEntry){
+  draftBackup={formKey,st:{...st}};
+  editingKey=initEditEntry.dayKey;
+  origCreatedAt=initEditEntry.createdAt||Date.now();
+  formKey=initEditEntry.dayKey;
+  st={...taEmptyVals(),...(initEditEntry.vals||{})};
+  tab="neu";
+ }
+
+ const row=(k,lbl)=>`<div class="ta-row"><label for="ta_${k}">${lbl}</label><input id="ta_${k}" data-ta="${k}" inputmode="decimal" placeholder="0,00" value="${h(st[k])}"></div>`;
+ const o=sheet("Tagesabschluss","",`<div class="ft-row"></div>`,"Fertig");
+ const bd=o.querySelector(".bd"),ft=o.querySelector(".ft");
+ const updateSums=()=>{
+  const c=calc();
+  const sOn=bd.querySelector("#ta_onSum"),sBar=bd.querySelector("#ta_barSum"),sTot=bd.querySelector("#ta_totSum"),sAdd=bd.querySelector("#ta_barAddSum");
+  if(sOn)sOn.textContent=eur(c.onlineGesamt);
+  if(sBar)sBar.textContent=eur(c.barGesamt);
+  if(sTot)sTot.textContent=eur(c.totalGesamt);
+  if(sAdd)sAdd.textContent=eur(c.barAddition);
+ };
+ const updateExistsBar=()=>{
+  const slot=bd.querySelector("#ta_exists_slot");if(!slot)return;
+  if(editingKey){slot.innerHTML="";return}
+  const ex=formKey?taArch.find(x=>x.dayKey===formKey):null;
+  slot.innerHTML=ex
+   ?`<div class="ta-exists-bar"><span>Für den <b>${h(ex.date)}</b> existiert bereits ein gespeicherter Abschluss.</span><button class="s g" type="button" data-ta-edit-ex="${h(ex.dayKey)}">Bearbeiten</button></div>`
+   :"";
+ };
+ const renderTabs=()=>`<div class="chips" style="margin-bottom:12px"><button class="s ${tab==="neu"?"on":""}" style="flex:1" data-tatab="neu">${editingKey?"✎ Bearbeiten":"Neu / Aktuell"}</button><button class="s ${tab==="archiv"?"on":""}" style="flex:1" data-tatab="archiv">Archiv (${taArch.length})</button></div>`;
+ const renderNeu=()=>{
+  const editBar=editingKey
+   ?`<div class="ta-edit-bar"><div><b>Bearbeite Abschluss vom ${h(taKeyToLabel(editingKey))}</b><br><span class="m">Änderungen werden im Archiv aktualisiert.</span></div><button class="s" type="button" data-tacancel>Abbrechen</button></div>`
+   :"";
+  return renderTabs()+editBar+`<div id="ta_exists_slot"></div>`+
+   `<div class="ta-box"><div class="ta-row"><label for="ta_date"><b>Datum</b></label><input id="ta_date" type="date" value="${h(formKey)}" style="width:auto;min-width:170px;text-align:center"></div></div>`+
+   `<div class="ta-box"><div class="ta-sec">Online</div>${row("liefOn","Lieferando Online")}${row("dishOn","Dish Online")}${row("taxiOn","Pizza Taxi Online")}${row("getrOn","Getränke Online (−)")}<div class="ta-sub"><span>Online Gesamt</span><b id="ta_onSum"></b></div></div>`+
+   `<div class="ta-box"><div class="ta-sec">Bar</div>${row("liefBar","Lieferando Bar")}${row("dishBar","Dish Bar")}${row("taxiBar","Pizza Taxi Bar")}${row("getrBar","Getränke Bar (−)")}<div class="ta-sub"><span>Bar Gesamt</span><b id="ta_barSum"></b></div></div>`+
+   `<div class="ta-box"><div class="ta-sec">Weitere Posten</div>${row("telefon","Telefon")}${row("kasseBar","Kasse Bar")}${row("kasseBon","Kasse Bon <small class='m'>(nicht im Total)</small>")}</div>`+
+   `<div class="ta-total"><span>Total Gesamt <small class="m" style="display:block;font-weight:500">(inkl. Getränke)</small></span><b id="ta_totSum"></b></div>`+
+   `<div class="ta-box"><div class="ta-sec">Fahrer (nicht im Total Gesamt)</div>${row("fahrer1","Fahrer 1")}${row("fahrer2","Fahrer 2")}</div>`+
+   `<div class="ta-box"><div class="ta-sec">Bar-Addition (Bar Gesamt + Tel. + Kasse Bar)</div><div class="ta-sub" style="border-top:0;margin-top:0;padding-top:0"><span>Bar Gesamt (Summe)</span><b id="ta_barAddSum"></b></div></div>`;
+ };
+ const renderArchiv=()=>{
+  const months=[...new Set(taArch.map(x=>x.dayKey.slice(0,7)))].sort((a,b)=>b.localeCompare(a));
+  if(monthFilter!=="all"&&!months.includes(monthFilter))monthFilter="all";
+  const list=monthFilter==="all"?taArch:taArch.filter(x=>x.dayKey.startsWith(monthFilter+"-"));
+  const sField=k=>taCleanZero(list.reduce((a,x)=>a+(x.totals[k]||0),0));
+  const sumTitle=monthFilter==="all"?`Gesamtsumme (${list.length} ${list.length===1?"Abschluss":"Abschlüsse"})`:`Monatssumme ${taMonthLabel(monthFilter)} (${list.length})`;
+  const filterHtml=`<div class="ta-box" style="margin-bottom:10px"><div class="ta-row" style="padding:0"><label for="ta_month"><b>Zeitraum</b></label><select id="ta_month" class="ta-sel"><option value="all"${monthFilter==="all"?" selected":""}>Alle Monate (${taArch.length})</option>${months.map(m=>`<option value="${h(m)}"${monthFilter===m?" selected":""}>${h(taMonthLabel(m))}</option>`).join("")}</select></div></div>`;
+  const sumHtml=list.length
+   ?`<div class="ta-box"><div class="ta-sec">${h(sumTitle)}</div><div class="ta-total" style="margin:4px 0 8px"><span>Total Gesamt</span><b>${eur(sField("totalGesamt"))}</b></div>`+
+    `<div class="ta-sum-grid">`+
+    `<div class="ta-sum-cell"><span>Online Gesamt</span><b>${eur(sField("onlineGesamt"))}</b></div>`+
+    `<div class="ta-sum-cell"><span>Bar Gesamt</span><b>${eur(sField("barGesamt"))}</b></div>`+
+    `<div class="ta-sum-cell"><span>Telefon</span><b>${eur(sField("telefon"))}</b></div>`+
+    `<div class="ta-sum-cell"><span>Kasse Bar</span><b>${eur(sField("kasseBar"))}</b></div>`+
+    `<div class="ta-sum-cell"><span>Bar-Addition</span><b>${eur(sField("barAddition"))}</b></div>`+
+    `<div class="ta-sum-cell"><span>Kasse Bon (sep.)</span><b>${eur(sField("kasseBon"))}</b></div>`+
+    `<div class="ta-sum-cell"><span>Fahrer 1 (sep.)</span><b>${eur(sField("fahrer1"))}</b></div>`+
+    `<div class="ta-sum-cell"><span>Fahrer 2 (sep.)</span><b>${eur(sField("fahrer2"))}</b></div>`+
+    `</div></div>`
+   :"";
+  const cards=list.map(en=>{
+   const t=en.totals||taCalcFromVals(en.vals,en.date);
+   const edited=en.updatedAt&&(en.updatedAt-en.createdAt>1500);
+   return `<div class="ta-arch-item">`+
+    `<div class="ta-arch-head" data-ta-view="${h(en.dayKey)}"><div><div class="dt">${h(taWeekdayLabel(en.dayKey))}</div><div class="m">Online: ${eur(t.onlineGesamt)} · Bar: ${eur(t.barGesamt)}</div></div><div class="tot">${eur(t.totalGesamt)}</div></div>`+
+    `<div class="ta-arch-meta" data-ta-view="${h(en.dayKey)}">Tel.: ${eur(t.telefon)} · Kasse Bar: ${eur(t.kasseBar)} · Bar-Add.: ${eur(t.barAddition)}<br>Kasse Bon: ${eur(t.kasseBon)} · Fahrer 1: ${eur(t.fahrer1)} · Fahrer 2: ${eur(t.fahrer2)}${edited?`<br><i>Zuletzt geändert: ${h(stamp(en.updatedAt))}</i>`:""}</div>`+
+    `<div class="ta-arch-actions">`+
+     `<button class="s" data-ta-view="${h(en.dayKey)}">Ansehen</button>`+
+     `<button class="s o" data-ta-edit="${h(en.dayKey)}">Bearbeiten</button>`+
+     `<button class="s g" data-ta-apr="${h(en.dayKey)}">🖨 Drucken</button>`+
+     `<button class="s del" data-ta-del="${h(en.dayKey)}">Löschen</button>`+
+    `</div></div>`;
+  }).join("");
+  return renderTabs()+(taArch.length?filterHtml+sumHtml+(cards||'<div class="m" style="padding:12px 4px">Keine Abschlüsse in diesem Monat.</div>'):'<div class="ta-box" style="text-align:center;padding:24px 14px"><div class="m" style="margin-bottom:12px;font-size:16px">Noch keine Tagesabschlüsse gespeichert.</div><button class="g" data-ta-new>+ Ersten Abschluss erstellen</button></div>');
+ };
+ const draw=()=>{
+  if(tab==="neu"){
+   bd.innerHTML=renderNeu();
+   updateSums();
+   updateExistsBar();
+   ft.innerHTML=editingKey
+    ?`<div class="ft-row ta-ft"><button class="sec" data-tacancel>Abbrechen</button><button class="sec" data-tapr>🖨 Drucken</button><button class="o main" data-tasave>✓ Änderungen speichern</button></div>`
+    :`<div class="ft-row ta-ft"><button class="sec" data-taclr>Leeren</button><button class="sec" data-tapr>🖨 Drucken</button><button class="g main" data-tasave>💾 Speichern</button></div>`;
+  }else{
+   bd.innerHTML=renderArchiv();
+   ft.innerHTML=`<button class="g" data-ta-new>+ Neuer Abschluss</button>`;
+  }
+ };
+ const handleDateInput=val=>{
+  const k=parseTaDateKey(val);
+  formKey=k||"";
+  if(!editingKey&&formKey)persistDraft();
+  updateExistsBar();
+ };
+ o.oninput=e=>{
+  const t=e.target;
+  if(t.id==="ta_date"){handleDateInput(t.value);return}
+  if(t.dataset.ta){st[t.dataset.ta]=t.value;persistDraft();updateSums()}
+ };
+ o.onchange=e=>{
+  const t=e.target;
+  if(t.id==="ta_date"){handleDateInput(t.value);return}
+  if(t.id==="ta_month"){monthFilter=t.value;draw()}
+ };
+ const doSave=()=>{
+  if(!formKey){alert("Bitte zuerst ein gültiges Datum wählen.");return}
+  const existing=taArch.find(x=>x.dayKey===formKey);
+  if(editingKey){
+   if(formKey!==editingKey&&existing){
+    if(!confirm(`Für den ${taKeyToLabel(formKey)} existiert bereits ein Tagesabschluss. Überschreiben? (Der alte Eintrag vom ${taKeyToLabel(editingKey)} wird dabei entfernt.)`))return;
+   }
+   const now=Date.now();
+   const dateLbl=taKeyToLabel(formKey);
+   const entry={dayKey:formKey,date:dateLbl,vals:{...taEmptyVals(),...st},totals:taCalcFromVals(st,dateLbl),createdAt:origCreatedAt||now,updatedAt:now};
+   taArch=taArch.filter(x=>x.dayKey!==editingKey&&x.dayKey!==formKey);
+   taArch.push(entry);
+   saveTaArch();
+   toast(`✓ Änderungen vom ${dateLbl} gespeichert`);
+   onChange&&onChange();
+   exitEdit("archiv");
+  }else{
+   if(existing){
+    if(!confirm(`Für den ${taKeyToLabel(formKey)} existiert bereits ein gespeicherter Tagesabschluss. Überschreiben?`))return;
+   }
+   const now=Date.now();
+   const dateLbl=taKeyToLabel(formKey);
+   const entry={dayKey:formKey,date:dateLbl,vals:{...taEmptyVals(),...st},totals:taCalcFromVals(st,dateLbl),createdAt:existing?existing.createdAt:now,updatedAt:now};
+   taArch=taArch.filter(x=>x.dayKey!==formKey);
+   taArch.push(entry);
+   saveTaArch();
+   toast(`✓ Tagesabschluss vom ${dateLbl} gespeichert`);
+   onChange&&onChange();
+   tab="archiv";
+   draw();
+  }
+ };
+ o.onclick=async e=>{
+  const g=s=>e.target.closest(s);
+  const tb=g("[data-tatab]");
+  if(tb){tab=tb.dataset.tatab;draw();return}
+  if(g("[data-ta-new]")){if(editingKey)exitEdit("neu");else{tab="neu";draw()}return}
+  if(g("[data-tacancel]")){exitEdit("archiv");return}
+  if(g("[data-taclr]")){
+   if(confirm("Alle Beträge für den Tagesabschluss leeren?")){st=taEmptyVals();formKey=todayKey;persistDraft();draw()}
+   return;
+  }
+  const eex=g("[data-ta-edit-ex]");
+  if(eex){const found=taArch.find(x=>x.dayKey===eex.dataset.taEditEx);if(found)startEdit(found);return}
+  if(g("[data-tasave]")){doSave();return}
+  const pb=g("[data-tapr]");
+  if(pb&&!pb.disabled){
+   if(!formKey){alert("Bitte zuerst ein gültiges Datum wählen.");return}
+   try{pb.disabled=true;pb.textContent="⏳ Druckt …";await doPrintTagesabschluss(calc());toast("✓ Tagesabschluss gedruckt")}
+   catch(err){}
+   finally{pb.disabled=false;pb.textContent="🖨 Drucken"}
+   return;
+  }
+  const ve=g("[data-ta-view]");
+  if(ve){
+   const found=taArch.find(x=>x.dayKey===ve.dataset.taView);
+   if(found)showTaDetail(found,en=>startEdit(en),dk=>{if(editingKey===dk)exitEdit("archiv");else draw();onChange&&onChange()});
+   return;
+  }
+  const ed=g("[data-ta-edit]");
+  if(ed){const found=taArch.find(x=>x.dayKey===ed.dataset.taEdit);if(found)startEdit(found);return}
+  const dl=g("[data-ta-del]");
+  if(dl){
+   const dk=dl.dataset.taDel,found=taArch.find(x=>x.dayKey===dk);
+   if(found&&confirm(`Gespeicherten Tagesabschluss vom ${found.date} wirklich löschen?`)){
+    taDeleteEntry(dk);
+    toast("✓ Tagesabschluss gelöscht");
+    if(editingKey===dk){editingKey=null;draftBackup=null}
+    onChange&&onChange();
+    draw();
+   }
+   return;
+  }
+  const apr=g("[data-ta-apr]");
+  if(apr&&!apr.disabled){
+   const found=taArch.find(x=>x.dayKey===apr.dataset.taApr);if(!found)return;
+   try{apr.disabled=true;apr.textContent="⏳ Druckt …";await doPrintTagesabschluss(taCalcFromVals(found.vals,found.date));toast("✓ Tagesabschluss gedruckt")}
+   catch(err){}
+   finally{apr.disabled=false;apr.textContent="🖨 Drucken"}
+  }
+ };
+ const prevSync=window._taOnSync;
+ window._taOnSync=()=>{if(document.body.contains(o)&&tab==="archiv")draw()};
+ o.querySelector("[data-x]").addEventListener("click",()=>{window._taOnSync=prevSync||null;onChange&&onChange()});
+ draw();
+}
+
+function settingsSheet(){
+ const o=sheet("Einstellungen","","","Fertig");
+ const bd=o.querySelector(".bd");
+ const draw=()=>{
+  const T=hist.filter(x=>sameDay(x.t,Date.now()));
+  const pInfo=getPrinterStatusInfo();
+  const cTxt=window._cloudStatusText||"☁ lokal";
+  const cCol=/verbunden/i.test(cTxt)?"var(--ac)":/Fehler/i.test(cTxt)?"var(--rd)":"var(--mut)";
+  bd.innerHTML=`<div class="set-grid">`+
+   `<button class="set-btn" data-st="hist"><b>Bestellungen</b><span>Heute: ${T.length} · ${eur(sum(T))}</span></button>`+
+   `<button class="set-btn" data-st="rev"><b>Umsatz</b><span>Tag / Woche / Monat / Jahr</span></button>`+
+   `<button class="set-btn" data-st="cust"><b>Kunden</b><span>${cust.length} Stammkunden</span></button>`+
+   `<button class="set-btn" data-st="ta"><b>Tagesabschluss</b><span id="setTaSub">${h(taSubText())}</span></button>`+
+   `<button class="set-btn" data-st="pr"><b>Drucker</b><span id="setPrSub" style="color:${pInfo.color};font-weight:${pInfo.weight}">${h(pInfo.text)}</span></button>`+
+   `<button class="set-btn" data-st="cl"><b>Cloud-Status</b><span id="setCloudSub" style="color:${cCol};font-weight:600">${h(cTxt)}</span></button>`+
+  `</div>`;
+ };
+ o.onclick=e=>{
+  const b=e.target.closest("[data-st]");
+  if(!b)return;
+  const k=b.dataset.st;
+  if(k==="hist")openHist();
+  else if(k==="rev")revenue();
+  else if(k==="cust")custSheet();
+  else if(k==="ta")tagesabschlussSheet("neu","all",null,refreshTaBadge);
+  else if(k==="pr")printerSettings(draw);
+  else if(k==="cl")window._cloudToggle&&window._cloudToggle();
+ };
+ draw();
+}
+
+function custSheet(){
+ let q="",ed=null,msg="";
+ const o=sheet("Kunden","","","Fertig"),bd=o.querySelector(".bd");
+ const rows=()=>{const t=cn(q);const l=cust.filter(c=>!t||cn([c.name,c.street,c.city,c.tel].join(" ")).includes(t)).sort((a,b)=>String(a.name).localeCompare(String(b.name),"de")).slice(0,200);
+  return l.map(c=>`<div class="d" data-ce="${h(c.id)}"><div><b style="width:auto;display:block;color:var(--fg)">${h(c.name)}</b><span class="m">${h(custSub(c)||"keine Adresse")}${c.note?" · ⚠ "+h(c.note):""}</span></div><span class="m">${c.n||0}×</span></div>`).join("")||'<div class="m" style="padding:12px 4px">Keine Kunden gefunden.</div>'};
+ const F=[["name","Name"],["tel","Telefon"],["street","Straße und Hausnummer"],["city","PLZ und Ort"],["floor","Etage"],["note","Notiz (erscheint als Hinweis auf dem Bon)"]];
+ const draw=()=>{bd.innerHTML=ed
+  ?`<div class="m">${ed.isNew?"Neuer Kunde":"Kunde bearbeiten"}</div>`+F.map(([k,l])=>`<label class="m" style="display:block;margin-top:10px">${l}<input data-ck="${k}" value="${h(ed[k]||"")}" style="margin-top:4px"></label>`).join("")+`<div id="cerr" style="color:#ff453a;margin-top:8px"></div><div class="two" style="margin-top:12px"><button class="g" data-csave>Speichern</button><button data-cback>Zurück</button></div>`+(ed.isNew?"":`<button data-cdel style="margin-top:12px;width:100%;color:#ff453a">Kunden löschen</button>`)
+  :`<div class="r" style="gap:8px;margin-bottom:8px"><input id="cuq" placeholder="Suchen (Name, Straße, Telefon)" value="${h(q)}" style="flex:1"><button class="g" data-cnew>+ Neu</button></div><div class="m" style="margin-bottom:4px">${cust.length} Kunden${msg?" · "+h(msg):""}</div><div id="cul">${rows()}</div><button data-cimp style="margin-top:16px;width:100%">Aus bisherigen Bestellungen übernehmen</button>`};
+ o.oninput=e=>{if(e.target.id=="cuq"){q=e.target.value;o.querySelector("#cul").innerHTML=rows()}};
+ o.onclick=e=>{const g=s=>e.target.closest(s);let c;
+  if(c=g("[data-ce]")){const x=cust.find(y=>y.id==c.dataset.ce);if(x)ed={...x}}
+  else if(g("[data-cnew]"))ed={isNew:true,name:"",tel:"",street:"",city:"",floor:"",note:""};
+  else if(g("[data-cback]"))ed=null;
+  else if(g("[data-csave]")){const v={};o.querySelectorAll("[data-ck]").forEach(i=>v[i.dataset.ck]=i.value.trim());
+   if(!v.name){o.querySelector("#cerr").textContent="Bitte einen Namen eingeben.";return}
+   if(ed.isNew)cust.push({id:custId(v.name,v.street),...v,n:0,t:0});else{const x=cust.find(y=>y.id==ed.id);if(x)Object.assign(x,v)}
+   saveCust();ed=null}
+  else if(g("[data-cdel]")){if(!confirm("Diesen Kunden löschen?"))return;cust=cust.filter(y=>y.id!=ed.id);saveCust();ed=null}
+  else if(g("[data-cimp]")){const b=cust.length;[...hist].reverse().forEach(x=>{try{custUpsert(x.o.f,x.o.del,x.t)}catch(e){}});saveCust();msg=(cust.length-b)+" neu übernommen"}
+  else return;draw()};
+ draw()}
+$("#bSet").onclick=settingsSheet;
+setInterval(rdUpdate,20000);
+render();
+</script>
+
+<div id="lg" class="ov" style="display:none;align-items:center;z-index:9"><div class="sh" style="max-width:420px;width:calc(100% - 24px);margin:12px auto;padding:20px;gap:12px;flex:none;overflow:visible">
+<b style="font-size:22px">Anmelden</b><input id="lgE" type="text" placeholder="Benutzername" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false"><input id="lgP" type="password" placeholder="Passwort" autocomplete="current-password">
+<div id="lgErr" style="color:#ff453a;min-height:20px;font-size:15px"></div><button class="g" id="lgGo" style="height:52px">Anmelden</button><button id="lgSkip">Nur lokal weiter</button></div></div>
+<script>
+document.addEventListener("contextmenu",e=>{if(!e.target.closest("input,textarea"))e.preventDefault()});
+
+updatePrinterStatus();
+</script>
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import{getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import{getFirestore,initializeFirestore,persistentLocalCache,persistentMultipleTabManager,doc,setDoc,deleteDoc,collection,onSnapshot}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const app=initializeApp({apiKey:"AIzaSyAVzQHLMWFgHs50E-eahQ052F2pvHoZeYg",authDomain:"pizzeria-bregenzer.firebaseapp.com",projectId:"pizzeria-bregenzer",storageBucket:"pizzeria-bregenzer.firebasestorage.app",messagingSenderId:"1024829646459",appId:"1:1024829646459:web:1fbbc1133cfeef2e9564de"});
+const auth=getAuth(app);let db;try{db=initializeFirestore(app,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})})}catch(e){db=getFirestore(app)}
+let nobon=new Set(),known=new Map(),unsubs=[],first=true,ready=false,cfgKnown="",pt,cKnown=new Map(),cFirst=true,cReady=false,cpt,taKnown=new Map(),taFirst=true,taReady=false,tapt;
+window._cloudStatusText="☁ lokal";
+const st=t=>{window._cloudStatusText=t;const el=$("#cl");if(el)el.textContent=t;const sub=$("#setCloudSub");if(sub){sub.textContent=t;sub.style.color=/verbunden/i.test(t)?"var(--ac)":/Fehler/i.test(t)?"var(--rd)":"var(--mut)"}},err=e=>st("☁ Fehler: "+(e.code||e.message));
+function push(){if(!ready||!auth.currentUser)return;const cur=new Map(hist.map(x=>[x.t,JSON.stringify(x)]));
+ cur.forEach((j,t)=>{if(known.get(t)!==j||nobon.has(t)){known.set(t,j);nobon.delete(t);let b="";try{const x=hist.find(y=>y.t==t);b=bon(x.o,x.t)}catch(e){}setDoc(doc(db,"orders",String(t)),{t,json:j,bon:b}).catch(err)}});
+ [...known.keys()].forEach(t=>{if(!cur.has(t)){known.delete(t);deleteDoc(doc(db,"orders",String(t))).catch(err)}})}
+function pushCfg(){if(!auth.currentUser)return;const d={menu:JSON.stringify(menu),extras:JSON.stringify(extras),ings:JSON.stringify(ings),t:Date.now()},j=d.menu+"|"+d.extras+"|"+d.ings;if(j===cfgKnown)return;cfgKnown=j;setDoc(doc(db,"config","main"),d).catch(err)}
+function pushC(){if(!cReady||!auth.currentUser)return;const cur=new Map(cust.map(c=>[c.id,JSON.stringify(c)]));
+ cur.forEach((j,id)=>{if(cKnown.get(id)!==j){cKnown.set(id,j);setDoc(doc(db,"customers",id),{id,json:j,t:Date.now()}).catch(err)}});
+ [...cKnown.keys()].forEach(id=>{if(!cur.has(id)){cKnown.delete(id);deleteDoc(doc(db,"customers",id)).catch(err)}})}
+function pushTa(){if(!taReady||!auth.currentUser)return;const cur=new Map(taArch.map(x=>[x.dayKey,JSON.stringify(x)]));
+ cur.forEach((j,k)=>{if(taKnown.get(k)!==j){taKnown.set(k,j);let en;try{en=JSON.parse(j)}catch(e){return}setDoc(doc(db,"tagesabschluesse",k),{dayKey:k,date:en.date||k,json:j,updatedAt:en.updatedAt||Date.now()}).catch(err)}});
+ [...taKnown.keys()].forEach(k=>{if(!cur.has(k)){taKnown.delete(k);deleteDoc(doc(db,"tagesabschluesse",k)).catch(err)}})}
+window.syncTa=()=>{clearTimeout(tapt);tapt=setTimeout(pushTa,300)};
+window.syncCust=()=>{clearTimeout(cpt);cpt=setTimeout(pushC,300)};
+window.syncPush=()=>{clearTimeout(pt);pt=setTimeout(push,300)};window.syncCfg=pushCfg;
+function start(){first=true;ready=false;cFirst=true;cReady=false;taFirst=true;taReady=false;
+ unsubs.push(onSnapshot(collection(db,"tagesabschluesse"),s=>{const m=new Map(),merged=new Map();
+  s.forEach(x=>{const d=x.data();if(d&&d.dayKey&&d.json){m.set(d.dayKey,d.json);try{merged.set(d.dayKey,JSON.parse(d.json))}catch(e){}}});
+  taKnown=m;
+  if(taFirst){taFirst=false;taArch.forEach(loc=>{const rem=merged.get(loc.dayKey);if(!rem||(loc.updatedAt||0)>(rem.updatedAt||0))merged.set(loc.dayKey,loc)})}
+  applyTaArch([...merged.values()]);taReady=true;pushTa()},err));
+ unsubs.push(onSnapshot(doc(db,"config","main"),s=>{if(s.exists()){const d=s.data(),ri=d.ings||"",j=d.menu+"|"+d.extras+"|"+ri;if(j!==cfgKnown){cfgKnown=j;applyRemote({menu:JSON.parse(d.menu),extras:JSON.parse(d.extras),ings:ri?JSON.parse(ri):null},null)}}else if(!s.metadata.fromCache)pushCfg()},err));
+ unsubs.push(onSnapshot(collection(db,"customers"),s=>{const m=new Map();s.forEach(x=>{const d=x.data();m.set(d.id,d.json)});cKnown=m;
+  let l=[...m.values()].map(j=>JSON.parse(j));if(cFirst){cFirst=false;l=l.concat(cust.filter(c=>!m.has(c.id)))}
+  applyCust(l);cReady=true;pushC()},err));
+ unsubs.push(onSnapshot(collection(db,"orders"),s=>{const m=new Map();nobon=new Set();s.forEach(x=>{const d=x.data();m.set(d.t,d.json);if(d.bon===undefined)nobon.add(d.t)});known=m;
+  let l=[...m.values()].map(j=>JSON.parse(j));if(first){first=false;l=l.concat(hist.filter(x=>!m.has(x.t)))}
+  l.sort((a,b)=>b.t-a.t);applyRemote(null,l);ready=true;push();st("☁ verbunden")},err))}
+function stop(){unsubs.forEach(u=>u());unsubs=[];ready=false;known=new Map();cfgKnown="";cKnown=new Map();cReady=false;taKnown=new Map();taReady=false}
+let skip=false;
+onAuthStateChanged(auth,u=>{
+  if(u){
+    document.body.classList.remove("locked");
+    $("#lg").style.display="none";
+    st("☁ verbinde …");
+    start();
+  }else{
+    stop();
+    st("☁ lokal");
+    if(!skip){
+      document.body.classList.add("locked");
+      $("#lg").style.display="flex";
+    }
+  }
+});
+try{$("#lgE").value=localStorage.getItem("syncEmail")||""}catch(e){}
+$("#lgGo").onclick=async()=>{let e=$("#lgE").value.trim().toLowerCase();if(e&&!e.includes("@"))e=e+"@pizzeria.local";$("#lgErr").textContent="";try{localStorage.setItem("syncEmail",e.replace("@pizzeria.local",""))}catch(x){}
+ try{await signInWithEmailAndPassword(auth,e,$("#lgP").value);$("#lgP").value=""}catch(x){const c=x.code||"";$("#lgErr").textContent=c.includes("invalid")||c.includes("wrong")||c.includes("user-not")?"Benutzername oder Passwort falsch":c.includes("unauthorized")?"Domain nicht freigegeben (Authentication → Einstellungen)":"Fehler: "+(c||x.message)}};
+$("#lgSkip").onclick=()=>{
+  skip=true;
+  document.body.classList.remove("locked");
+  $("#lg").style.display="none";
+};
+window._cloudToggle=()=>{
+  if(auth.currentUser){
+    if(confirm("Abmelden? Die App arbeitet dann nur lokal."))signOut(auth);
+  }else{
+    skip=false;
+    document.body.classList.add("locked");
+    $("#lg").style.display="flex";
+  }
+};
+if($("#cl"))$("#cl").onclick=window._cloudToggle;
+</script>
+</body></html>
